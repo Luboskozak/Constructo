@@ -2,7 +2,7 @@
 <html lang="cs">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-hashes' 'sha256-9f8ZK5epjuMsYtXFjPqrgJI0L4QOAUYmJdHtT+RSH/c=' 'sha256-JJLKsMgBwKOK0NkeL2peZrQtNkc3RrsNxQJvZ9lDIew=' 'sha256-MguIPR6qNR8D3B+eAlK+bIRTZe8t3wkOY4B/56Me9FU=' 'sha256-MwGYjWzacjktbHnMlk4U1Qs778Ic+k42mJ73AoEZTx4=' 'sha256-rL0wmTiVOalf80jjHKJRkCqodIQ+tJkD/9DCrHxb5Ak=' 'sha256-RBNvo1WzZ4oRRq0W9+hknpT7T8If536DEMBg9hyq/4o=' 'sha256-yNz6wjsWn9w8ZacIAfIZQb1y4lH6CgXBR4r3CX3Hd1Y=' 'sha256-Jw5QU60J4WaHTVQJfCsFpSKDKI9T8enyNCwSeAdCDis=' 'sha256-sCJ2XlNQZMKeAyG7INsUnrIwJZW9gK3wTjvkjSKHVlQ='; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-hashes' 'sha256-9f8ZK5epjuMsYtXFjPqrgJI0L4QOAUYmJdHtT+RSH/c=' 'sha256-JJLKsMgBwKOK0NkeL2peZrQtNkc3RrsNxQJvZ9lDIew=' 'sha256-MguIPR6qNR8D3B+eAlK+bIRTZe8t3wkOY4B/56Me9FU=' 'sha256-MwGYjWzacjktbHnMlk4U1Qs778Ic+k42mJ73AoEZTx4=' 'sha256-rL0wmTiVOalf80jjHKJRkCqodIQ+tJkD/9DCrHxb5Ak=' 'sha256-RBNvo1WzZ4oRRq0W9+hknpT7T8If536DEMBg9hyq/4o=' 'sha256-yNz6wjsWn9w8ZacIAfIZQb1y4lH6CgXBR4r3CX3Hd1Y=' 'sha256-Jw5QU60J4WaHTVQJfCsFpSKDKI9T8enyNCwSeAdCDis=' 'sha256-gKI7mH46TQ06FaP5qhKYSxjH0cw6je7DuZ5bZ51eu6c='; object-src 'none'; base-uri 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Constructo · Hybernská</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http%3A//www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23131518%22/%3E%3Csvg x=%226%22 y=%2214%22 width=%2252%22 height=%2236%22 viewBox=%22190 130 516 310%22%3E%3Cpath fill=%22%23FAD805%22 d=%22M498.35 265.33A154.8 154.8 0 1 0 498.35 304.67L430.02 304.67A87.46 87.46 0 1 1 430.02 265.33ZM445.2 172.19A151.02 151.02 0 0 1 484.72 228.17A87.46 87.46 0 1 1 484.72 341.83A151.02 151.02 0 0 1 445.2 397.81A154.8 154.8 0 1 0 445.2 172.19Z%22/%3E%3C/svg%3E%3C/svg%3E">
@@ -1195,7 +1195,7 @@ html input[type=checkbox]:focus-visible{outline:2px solid #1b1b1b;outline-offset
 
 /* 5.26: pruhy v Harmonogramu – plánovaný termín je vidět i u nezahájené činnosti (šrafa v barvě objektu + obrys) */
 .htl .pl{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--oc,#6b7785) 30%,#fff) 0 4px,color-mix(in srgb,var(--oc,#6b7785) 12%,#fff) 4px 8px);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--oc,#6b7785) 70%,transparent)}
-.htl .pl.nz{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--oc,#6b7785) 85%,#000 5%)}
+.htl .pl.pnz{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--oc,#6b7785) 85%,#000 5%)}
 .htl .pl.late{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--bad) 22%,#fff) 0 4px,color-mix(in srgb,var(--bad) 8%,#fff) 4px 8px);box-shadow:0 0 0 2px var(--bad)}
 .htl .pl.gs{background:color-mix(in srgb,var(--ink) 16%,transparent);box-shadow:none}
 .htl .ac{box-shadow:inset 0 -2px 0 rgba(0,0,0,.12)}
@@ -1214,6 +1214,15 @@ html input[type=checkbox]:focus-visible{outline:2px solid #1b1b1b;outline-offset
 .epp-r b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hrow.hpat.l2 .hname{padding-left:calc(var(--dp,0) * 22px + 48px)}.hrow.hpat.l2 .hpat-n{font-weight:500}
 .hpat-ck{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;cursor:pointer;margin-left:10px}
+.hnav{display:inline-block;font:500 10.5px var(--f-mono);padding:1px 6px;border-radius:999px;background:var(--info-soft);color:var(--info);margin-left:6px;vertical-align:1px}
+.hmilb{display:inline-block;font:600 10.5px var(--f-mono);padding:1px 6px;border-radius:999px;background:var(--ink);color:#fff;margin-left:6px;vertical-align:1px}.hmilb.over{background:var(--bad);color:#fff;animation:milpulse 1.6s ease-in-out infinite}
+@keyframes milpulse{50%{box-shadow:0 0 0 4px color-mix(in srgb,var(--bad) 25%,transparent)}}
+.htl .hmil{position:absolute;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;background:var(--ink);transform:rotate(45deg);box-shadow:0 0 0 2px #fff;z-index:2}.htl .hmil.over{background:var(--bad)}
+.htl{touch-action:pan-y}.hdrag-tip{position:fixed;z-index:60;background:var(--ink);color:#fff;font:600 12.5px var(--f-mono);padding:5px 9px;border-radius:6px;pointer-events:none;white-space:nowrap}
+.hq-nav{display:flex;flex-direction:column;gap:4px}.hq-nr{display:flex;align-items:center;gap:6px;font-size:13px}.hq-nr .sp{flex:1}.hq-nr input,.hq-nadd input[type=number]{width:56px;border:1px solid var(--line);border-radius:var(--r);padding:3px 6px;background:var(--bg);color:var(--ink)}
+.hq-nadd{display:flex;align-items:center;gap:6px;font-size:13px}.hq-nadd #hq-nin{flex:1;min-width:0;border:1px solid var(--line);border-radius:var(--r);padding:5px 8px;background:var(--bg);color:var(--ink)}.hq-nadd .btn,.hq-mil .btn{padding:4px 10px;font-size:12.5px}
+.hq-mil{display:flex;gap:6px;align-items:center}.hq-mil .btn{text-transform:none;letter-spacing:0;font:500 12.5px var(--f-body)}.hq-mil input{flex:1}
+.milw{border-left:4px solid var(--bad);background:var(--bad-soft);padding:8px 10px;border-radius:4px;margin:8px 0;line-height:1.45}
 .qp.hq{width:min(470px,calc(100vw - 24px))}.hq-l{display:flex;flex-direction:column;gap:4px;font:500 10.5px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}.hq-l input:not([type=hidden]){font:400 14px var(--f-body);letter-spacing:0;text-transform:none;color:var(--ink);border:1px solid var(--line);border-radius:var(--r);padding:6px 8px;background:var(--bg)}.hq2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.hq .ppk{text-transform:none;letter-spacing:0;font-family:var(--f-body)}.hq .epp-r{grid-template-columns:92px 1fr auto 70px}
 .hpp{display:flex;flex-wrap:wrap;gap:6px 18px;margin:4px 0}.hpp-r{display:inline-grid;grid-template-columns:auto 110px auto;gap:6px;align-items:center;font-size:12.5px}.hpp-r em{font-style:normal;font-family:var(--f-mono)}
 </style>
@@ -1468,7 +1477,7 @@ html input[type=checkbox]:focus-visible{outline:2px solid #1b1b1b;outline-offset
 <script>
 (() => {
   const SOURCE = '<!doctype html>\n' + document.documentElement.outerHTML;
-  const APP_VERSION = '5.27';
+  const APP_VERSION = '5.28';
   const WEB_SCRIPT = "https://script.google.com/macros/s/AKfycbwJCT7cNtZyKrk21RItnIu4qu2SsSPhNyYdsbIJ5d8Q91esVBEVe82724ufLctboJb4/exec";  // adresa skriptu Google, vyplní se jen ve webové verzi (Netlify /pc)
   const WEB_HOME = 'https://lovely-gumption-be0f29.netlify.app';
   const KEY_BASE = 'hybernska-rizeni-data-v1';
@@ -2092,6 +2101,11 @@ html input[type=checkbox]:focus-visible{outline:2px solid #1b1b1b;outline-offset
     p.innerHTML = `<h4>${h.hid} · Rychlé úpravy</h4>
       <label class="hq-l">Název<input id="hq-name" value="${esc(h.name)}"></label>
       <div class="hq2"><label class="hq-l">Zahájení<input type="date" id="hq-s" value="${esc(h.start)}"></label><label class="hq-l">Dokončení<input type="date" id="hq-e" value="${esc(h.end)}"></label></div>
+      <div class="hq-l">Návaznost – začíná po činnosti</div>
+      <div id="hq-nav" class="hq-nav"></div>
+      <div class="hq-nadd"><input id="hq-nin" list="hq-ndl" placeholder="Číslo nebo název předchozí činnosti" aria-label="Předchozí činnost"><datalist id="hq-ndl">${D.hmg.filter(x => x.hid !== h.hid && !hNavReach(h, x)).map(x => `<option value="${x.hid} · ${esc(x.name)}">`).join('')}</datalist><span>+</span><input id="hq-nlag" type="number" value="0" aria-label="Dní po konci"><span>dní</span><button type="button" class="btn" id="hq-nok">Navázat</button></div>
+      ${hNasl(h).length ? `<span class="hcap">Na tuto činnost navazuje: ${hNasl(h).map(x => `${x.hid} ${esc(x.name)} (${lagTxt((hNav(x).find(n => n.hid === h.hid) || {}).lag)})`).join(', ')}</span>` : ''}
+      <label class="hq-l">◆ Milník – pevný termín dokončení${canHmg() ? '' : ' (nastaví jen Administrace)'}<span class="hq-mil"><input type="date" id="hq-mil" value="${esc(h.mil || '')}"${canHmg() ? '' : ' disabled'}>${canHmg() ? '<button type="button" class="btn" id="hq-milx">Zrušit milník</button>' : ''}</span></label>
       <div class="hq-l">Podskupiny<span class="hq-seg" role="group"><button type="button" data-hqm="pa">Podlaží</button><button type="button" data-hqm="vl">Vlastní označení</button></span></div>
       <div class="hq-l" id="hq-pa">${patroPicker('hq-patro', hClenVl(h) ? '' : fl0.map(x => x.f).join(', '), 'celý objekt')}</div>
       <div id="hq-vl" class="hq-vl"><label class="hq-l">Název<input id="hq-vn" value="${esc(hClenVl(h) ? h.clen.naz || '' : '')}" placeholder="např. Byty, Sekce, Místnosti"></label>
@@ -2132,6 +2146,16 @@ html input[type=checkbox]:focus-visible{outline:2px solid #1b1b1b;outline-offset
     $('#hq-rgo').onclick = () => { const pf = $('#hq-rp').value.trim() || $('#hq-vn').value.trim().replace(/y$/, '') || 'Část', n = Math.max(1, Math.min(60, Number($('#hq-rn').value) || 1));
       $('#hq-vp').value = Array.from({length: n}, (_, i) => `${pf} ${i + 1}`).join(', '); if (!$('#hq-vn').value.trim()) $('#hq-vn').value = pf; dirtyPct = true; draw(); };
     setMode(mode); draw();
+    let NAV = hNav(h).map(n => ({hid: n.hid, lag: Number(n.lag) || 0}));
+    const drawNav = () => { $('#hq-nav').innerHTML = NAV.length ? NAV.map((n, i) => { const x = hByHid(n.hid); return `<div class="hq-nr"><b>${n.hid}</b> ${esc(x ? x.name : '?')} <span class="hcap">konec ${x ? fmtD(x.end) : ''}</span><span class="sp"></span>+<input type="number" data-nl="${i}" value="${n.lag}" aria-label="Dní po konci"> dní<button type="button" class="ppk-del" data-nx="${i}" title="Zrušit návaznost">×</button></div>`; }).join('') : '<span class="hcap">Bez návaznosti – termín se zadává ručně.</span>';
+      p.querySelectorAll('[data-nl]').forEach(i => i.onchange = () => { NAV[Number(i.dataset.nl)].lag = Math.round(Number(i.value) || 0); });
+      p.querySelectorAll('[data-nx]').forEach(b => b.onclick = () => { NAV.splice(Number(b.dataset.nx), 1); drawNav(); place(); }); };
+    drawNav();
+    $('#hq-nok').onclick = () => { const v = $('#hq-nin').value.trim(), m = v.match(/^(\d+)/); let x = m ? hByHid(m[1]) : D.hmg.find(y => foldName(y.name) === foldName(v));
+      if (!x) { toast('Činnost nenalezena – vyberte ji ze seznamu.'); return; } if (x.hid === h.hid || hNavReach(h, x)) { toast('Tuto činnost navázat nejde – vznikl by kruh.'); return; }
+      NAV = NAV.filter(n => n.hid !== x.hid); NAV.push({hid: x.hid, lag: Math.round(Number($('#hq-nlag').value) || 0)}); $('#hq-nin').value = ''; drawNav(); place(); };
+    $('#hq-nin').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); $('#hq-nok').click(); } };
+    if ($('#hq-milx')) $('#hq-milx').onclick = () => { $('#hq-mil').value = ''; };
     const save = () => {
       if (subEd) { const i = p.querySelector(`[data-hsv="${CSS.escape(subEd)}"]`); if (i) { const k = split(i.value); if (k.length) SUB[subEd] = k; else delete SUB[subEd]; dirtyPct = true; } }
       const name = $('#hq-name').value.trim(); let s = $('#hq-s').value, e = $('#hq-e').value;
@@ -2141,7 +2165,6 @@ html input[type=checkbox]:focus-visible{outline:2px solid #1b1b1b;outline-offset
       if (par) { if (s < par.start) s = par.start; if (e > par.end) e = par.end; if (e < s) e = s; if (s !== $('#hq-s').value || e !== $('#hq-e').value) kl = ' · termín upraven do bloku nadřazené činnosti'; }
       const now = new Date().toISOString(), old = {start: h.start, end: h.end}, oldName = h.name;
       if (name !== oldName) { h.name = name; ls.forEach(t => { if (t.title === oldName) Object.assign(t, {title: name, updatedAt: now, updatedBy: me()}); }); }
-      Object.assign(h, {start: s, end: e}); const nKl = (old.start !== s || old.end !== e) ? hClampKids(h) : 0;
       const l = fl(), was = patraOf(h);
       if (mode === 'vl') { if (l.length) h.clen = {typ: 'vl', naz: $('#hq-vn').value.trim() || 'Podskupiny', pol: l}; else delete h.clen; }
       else { delete h.clen; if (l.join(', ') !== was.join(', ')) h.patro = l.length ? l.join(', ') : undefined; }
@@ -2153,8 +2176,11 @@ html input[type=checkbox]:focus-visible{outline:2px solid #1b1b1b;outline-offset
           else { h.patraPct = vals; h.pct = av; } }
         else { if (ls.length) ls.forEach(t => { if (t.patraPct) { delete t.patraPct; t.updatedAt = now; } setDone(t, one); }); else { delete h.patraPct; h.pct = one; } }
       }
-      closeQuick(); commit(); toast(`Uloženo: ${h.hid} · ${h.name.length > 40 ? h.name.slice(0, 40) + '…' : h.name}${kl}${nKl ? ` · ${nKl} souvisejících posunuto` : ''}`);
-      if (old.start !== s || old.end !== e) askTaskDates(h, old);
+      if (NAV.length) h.nav = NAV; else delete h.nav;
+      if (canHmg()) { const mv = $('#hq-mil').value; if (mv) h.mil = mv; else delete h.mil; }
+      const ns = hNavStart(h); if (ns && ns !== s) { e = addD(ns, dayDiff(s, e)); s = ns; kl += ' · začátek podle návaznosti'; }
+      closeQuick(); toast(`Uloženo: ${h.hid} · ${h.name.length > 40 ? h.name.slice(0, 40) + '…' : h.name}${kl}`);
+      if (!hSetDates(h, s, e)) hNavPo(h, null);
     };
     $('#hq-ok').onclick = save; $('#hq-x').onclick = closeQuick;
     $('#hq-big').onclick = () => { closeQuick(); hKidOpen(h); };
@@ -3238,6 +3264,57 @@ html input[type=checkbox]:focus-visible{outline:2px solid #1b1b1b;outline-offset
     return base.map(f => { const kids = (sub[f] || []).map(c => { const key = f + SEP + c; return {f: c, key, v: pp[key] ? mean(pp[key]) : null}; });
       const v = kids.length ? (kids.some(k => k.v !== null) ? mean(kids.map(k => k.v || 0)) : null) : pp[f] ? mean(pp[f]) : null;
       return {f, v, kids}; }); };
+  /* ---------- 5.28: návaznosti činností (konec předchozí + N dní → začátek) a milníky (pevný termín dokončení, h.mil) ---------- */
+  const hNav = h => Array.isArray(h.nav) ? h.nav.filter(n => n && D.hmg.some(x => x.hid === n.hid)) : [];
+  const hByHid = id => D.hmg.find(x => x.hid === Number(id));
+  const hNasl = h => D.hmg.filter(x => hNav(x).some(n => n.hid === h.hid));
+  const hMilOver = h => h.mil && h.end > h.mil ? dayDiff(h.mil, h.end) : 0;
+  const hNavStart = h => hNav(h).reduce((m, n) => { const p = hByHid(n.hid); const s = addD(p.end, (Number(n.lag) || 0) + 1); return !m || s > m ? s : m; }, '');
+  const hNavReach = (from, to) => { const seen = new Set(), q = [from]; while (q.length) { const x = q.shift(); if (x.hid === to.hid) return true; if (seen.has(x.hid)) continue; seen.add(x.hid); hNasl(x).forEach(s => q.push(s)); } return false; };
+  const lagTxt = l => (l = Number(l) || 0) ? (l > 0 ? '+' : '−') + Math.abs(l) + ' d' : 'hned';
+  // propojené úkoly se stejným termínem jako činnost se posunou s ní (bez dotazu)
+  function hTaskFollow(h, old, rec) { linkedTasks(h).forEach(t => { if ((t.hmg || []).length === 1 && t.start === old.start && t.end === old.end && (t.start !== h.start || t.end !== h.end)) { rec && rec.push({t, start: t.start, end: t.end}); Object.assign(t, {start: h.start, end: h.end, updatedAt: new Date().toISOString(), updatedBy: me()}); } }); }
+  // posune všechny navazující činnosti (oběma směry, délka zůstává); vrací [{h, old}]
+  function hNavCascade(src, seen = new Map()) {
+    const q = [src]; let guard = 0;
+    while (q.length && guard++ < 5000) { const h = q.shift(); hNasl(h).forEach(s => { const ns = hNavStart(s); if (!ns || ns === s.start) return; const dur = dayDiff(s.start, s.end); if (!seen.has(s.hid)) seen.set(s.hid, {start: s.start, end: s.end}); s.start = ns; s.end = addD(ns, dur); hClampKids(s); q.push(s); }); }
+    return seen;
+  }
+  // po změně termínu: posunout navazující, upozornit na milníky, nabídnout zkrácení nebo vrácení
+  function hNavPo(src, old, rec = []) {
+    const seen = hNavCascade(src);
+    seen.forEach((o, hid) => hTaskFollow(hByHid(hid), o, rec));
+    const moved = [...seen.keys()].map(hByHid), over = [src, ...moved].filter(hMilOver);
+    commit();
+    if (!over.length) { if (moved.length) toast(`Posunuto ${moved.length} ${moved.length === 1 ? 'navazující činnost' : moved.length < 5 ? 'navazující činnosti' : 'navazujících činností'}`); return; }
+    const undo = () => { seen.forEach((o, hid) => Object.assign(hByHid(hid), o)); if (old) Object.assign(src, old); rec.forEach(r => Object.assign(r.t, {start: r.start, end: r.end})); commit(); toast('Posun vrácen'); };
+    const cands = m => { const res = new Set(); const dfs = (x, st) => { if (x.hid === src.hid) return true; let ok = false; hNav(x).forEach(n => { const p = hByHid(n.hid); if (p && !st.has(p.hid)) { st.add(p.hid); if (dfs(p, st)) ok = true; st.delete(p.hid); } }); if (ok) res.add(x.hid); return ok; }; dfs(m, new Set([m.hid])); return [...res].map(hByHid); };
+    const plan = over.map(m => ({m, k: hMilOver(m), c: m === src ? [] : cands(m)}));
+    const canCut = plan.some(x => x.c.length);
+    const shorten = () => {
+      const ord = plan.slice().sort((a, b) => a.m.start < b.m.start ? -1 : a.m.start > b.m.start ? 1 : 0);
+      for (let it = 0; it < 4; it++) { let any = false;
+        ord.forEach(({m, c}) => { const K = hMilOver(m); if (!K || !c.length) return; const room = c.map(x => Math.max(0, dayDiff(x.start, x.end))), tot = room.reduce((a, b) => a + b, 0); if (!tot) return;
+          let left = Math.min(K, tot); c.forEach((x, i) => { const cut = Math.min(room[i], Math.ceil(K * room[i] / tot), left); if (cut > 0) { if (!seen.has(x.hid)) seen.set(x.hid, {start: x.start, end: x.end}); x.end = addD(x.end, -cut); hClampKids(x); left -= cut; any = true; } });
+          c.slice().sort((a, b) => a.start < b.start ? -1 : 1).forEach(x => hNavCascade(x, seen)); });
+        if (!any) break; }
+      seen.forEach((o, hid) => hTaskFollow(hByHid(hid), o, rec));
+      commit(); const still = plan.filter(x => hMilOver(x.m));
+      toast(still.length ? `Zkráceno, ale milník ${still[0].m.hid} je pořád překročen o ${hMilOver(still[0].m)} dní` : 'Činnosti zkráceny, milník platí');
+    };
+    confirmModal('Pozor – milník překročen', `${moved.length ? `<p style="margin-top:0">Posunuto ${moved.length} ${moved.length === 1 ? 'navazující činnost' : moved.length < 5 ? 'navazující činnosti' : 'navazujících činností'}.</p>` : ''}
+      ${plan.map(({m, k, c}) => `<div class="milw"><b>◆ ${m.hid} · ${esc(m.name)}</b><br>Milník (pevné dokončení) <b>${fmtDY(m.mil)}</b>, teď vychází dokončení <b>${fmtDY(m.end)}</b> – <b style="color:var(--bad)">o ${k} ${k === 1 ? 'den' : k < 5 ? 'dny' : 'dní'} později</b>. Hrozí penále.
+        ${c.length ? `<br><span class="hcap">Návrh: zkrátit o ${k} dní tyto činnosti před milníkem (poměrně podle délky): ${c.map(x => `${x.hid} ${esc(x.name)} (${dayDiff(x.start, addD(x.end, 1))} dní)`).join(', ')}.</span>` : '<br><span class="hcap">Před milníkem není navázaná činnost, kterou by šlo zkrátit.</span>'}</div>`).join('')}`,
+      canCut ? 'Zkrátit činnosti, aby milník platil' : '', shorten, [['Ponechat (milník překročit)', () => toast('Ponecháno – milník je v Harmonogramu červeně')], ['Vrátit posun', undo]]);
+  }
+  // jedna cesta pro změnu termínu činnosti (tažení myší, rychlé úpravy, formulář HMG)
+  function hSetDates(h, s, e) {
+    const par = h.par ? hByHid(h.par) : null;
+    if (par) { if (s < par.start) s = par.start; if (e > par.end) e = par.end; }
+    if (e < s) e = s;
+    const old = {start: h.start, end: h.end}; if (old.start === s && old.end === e) return false;
+    const rec = []; Object.assign(h, {start: s, end: e}); hClampKids(h); hTaskFollow(h, old, rec); hNavPo(h, old, rec); return true;
+  }
   const hmgPatraVse = () => [...new Set(D.hmg.flatMap(patraOf))].sort((a, b) => patroRank(a) - patroRank(b));
   const hmgSkupVse = () => [...new Set(D.hmg.filter(h => !h.par).map(skupOf))].sort((a, b) => a.localeCompare(b, 'cs'));
   const firmyJmena = () => [...new Map(firmyList().map(f => String(f.firma || '').trim()).filter(Boolean).map(n => [foldName(n), n])).values()].sort((a, b) => a.localeCompare(b, 'cs'));
@@ -3622,11 +3699,12 @@ html input[type=checkbox]:focus-visible{outline:2px solid #1b1b1b;outline-offset
     const span = Math.max(1, dayDiff(lo, hi)), X = s => Math.max(0, Math.min(100, dayDiff(lo, s) / span * 100));
     const ticks = hmgTicks(lo, hi), grid = ticks.filter(t => t[2]).map(t => `<i class="gl" style="left:${t[0]}%"></i>`).join('');
     const tdx = current ? `<i class="td" style="left:${(dayDiff(lo, today) + .5) / span * 100}%"></i>` : '';
-    const behind = rows.filter(h => actualOf(h).v - planPct(h) <= -10).length;
+    const behind = rows.filter(h => actualOf(h).v - planPct(h) <= -10).length, milOver = D.hmg.filter(hMilOver);
     const hd = hmgDateTxt();
     let html = `<div class="hmg"><div class="hmg-top">
         <b style="color:var(--ink)">Hlavní harmonogram</b><span>stav HMG k ${hd} · ${rows.length} činností${behind ? ` · <button type="button" id="h-behind" class="linkish" title="Zobrazit jen tyto činnosti" style="color:var(--bad);font-weight:700">${behind} ${behind === 1 ? 'činnost je' : behind < 5 ? 'činnosti jsou' : 'činností je'} pozadu za plánem o 10 % a víc</button>` : ''}</span>
         <span class="lg"><i class="sw" style="background:repeating-linear-gradient(135deg,#c9d1da 0 3px,#eef1f4 3px 6px);box-shadow:inset 0 0 0 1.5px #6b7785"></i>termín v HMG (šrafa)</span><span class="lg"><i class="sw" style="background:linear-gradient(90deg,#1f6fd1 0 33%,#0f9d74 33% 66%,#7c3fd6 66%)"></i>hotovo (barva objektu)</span><span class="lg"><i class="sw late"></i>pozadu o 10 % a víc</span><span class="lg"><i class="sw" style="background:var(--accent);width:2px;height:12px"></i>dnes</span>
+        ${milOver.length ? `<span class="hmilb over" title="${esc(milOver.map(h => `${h.hid} ${h.name}: milník ${fmtD(h.mil)}, dokončení ${fmtD(h.end)}`).join('; '))}">◆ ${milOver.length} ${milOver.length === 1 ? 'milník překročen' : 'milníky překročeny'}</span>` : ''}
         <button type="button" class="btn no-print" id="h-new" style="padding:4px 10px;font-size:12px">+ Činnost HMG</button>
         <label id="h-all-l" style="margin-left:auto;display:inline-flex;gap:6px;align-items:center;color:var(--ink)"><input type="checkbox" id="h-all" ${S.hmgHideDone ? 'checked' : ''}> Skrýt hotové</label>
       </div>
@@ -3649,9 +3727,9 @@ html input[type=checkbox]:focus-visible{outline:2px solid #1b1b1b;outline-offset
         const xs = X(h.start), xe = X(addD(h.end, 1)), dur = dayDiff(h.start, addD(h.end, 1)), xa = X(addD(h.start, Math.round(dur * a.v / 100)));
         html += `<button type="button" class="hrow${dp ? ' kid' : ''}" data-h="${h.hid}"${dp ? ` data-kid="1" style="--dp:${dp}"` : ''} aria-expanded="${open}">
           <span class="hid">${S.hmgSel ? `<span class="hck${S.hmgSel.has(h.hid) ? ' on' : ''}" aria-hidden="true">${S.hmgSel.has(h.hid) ? '✓' : ''}</span>` : h.hid}</span>
-          <span class="hname">${kids.length ? `<b class="kcar" data-kt="${h.hid}" title="${kOpen ? 'Sbalit' : 'Rozbalit'} související činnosti">${kOpen ? '▾' : '▸'}</b>` : dp ? '<b class="kcar e">·</b>' : ''}${S.hmgBy !== 'obj' && !dp ? `<i class="hob" style="background:${objCol(h.obj)}" title="Objekt ${esc(h.obj)}">${esc(objShort(h.obj))}</i>` : ''}${esc(h.name)}${(() => { const n = hFloors(h).length; return n ? `<span class="hpt hpc${pOpen ? ' on' : ''}" data-hpc="${h.hid}" role="button" title="${pOpen ? 'Sbalit' : 'Ukázat'} podskupiny v grafu">${pOpen ? '▾' : '▸'} ${esc(hClenVl(h) ? hClenTxt(h, n) : ptSuf(h) || hClenTxt(h, n))}</span>` : ''; })()}${ls.length ? `<span class="lk">${ls.length} úk.</span>` : ''}${RO() || S.hmgSel ? '' : `<span class="hplus" data-kadd="${h.hid}" role="button" title="Přidat související činnost pod „${esc(h.name)}“">+</span>`}<small>${kids.length ? `<span class="kcnt">${kids.length} ${kids.length === 1 ? 'související činnost' : kids.length < 5 ? 'související činnosti' : 'souvisejících činností'}</span> · ` : ''}${firmaOf(h) ? `<b class="hfm">${esc(firmaOf(h))}</b> · ` : ''}${esc(h.owner || '—')}${(() => { const u = [...new Set(ls.flatMap(t => taskPeople(t)))].filter(x => x !== 'Bez přiřazení'); return u.length && u.join(' / ') !== (h.owner || '') ? ` · úkol: ${esc(u.join(' / '))}` : ''; })()}</small></span>
+          <span class="hname">${kids.length ? `<b class="kcar" data-kt="${h.hid}" title="${kOpen ? 'Sbalit' : 'Rozbalit'} související činnosti">${kOpen ? '▾' : '▸'}</b>` : dp ? '<b class="kcar e">·</b>' : ''}${S.hmgBy !== 'obj' && !dp ? `<i class="hob" style="background:${objCol(h.obj)}" title="Objekt ${esc(h.obj)}">${esc(objShort(h.obj))}</i>` : ''}${esc(h.name)}${(() => { const n = hFloors(h).length; return n ? `<span class="hpt hpc${pOpen ? ' on' : ''}" data-hpc="${h.hid}" role="button" title="${pOpen ? 'Sbalit' : 'Ukázat'} podskupiny v grafu">${pOpen ? '▾' : '▸'} ${esc(hClenVl(h) ? hClenTxt(h, n) : ptSuf(h) || hClenTxt(h, n))}</span>` : ''; })()}${ls.length ? `<span class="lk">${ls.length} úk.</span>` : ''}${hNav(h).length ? `<span class="hnav" title="Začíná po: ${esc(hNav(h).map(n => `${n.hid} ${hByHid(n.hid).name} ${lagTxt(n.lag)}`).join(', '))}">⤷ po ${hNav(h).map(n => `${n.hid}${Number(n.lag) ? ' ' + lagTxt(n.lag) : ''}`).join(', ')}</span>` : ''}${h.mil ? `<span class="hmilb${hMilOver(h) ? ' over' : ''}" title="Milník – pevné dokončení ${fmtDY(h.mil)}">◆ ${fmtD(h.mil)}${hMilOver(h) ? ` překročen o ${hMilOver(h)} d` : ''}</span>` : ''}${RO() || S.hmgSel ? '' : `<span class="hplus" data-kadd="${h.hid}" role="button" title="Přidat související činnost pod „${esc(h.name)}“">+</span>`}<small>${kids.length ? `<span class="kcnt">${kids.length} ${kids.length === 1 ? 'související činnost' : kids.length < 5 ? 'související činnosti' : 'souvisejících činností'}</span> · ` : ''}${firmaOf(h) ? `<b class="hfm">${esc(firmaOf(h))}</b> · ` : ''}${esc(h.owner || '—')}${(() => { const u = [...new Set(ls.flatMap(t => taskPeople(t)))].filter(x => x !== 'Bez přiřazení'); return u.length && u.join(' / ') !== (h.owner || '') ? ` · úkol: ${esc(u.join(' / '))}` : ''; })()}</small></span>
           <span class="hdt mono hqe" style="font-size:12px" title="Klikněte a upravte termín, název, podlaží a hotovo">${fmtD(h.start)} – ${fmtD(h.end)} ${h.end.slice(2,4)}</span>
-          <span class="htl" title="Termín ${fmtD(h.start)} – ${fmtD(h.end)}">${grid}<i class="pl${cls === 'bad' ? ' late' : ''}${a.v <= 0 ? ' nz' : ''}" style="--oc:${objCol(h.obj)};left:${xs}%;width:${Math.max(.6, xe - xs)}%"></i><i class="ac" style="--oc:${objCol(h.obj)};left:${xs}%;width:${Math.max(0, xa - xs)}%"></i>${tdx}</span>
+          <span class="htl" title="Termín ${fmtD(h.start)} – ${fmtD(h.end)}">${grid}<i class="pl${cls === 'bad' ? ' late' : ''}${a.v <= 0 ? ' pnz' : ''}" style="--oc:${objCol(h.obj)};left:${xs}%;width:${Math.max(.6, xe - xs)}%"></i><i class="ac" style="--oc:${objCol(h.obj)};left:${xs}%;width:${Math.max(0, xa - xs)}%"></i>${tdx}${h.mil && h.mil >= lo && h.mil < hi ? `<i class="hmil${hMilOver(h) ? ' over' : ''}" data-mil="${h.hid}" style="left:${(dayDiff(lo, h.mil) + 1) / span * 100}%" title="Milník ${fmtDY(h.mil)}${canHmg() ? ' – posuňte myší' : ''}"></i>` : ''}</span>
           <span class="hn hplan">${p} %</span>
           <span class="hn hact" title="Klikněte a upravte hotovo (i po podlažích)">${a.v} %${a.src === 'HMG' && !dp ? '<sup style="color:var(--muted);font-size:9px"> HMG</sup>' : ''}</span>
           <span class="dev ${cls}">${dv > 0 ? '+' : ''}${dv} %</span>
@@ -3661,7 +3739,7 @@ html input[type=checkbox]:focus-visible{outline:2px solid #1b1b1b;outline-offset
             html += `<button type="button" class="hrow hpat${lvl ? ' l2' : ''}" data-hpf="${h.hid}" data-f="${esc(key)}" style="--dp:${dp}" title="Klikněte a upravte hotovo: ${esc(key)}">
               <span class="hid"></span><span class="hname"><span class="hpat-n">↳ ${esc(lab)}</span></span>
               <span class="hdt mono" style="font-size:11px;color:var(--muted)">${fmtD(h.start)} – ${fmtD(h.end)}</span>
-              <span class="htl">${grid}<i class="pl${fcls === 'bad' ? ' late' : ''}${v <= 0 ? ' nz' : ''}" style="--oc:${objCol(h.obj)};left:${xs}%;width:${Math.max(.6, xe - xs)}%"></i><i class="ac" style="--oc:${objCol(h.obj)};left:${xs}%;width:${Math.max(0, xf - xs)}%"></i>${tdx}</span>
+              <span class="htl">${grid}<i class="pl${fcls === 'bad' ? ' late' : ''}${v <= 0 ? ' pnz' : ''}" style="--oc:${objCol(h.obj)};left:${xs}%;width:${Math.max(.6, xe - xs)}%"></i><i class="ac" style="--oc:${objCol(h.obj)};left:${xs}%;width:${Math.max(0, xf - xs)}%"></i>${tdx}</span>
               <span class="hn hplan">${p} %</span><span class="hn hact">${v} %</span><span class="dev ${fcls}">${fdv > 0 ? '+' : ''}${fdv} %</span></button>`; };
           fs.forEach(x => { pRow(x.f, x.f, x.v !== null ? x.v : anyV ? 0 : a.v, 0); x.kids.forEach(k => pRow(k.f, k.key, k.v !== null ? k.v : 0, 1)); }); }
         if (open) {
@@ -3731,9 +3809,31 @@ html input[type=checkbox]:focus-visible{outline:2px solid #1b1b1b;outline-offset
     v.querySelectorAll('[data-gadd]').forEach(b => b.onclick = e => { e.stopPropagation(); const g = gmap[b.dataset.gadd]; if (!g) return; const h0 = g.hs[0];
       const obj = /^(Dvůr|Před)/.test(h0.obj) ? '' : h0.obj.length <= 4 && !h0.obj.includes(',') ? h0.obj.split('').join(', ') : h0.obj;
       openEditor(null, {title: '', owner: '', obj, start: today, end: '', done: 0, status: 'todo', hmg: [], note: ''}, null, {skup: skupOf(h0), pod: b.closest('.l1') ? podOf(h0) : '', label: g.label}); });
+    // 5.28: tažení pruhů myší (střed = posun, okraj = začátek / konec) a milníků (◆, jen Administrace)
+    if (!RO() && !S.hmgSel) v.querySelectorAll('.hrow[data-h] .htl').forEach(tl => {
+      const h = D.hmg.find(x => x.hid === Number(tl.closest('.hrow').dataset.h)), pl = tl.querySelector('.pl'), ac = tl.querySelector('.ac'), mk = tl.querySelector('[data-mil]'); if (!h || !pl) return;
+      const edge = (e, r) => e.clientX - r.left < 7 ? 'l' : r.right - e.clientX < 7 ? 'r' : 'm';
+      tl.onpointermove = e => { if (tl.dataset.drag) return; const r = pl.getBoundingClientRect(); tl.style.cursor = mk && Math.abs(e.clientX - mk.getBoundingClientRect().left - 5) < 7 && canHmg() ? 'ew-resize' : e.clientX >= r.left - 3 && e.clientX <= r.right + 3 ? (edge(e, r) === 'm' ? 'grab' : 'ew-resize') : ''; };
+      tl.onpointerdown = e => { if (e.button) return; const r = pl.getBoundingClientRect(), w = tl.getBoundingClientRect().width, dpp = span / w;
+        const onMil = mk && canHmg() && Math.abs(e.clientX - mk.getBoundingClientRect().left - 5) < 7;
+        if (!onMil && (e.clientX < r.left - 3 || e.clientX > r.right + 3)) return;
+        e.preventDefault(); e.stopPropagation(); const mode = onMil ? 'mil' : edge(e, r), x0 = e.clientX, s0 = h.start, e0 = h.end, m0 = h.mil; let ds = s0, de = e0, dm = m0, moved = false;
+        const tip = document.createElement('div'); tip.className = 'hdrag-tip'; document.body.appendChild(tip); tl.dataset.drag = '1'; tl.setPointerCapture(e.pointerId);
+        tl.onpointermove = ev => { const d = Math.round((ev.clientX - x0) * dpp); if (Math.abs(ev.clientX - x0) > 3) moved = true; if (!moved) return;
+          if (mode === 'mil') { dm = addD(m0, d); mk.style.left = (dayDiff(lo, dm) + 1) / span * 100 + '%'; tip.textContent = `◆ Milník ${fmtDY(dm)}`; }
+          else { ds = mode === 'r' ? s0 : addD(s0, d); de = mode === 'l' ? e0 : addD(e0, d); if (de < ds) { if (mode === 'l') ds = de; else de = ds; }
+            pl.style.left = X(ds) + '%'; pl.style.width = Math.max(.6, X(addD(de, 1)) - X(ds)) + '%'; if (ac) ac.style.left = X(ds) + '%';
+            tip.textContent = `${fmtD(ds)} – ${fmtDY(de)} · ${dayDiff(ds, addD(de, 1))} dní${hNasl(h).length ? ' · posune i navazující' : ''}`; }
+          tip.style.left = Math.max(8, Math.min(ev.clientX + 14, innerWidth - tip.offsetWidth - 8)) + 'px'; tip.style.top = ev.clientY - 36 + 'px'; };
+        const end = () => { tl.onpointermove = null; tl.onpointerup = tl.onpointercancel = null; delete tl.dataset.drag; tip.remove(); if (!moved) return; S.hDragT = Date.now();
+          if (mode === 'mil') { h.mil = dm; commit(); toast(`Milník ${h.hid} posunut na ${fmtDY(dm)}`); if (hMilOver(h)) hNavPo(h, null); return; }
+          if (!hSetDates(h, ds, de)) renderHmg(); };
+        tl.onpointerup = end; tl.onpointercancel = end; };
+    });
     v.querySelectorAll('[data-hpf]').forEach(b => b.onclick = () => { const h = D.hmg.find(x => x.hid === Number(b.dataset.hpf)); if (h) hmgRychle(h, b.querySelector('.hact') || b, b.dataset.f); });
     if ($('#h-pat')) $('#h-pat').onchange = () => { S.hmgPatAll = !S.hmgPatAll; S.hmgPatOpen = new Set(); store.set('hyb-hmgpat', S.hmgPatAll ? '1' : ''); renderHmg(); };
     v.querySelectorAll('.hrow[data-h]').forEach(b => b.onclick = e => { const id = Number(b.dataset.h);
+      if (Date.now() - (S.hDragT || 0) < 500) return;
       if (!S.hmgSel && e.target.closest('[data-hpc]')) { e.stopPropagation(); S.hmgPatOpen.has(id) ? S.hmgPatOpen.delete(id) : S.hmgPatOpen.add(id); renderHmg(); return; }
       if (!S.hmgSel && e.target.closest('.hqe, .hact')) { const h = D.hmg.find(x => x.hid === id); if (h) hmgRychle(h, e.target.closest('.hqe, .hact'), e.target.closest('.hact') ? 'pct' : ''); return; }
       if (b.dataset.kid && !S.hmgSel && !e.target.closest('.hact')) { const k = D.hmg.find(x => x.hid === id); if (k) hKidOpen(k); return; }
@@ -3771,12 +3871,12 @@ html input[type=checkbox]:focus-visible{outline:2px solid #1b1b1b;outline-offset
         x.objOrder = objOrderOf(x.obj);
         const old = orig && {start: orig.start, end: orig.end};
         if (orig) {
-          if (orig.hid !== x.hid) D.tasks.forEach(t => { t.hmg = (t.hmg || []).map(id => id === String(orig.hid) ? String(x.hid) : id); });
+          if (orig.hid !== x.hid) { D.tasks.forEach(t => { t.hmg = (t.hmg || []).map(id => id === String(orig.hid) ? String(x.hid) : id); }); D.hmg.forEach(y => { (y.nav || []).forEach(n => { if (n.hid === orig.hid) n.hid = x.hid; }); if (y.par === orig.hid) y.par = x.hid; }); }
           Object.assign(orig, x); S.hmgOpen.delete(Number(hf.dataset.hid)); S.hmgOpen.add(x.hid);
         } else { D.hmg.push(x); S.hmgOpen.add(x.hid); }
         const nKl = orig ? hClampKids(orig) : 0;
         S.hmgEdit = null; S.hmgNewPreset = null; commit(); toast((orig ? 'Činnost HMG uložena' : 'Činnost přidána do HMG') + (nKl ? ` · ${nKl} podpoložek posunuto do nového termínu` : ''));
-        if (orig && (old.start !== orig.start || old.end !== orig.end)) askTaskDates(orig, old);
+        if (orig && (old.start !== orig.start || old.end !== orig.end)) { askTaskDates(orig, old); hNavPo(orig, old); }
       };
       const del = $('#hf-del');
       if (del) { let armed = null; del.onclick = () => { if (hmgZakaz()) return;
