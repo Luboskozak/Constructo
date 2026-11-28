@@ -2,7 +2,7 @@
 <html lang="cs">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-hashes' 'sha256-9f8ZK5epjuMsYtXFjPqrgJI0L4QOAUYmJdHtT+RSH/c=' 'sha256-JJLKsMgBwKOK0NkeL2peZrQtNkc3RrsNxQJvZ9lDIew=' 'sha256-MguIPR6qNR8D3B+eAlK+bIRTZe8t3wkOY4B/56Me9FU=' 'sha256-MwGYjWzacjktbHnMlk4U1Qs778Ic+k42mJ73AoEZTx4=' 'sha256-rL0wmTiVOalf80jjHKJRkCqodIQ+tJkD/9DCrHxb5Ak=' 'sha256-RBNvo1WzZ4oRRq0W9+hknpT7T8If536DEMBg9hyq/4o=' 'sha256-yNz6wjsWn9w8ZacIAfIZQb1y4lH6CgXBR4r3CX3Hd1Y=' 'sha256-Jw5QU60J4WaHTVQJfCsFpSKDKI9T8enyNCwSeAdCDis=' 'sha256-l0NjNHRDdMgsglADSCDolgIUiDlKl5CseavP7FiDMOg='; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-hashes' 'sha256-9f8ZK5epjuMsYtXFjPqrgJI0L4QOAUYmJdHtT+RSH/c=' 'sha256-JJLKsMgBwKOK0NkeL2peZrQtNkc3RrsNxQJvZ9lDIew=' 'sha256-MguIPR6qNR8D3B+eAlK+bIRTZe8t3wkOY4B/56Me9FU=' 'sha256-MwGYjWzacjktbHnMlk4U1Qs778Ic+k42mJ73AoEZTx4=' 'sha256-rL0wmTiVOalf80jjHKJRkCqodIQ+tJkD/9DCrHxb5Ak=' 'sha256-RBNvo1WzZ4oRRq0W9+hknpT7T8If536DEMBg9hyq/4o=' 'sha256-yNz6wjsWn9w8ZacIAfIZQb1y4lH6CgXBR4r3CX3Hd1Y=' 'sha256-Jw5QU60J4WaHTVQJfCsFpSKDKI9T8enyNCwSeAdCDis=' 'sha256-RIjvR/WETJ5ttoAzWe4yiDP0DWMx7R3qrTBwoESMO0c='; object-src 'none'; base-uri 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Constructo · Hybernská</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http%3A//www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23131518%22/%3E%3Csvg x=%226%22 y=%2214%22 width=%2252%22 height=%2236%22 viewBox=%22190 130 516 310%22%3E%3Cpath fill=%22%23FAD805%22 d=%22M498.35 265.33A154.8 154.8 0 1 0 498.35 304.67L430.02 304.67A87.46 87.46 0 1 1 430.02 265.33ZM445.2 172.19A151.02 151.02 0 0 1 484.72 228.17A87.46 87.46 0 1 1 484.72 341.83A151.02 151.02 0 0 1 445.2 397.81A154.8 154.8 0 1 0 445.2 172.19Z%22/%3E%3C/svg%3E%3C/svg%3E">
@@ -1192,6 +1192,18 @@ html input[type=checkbox]:checked{border-color:#2f9e4f!important;background:#34a
 html input[type=checkbox]:indeterminate{border-color:#bbb!important;background:#f1f1f1!important}
 html input[type=checkbox]:disabled{opacity:.55;cursor:default}
 html input[type=checkbox]:focus-visible{outline:2px solid #1b1b1b;outline-offset:2px}
+
+/* 5.26: pruhy v Harmonogramu – plánovaný termín je vidět i u nezahájené činnosti (šrafa v barvě objektu + obrys) */
+.htl .pl{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--oc,#6b7785) 30%,#fff) 0 4px,color-mix(in srgb,var(--oc,#6b7785) 12%,#fff) 4px 8px);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--oc,#6b7785) 70%,transparent)}
+.htl .pl.nz{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--oc,#6b7785) 85%,#000 5%)}
+.htl .pl.late{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--bad) 22%,#fff) 0 4px,color-mix(in srgb,var(--bad) 8%,#fff) 4px 8px);box-shadow:0 0 0 2px var(--bad)}
+.htl .pl.gs{background:color-mix(in srgb,var(--ink) 16%,transparent);box-shadow:none}
+.htl .ac{box-shadow:inset 0 -2px 0 rgba(0,0,0,.12)}
+.epp{display:flex;flex-direction:column;gap:6px;margin-top:8px}.epp-r{display:grid;grid-template-columns:70px 1fr auto 86px;gap:8px;align-items:center}.epp-r b{font-size:13.5px}
+.epp-b{position:relative;height:12px;border-radius:6px;background:var(--soft,#eee);overflow:hidden;min-width:60px}.epp-b i{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:#f2c200}.epp-b i.go{background:#f2c200}.epp-b i.ok{background:#34a853}
+.epp-q{display:flex;gap:3px}.epp-q button{border:1px solid var(--line,#ddd);background:var(--card,#fff);border-radius:6px;padding:2px 6px;font:500 11.5px var(--f-mono);cursor:pointer}.epp-q button.on{background:#1b1b1b;color:#fff;border-color:#1b1b1b}
+.epp-r .pin input{width:56px}.epp-sum{font-size:13px;color:var(--muted)}.epp-sum b{color:var(--ink)}
+.hpp{display:flex;flex-wrap:wrap;gap:6px 18px;margin:4px 0}.hpp-r{display:inline-grid;grid-template-columns:auto 110px auto;gap:6px;align-items:center;font-size:12.5px}.hpp-r em{font-style:normal;font-family:var(--f-mono)}
 </style>
 </head>
 <body>
@@ -1444,7 +1456,7 @@ html input[type=checkbox]:focus-visible{outline:2px solid #1b1b1b;outline-offset
 <script>
 (() => {
   const SOURCE = '<!doctype html>\n' + document.documentElement.outerHTML;
-  const APP_VERSION = '5.25';
+  const APP_VERSION = '5.26';
   const WEB_SCRIPT = "https://script.google.com/macros/s/AKfycbwJCT7cNtZyKrk21RItnIu4qu2SsSPhNyYdsbIJ5d8Q91esVBEVe82724ufLctboJb4/exec";  // adresa skriptu Google, vyplní se jen ve webové verzi (Netlify /pc)
   const WEB_HOME = 'https://lovely-gumption-be0f29.netlify.app';
   const KEY_BASE = 'hybernska-rizeni-data-v1';
@@ -3095,14 +3107,14 @@ html input[type=checkbox]:focus-visible{outline:2px solid #1b1b1b;outline-offset
           <div class="ppk-list">${all.map(x => `<div class="ppk-r"><label><input type="checkbox" value="${esc(x)}"${v.includes(x) ? ' checked' : ''}> ${esc(x)}</label>${list.includes(x) && canHmg() ? `<button type="button" class="ppk-del" data-pdel="${esc(x)}" title="Odebrat podlaží ze seznamu stavby">×</button>` : ''}</div>`).join('')}</div>
           ${!canHmg() ? '' : `<div class="ppk-add"><input placeholder="Nové podlaží, např. 8. NP" aria-label="Nové podlaží"><button type="button" class="btn" data-pa="add">+ Přidat</button></div>`}
           <div class="ppk-foot"><span class="hcap">Nic nezaškrtnuto = ${esc(ph)}</span><button type="button" class="btn primary" data-pa="ok">Hotovo</button></div>`;
-        const put = () => { inp.value = all.filter(x => pan.querySelector(`input[type=checkbox][value="${CSS.escape(x)}"]`)?.checked).join(', '); show(); };
+        const put = () => { inp.value = all.filter(x => pan.querySelector(`input[type=checkbox][value="${CSS.escape(x)}"]`)?.checked).join(', '); show(); inp.dispatchEvent(new Event('change')); };
         pan.querySelectorAll('input[type=checkbox]').forEach(c => c.onchange = put);
         pan.querySelectorAll('[data-pa]').forEach(b => b.onclick = e => { e.preventDefault(); const a = b.dataset.pa;
           if (a === 'all' || a === 'none') { pan.querySelectorAll('input[type=checkbox]').forEach(c => c.checked = a === 'all'); put(); }
           else if (a === 'ok') { pan.hidden = true; }
           else if (a === 'add') { const ni = pan.querySelector('.ppk-add input'), n = ni.value.trim().replace(/^(\d)\s*\.?\s*(np|pp)$/i, (m, d, k) => `${d}. ${k.toUpperCase()}`); if (!n) { ni.focus(); return; }
             const l = patraSeznam(); if (!l.some(x => foldName(x) === foldName(n))) { l.push(n); l.sort((a, b) => patroRank(a) - patroRank(b)); D.project.patra = l; persist(); markDirty(); toast(`Podlaží ${n} přidáno do seznamu stavby`); }
-            inp.value = [...vyb(), n].filter((x, i, a) => a.indexOf(x) === i).join(', '); show(); draw(); } });
+            inp.value = [...vyb(), n].filter((x, i, a) => a.indexOf(x) === i).join(', '); show(); inp.dispatchEvent(new Event('change')); draw(); } });
         pan.querySelectorAll('[data-pdel]').forEach(b => b.onclick = e => { e.preventDefault(); const n = b.dataset.pdel; D.project.patra = patraSeznam().filter(x => x !== n); persist(); markDirty(); toast(`Podlaží ${n} odebráno ze seznamu (u činností zůstává)`); draw(); });
         const ni = pan.querySelector('.ppk-add input'); if (ni) ni.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); pan.querySelector('[data-pa=add]').click(); } };
       };
@@ -3507,7 +3519,7 @@ html input[type=checkbox]:focus-visible{outline:2px solid #1b1b1b;outline-offset
     const hd = hmgDateTxt();
     let html = `<div class="hmg"><div class="hmg-top">
         <b style="color:var(--ink)">Hlavní harmonogram</b><span>stav HMG k ${hd} · ${rows.length} činností${behind ? ` · <button type="button" id="h-behind" class="linkish" title="Zobrazit jen tyto činnosti" style="color:var(--bad);font-weight:700">${behind} ${behind === 1 ? 'činnost je' : behind < 5 ? 'činnosti jsou' : 'činností je'} pozadu za plánem o 10 % a víc</button>` : ''}</span>
-        <span class="lg"><i class="sw" style="background:color-mix(in srgb,var(--muted) 28%,transparent)"></i>termín v HMG</span><span class="lg"><i class="sw" style="background:linear-gradient(90deg,#1f6fd1 0 33%,#0f9d74 33% 66%,#7c3fd6 66%)"></i>hotovo (barva objektu)</span><span class="lg"><i class="sw late"></i>pozadu o 10 % a víc</span><span class="lg"><i class="sw" style="background:var(--accent);width:2px;height:12px"></i>dnes</span>
+        <span class="lg"><i class="sw" style="background:repeating-linear-gradient(135deg,#c9d1da 0 3px,#eef1f4 3px 6px);box-shadow:inset 0 0 0 1.5px #6b7785"></i>termín v HMG (šrafa)</span><span class="lg"><i class="sw" style="background:linear-gradient(90deg,#1f6fd1 0 33%,#0f9d74 33% 66%,#7c3fd6 66%)"></i>hotovo (barva objektu)</span><span class="lg"><i class="sw late"></i>pozadu o 10 % a víc</span><span class="lg"><i class="sw" style="background:var(--accent);width:2px;height:12px"></i>dnes</span>
         <button type="button" class="btn no-print" id="h-new" style="padding:4px 10px;font-size:12px">+ Činnost HMG</button>
         <label id="h-all-l" style="margin-left:auto;display:inline-flex;gap:6px;align-items:center;color:var(--ink)"><input type="checkbox" id="h-all" ${S.hmgHideDone ? 'checked' : ''}> Skrýt hotové</label>
       </div>
@@ -3532,7 +3544,7 @@ html input[type=checkbox]:focus-visible{outline:2px solid #1b1b1b;outline-offset
           <span class="hid">${S.hmgSel ? `<span class="hck${S.hmgSel.has(h.hid) ? ' on' : ''}" aria-hidden="true">${S.hmgSel.has(h.hid) ? '✓' : ''}</span>` : h.hid}</span>
           <span class="hname">${kids.length ? `<b class="kcar" data-kt="${h.hid}" title="${kOpen ? 'Sbalit' : 'Rozbalit'} související činnosti">${kOpen ? '▾' : '▸'}</b>` : dp ? '<b class="kcar e">·</b>' : ''}${S.hmgBy !== 'obj' && !dp ? `<i class="hob" style="background:${objCol(h.obj)}" title="Objekt ${esc(h.obj)}">${esc(objShort(h.obj))}</i>` : ''}${esc(h.name)}${ptSuf(h) ? `<span class="hpt">${esc(ptSuf(h))}</span>` : ''}${ls.length ? `<span class="lk">${ls.length} úk.</span>` : ''}${RO() || S.hmgSel ? '' : `<span class="hplus" data-kadd="${h.hid}" role="button" title="Přidat související činnost pod „${esc(h.name)}“">+</span>`}<small>${kids.length ? `<span class="kcnt">${kids.length} ${kids.length === 1 ? 'související činnost' : kids.length < 5 ? 'související činnosti' : 'souvisejících činností'}</span> · ` : ''}${firmaOf(h) ? `<b class="hfm">${esc(firmaOf(h))}</b> · ` : ''}${esc(h.owner || '—')}${(() => { const u = [...new Set(ls.flatMap(t => taskPeople(t)))].filter(x => x !== 'Bez přiřazení'); return u.length && u.join(' / ') !== (h.owner || '') ? ` · úkol: ${esc(u.join(' / '))}` : ''; })()}</small></span>
           <span class="hdt mono" style="font-size:12px">${fmtD(h.start)} – ${fmtD(h.end)} ${h.end.slice(2,4)}</span>
-          <span class="htl" title="Termín ${fmtD(h.start)} – ${fmtD(h.end)}">${grid}<i class="pl${cls === 'bad' ? ' late' : ''}" style="left:${xs}%;width:${Math.max(.6, xe - xs)}%"></i><i class="ac" style="--oc:${objCol(h.obj)};left:${xs}%;width:${Math.max(0, xa - xs)}%"></i>${tdx}</span>
+          <span class="htl" title="Termín ${fmtD(h.start)} – ${fmtD(h.end)}">${grid}<i class="pl${cls === 'bad' ? ' late' : ''}${a.v <= 0 ? ' nz' : ''}" style="--oc:${objCol(h.obj)};left:${xs}%;width:${Math.max(.6, xe - xs)}%"></i><i class="ac" style="--oc:${objCol(h.obj)};left:${xs}%;width:${Math.max(0, xa - xs)}%"></i>${tdx}</span>
           <span class="hn hplan">${p} %</span>
           <span class="hn hact" title="Klikněte a upravte procenta">${a.v} %${a.src === 'HMG' && !dp ? '<sup style="color:var(--muted);font-size:9px"> HMG</sup>' : ''}</span>
           <span class="dev ${cls}">${dv > 0 ? '+' : ''}${dv} %</span>
@@ -3540,6 +3552,7 @@ html input[type=checkbox]:focus-visible{outline:2px solid #1b1b1b;outline-offset
         if (open) {
           html += `<div class="hexp">
             <span class="hsk">Skupina <b>${esc(skupOf(h))}${podOf(h) ? ' › ' + esc(podOf(h)) : ''}</b> · firma provádějící <b>${esc(firmaOf(h) || 'nezadána')}</b>${h.firma ? '' : firmaOf(h) ? ' (z propojených úkolů)' : ''} · patro <b>${esc(patroTxt(h) || 'celý objekt')}</b>${RO() ? '' : ` <button type="button" class="btn" data-hsk="${h.hid}">Skupina, firma, patro…</button>`}</span>
+            ${(() => { const pp = {}; ls.forEach(t => Object.entries(t.patraPct || {}).forEach(([f, v]) => { (pp[f] ||= []).push(Number(v) || 0); })); const fs = Object.keys(pp).sort((a, b) => patroRank(a) - patroRank(b)); return fs.length ? `<span class="hpp">${fs.map(f => { const v = Math.round(pp[f].reduce((a, b) => a + b, 0) / pp[f].length); return `<span class="hpp-r"><b>${esc(f)}</b><span class="epp-b"><i style="width:${v}%" class="${v >= 100 ? 'ok' : v > 0 ? 'go' : ''}"></i></span><em>${v} %</em></span>`; }).join('')}</span>` : ''; })()}
             <span class="hcap">V HMG k ${hd}: hotovo ${h.pct} % · plán k dnešku ${p} % · ${a.src === 'úkoly' ? `skutečnost z ${a.n} propojených úkolů ${a.v} %` : 'zatím bez úkolu, počítá se se stavem z HMG'}</span>
             ${ls.length ? `<ul>${ls.map(t => `<li><span class="pill s-${eff(t)}">${STATUS[eff(t)]}</span> <a href="#" data-t="${esc(t.id)}">${esc(t.title)}</a> · ${esc(ownerTxt(t))} · <a href="#" class="num qpct" data-t="${esc(t.id)}" title="Klikněte a upravte procenta">${Number(t.done)||0} %</a> · ${fmtD(t.start)} – ${fmtD(t.end)}</li>`).join('')}</ul>` : ''}
             ${S.hmgEdit === h.hid ? hmgForm(h, false) : `<div style="display:flex;gap:8px;flex-wrap:wrap">${RO() ? '' : `<button type="button" class="btn" data-kadd="${h.hid}">+ Související činnost</button>`}<button type="button" class="btn" data-mk="${h.hid}">+ Úkol z této činnosti</button><button type="button" class="btn" data-he="${h.hid}">Upravit činnost HMG</button></div>`}
@@ -3900,6 +3913,9 @@ html input[type=checkbox]:focus-visible{outline:2px solid #1b1b1b;outline-offset
     const parBlk = S.editPar || (t ? hParOf(t.hmg || []).map(h => D.hmg.find(y => y.hid === h.par)).find(Boolean) : null);
     const hmgMine = hParOf(d.hmg || []);
     const kidsMine = hmgMine.flatMap(h => hKids(h));
+    // 5.26 (Luboš 28. 11.): podlaží v okně činnosti a hotovo pro každé podlaží zvlášť (t.patraPct {patro: %}); celkem = průměr
+    S.editPP = Object.assign({}, d.patraPct || {});
+    const pp0 = Object.keys(S.editPP).length ? Object.keys(S.editPP).join(', ') : hmgMine[0] ? patraOf(hmgMine[0]).join(', ') : '';
     S.editTeam = [...new Set(d.team || [])].filter(x => x && x !== d.owner);
     S.editSub = clone(d.sub || []);
     const own = owners().filter(n => n !== 'Bez přiřazení');
@@ -3927,6 +3943,7 @@ html input[type=checkbox]:focus-visible{outline:2px solid #1b1b1b;outline-offset
           <div class="fld"><label for="e-start">Zahájení</label><input id="e-start" type="date" value="${esc(d.start)}"${parBlk ? ` min="${parBlk.start}" max="${parBlk.end}"` : ''}></div>
           <div class="fld"><label for="e-end">Dokončení</label><input id="e-end" type="date" value="${esc(d.end)}"${parBlk ? ` min="${parBlk.start}" max="${parBlk.end}"` : ''}></div>
         </div>
+        <div class="fld epat"><label>Podlaží</label>${patroPicker('e-patro', pp0, 'celý objekt')}<div id="e-pp"></div></div>
         <div class="fld"><label for="e-done">Hotovo</label>
           <div class="rng"><input id="e-done" type="range" min="0" max="100" step="5" value="${Number(d.done)||0}"><label class="pin"><input id="e-done-n" type="number" min="0" max="100" step="1" inputmode="numeric" value="${Number(d.done)||0}" aria-label="Hotovo v procentech"> %</label></div>
           <span class="rng-hint" id="e-rem">zbývá ${100-(Number(d.done)||0)} %</span>
@@ -3958,6 +3975,21 @@ html input[type=checkbox]:focus-visible{outline:2px solid #1b1b1b;outline-offset
     S.closeEditor = close;
     $('#scrim').onclick = close; $('#d-close').onclick = close; $('#d-cancel').onclick = close;
     const rng = $('#e-done'), num = $('#e-done-n'), rem = $('#e-rem');
+    patroPickerBind($('#d-form'));
+    const ppList = () => String($('#e-patro').value || '').split(/\s*[,;]\s*/).filter(Boolean);
+    const drawPP = () => {
+      const box = $('#e-pp'), fl = ppList(); if (!box) return;
+      if (!fl.length) { box.innerHTML = '<span class="rng-hint">Celý objekt – hotovo se zadává jedním číslem níže. Vyberte podlaží a budete sledovat každé zvlášť.</span>'; rng.disabled = num.disabled = false; return; }
+      fl.forEach(f => { if (!(f in S.editPP)) S.editPP[f] = fl.length === 1 ? pct(num.value) : 0; });
+      const avg = () => Math.round(fl.reduce((a, f) => a + (Number(S.editPP[f]) || 0), 0) / fl.length);
+      box.innerHTML = `<div class="epp">${fl.map(f => { const v = Number(S.editPP[f]) || 0; return `<div class="epp-r"><b>${esc(f)}</b><span class="epp-b"><i style="width:${v}%" class="${v >= 100 ? 'ok' : v > 0 ? 'go' : ''}"></i></span><span class="epp-q">${[0, 25, 50, 75, 100].map(n => `<button type="button" data-ppf="${esc(f)}" data-ppv="${n}" class="${v === n ? 'on' : ''}">${n}</button>`).join('')}</span><label class="pin"><input type="number" min="0" max="100" step="1" data-ppn="${esc(f)}" value="${v}"> %</label></div>`; }).join('')}
+        <div class="epp-sum">Hotovo celkem = průměr podlaží: <b>${avg()} %</b></div></div>`;
+      const set = (f, v) => { S.editPP[f] = pct(v); const a = avg(); rng.value = num.value = a; sync(a); drawPP(); };
+      box.querySelectorAll('[data-ppv]').forEach(b => b.onclick = () => set(b.dataset.ppf, b.dataset.ppv));
+      box.querySelectorAll('[data-ppn]').forEach(i => { i.onchange = () => set(i.dataset.ppn, i.value); i.oninput = () => { S.editPP[i.dataset.ppn] = pct(i.value); const bar = i.closest('.epp-r').querySelector('.epp-b i'); bar.style.width = pct(i.value) + '%'; const a = avg(); box.querySelector('.epp-sum b').textContent = a + ' %'; rng.value = num.value = a; sync(a); }; i.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); i.blur(); } }; });
+      const a = avg(); rng.value = num.value = a; rng.disabled = num.disabled = true;
+    };
+    $('#e-patro').addEventListener('change', drawPP);
     // 5.09: malý Gantt v okně – rámec nadřazené činnosti, ostatní související činnosti a tato (živě podle zadaného termínu)
     const drawMini = () => {
       const box = $('#e-mini'); if (!box) return;
@@ -4003,6 +4035,7 @@ html input[type=checkbox]:focus-visible{outline:2px solid #1b1b1b;outline-offset
     drawMini();
     const sync = v => { rem.textContent = 'zbývá ' + (100 - v) + ' %'; };
     linkPct(rng, num, sync);
+    drawPP(); if (ppList().length) sync(pct(num.value));
     // dílčí úkoly 1, 2, 3… – text, komu (jen lidé z týmu), do kdy, splněno
     const fri = (() => { const x = pd(today), w = x.getDay(); return addD(today, w <= 5 ? 5 - w : 6); })();
     const drawSub = () => {
@@ -4266,6 +4299,8 @@ html input[type=checkbox]:focus-visible{outline:2px solid #1b1b1b;outline-offset
       supplier: $('#e-sup').value.trim(), start: $('#e-start').value, end: $('#e-end').value,
       done, status, note: $('#e-note').value.trim(), updatedAt: now, updatedBy: me(), hmg: [...S.editHmg], sub
     };
+    const ppF = $('#e-patro') ? String($('#e-patro').value || '').split(/\s*[,;]\s*/).filter(Boolean) : [];
+    data.patraPct = Object.fromEntries(ppF.map(f => [f, pct(S.editPP[f] || 0)]));
     if ($('#e-team-in').value.trim()) { const n = canonOwner($('#e-team-in').value.trim()); if (!S.editTeam.includes(n)) S.editTeam.push(n); }
     data.team = [...new Set(S.editTeam.map(canonOwner))].filter(x => x && x !== data.owner);
     // 5.05 (Luboš 25. 11.): nový člověk v poli Odpovídá / Další osoby se přidá do Lidí, takže se propíše do celého systému (karty, filtry, Kalendář, e-maily, synchronizace)
@@ -4305,6 +4340,8 @@ html input[type=checkbox]:focus-visible{outline:2px solid #1b1b1b;outline-offset
     if (t) hParOf(data.hmg).filter(h => h.par).forEach(h => { Object.assign(h, {name: data.title, start: data.start || h.start, end: data.end || h.end, owner: ownerTxt(t)}); if (data.supplier) h.firma = data.supplier; hClampKids(h); kidSynced = true; });
     S.closeEditor();
     if (!t && !isKid) { if (S.view !== 'list') { S.view = 'list'; store.set('hyb-view', 'list'); } S.ukSrc = 'all'; store.set('hyb-uksrc', 'all'); if (S.fstat || S.q || (S.obj && !objHit(data.obj, S.obj)) || (S.owner && !hasPerson({owner: data.owner, team: data.team}, S.owner))) { S.fstat = ''; S.q = ''; S.obj = ''; S.owner = ''; $('#q').value = ''; } }
+    { const tt = D.tasks.find(x => x.id === id), had = t && t.patraPct; // podlaží se propíší do činnosti v harmonogramu
+      if (tt) hParOf(tt.hmg || []).forEach(h => { if (ppF.length) h.patro = ppF.join(', '); else if (had) delete h.patro; }); }
     commit(); toast(t ? 'Uloženo' : isKid ? `Související činnost přidána (činnost ${newHid}) – v Harmonogramu je ${grp ? 've skupině ' + grp.label : 'pod nadřazenou'}` : newHid ? `Úkol přidán i do harmonogramu (činnost ${newHid})` : 'Úkol přidán');
     if (t && !kidSynced && (was.start !== (t.start || '') || was.end !== (t.end || ''))) askHmgDates(t);
     if (!t && !isKid) setTimeout(() => { const r = document.querySelector(`.trow[data-id="${id}"]`); if (r) { r.scrollIntoView({block: 'center', behavior: 'smooth'}); r.classList.add('flash'); setTimeout(() => r.classList.remove('flash'), 2500); } }, 50);
