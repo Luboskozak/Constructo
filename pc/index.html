@@ -2,7 +2,7 @@
 <html lang="cs">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-hashes' 'sha256-9f8ZK5epjuMsYtXFjPqrgJI0L4QOAUYmJdHtT+RSH/c=' 'sha256-JJLKsMgBwKOK0NkeL2peZrQtNkc3RrsNxQJvZ9lDIew=' 'sha256-MguIPR6qNR8D3B+eAlK+bIRTZe8t3wkOY4B/56Me9FU=' 'sha256-MwGYjWzacjktbHnMlk4U1Qs778Ic+k42mJ73AoEZTx4=' 'sha256-rL0wmTiVOalf80jjHKJRkCqodIQ+tJkD/9DCrHxb5Ak=' 'sha256-RBNvo1WzZ4oRRq0W9+hknpT7T8If536DEMBg9hyq/4o=' 'sha256-yNz6wjsWn9w8ZacIAfIZQb1y4lH6CgXBR4r3CX3Hd1Y=' 'sha256-Jw5QU60J4WaHTVQJfCsFpSKDKI9T8enyNCwSeAdCDis=' 'sha256-JIlGdctOB19R8KdcSbIE3z1smaX93v+1pLq/hmycezs='; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-hashes' 'sha256-9f8ZK5epjuMsYtXFjPqrgJI0L4QOAUYmJdHtT+RSH/c=' 'sha256-JJLKsMgBwKOK0NkeL2peZrQtNkc3RrsNxQJvZ9lDIew=' 'sha256-MguIPR6qNR8D3B+eAlK+bIRTZe8t3wkOY4B/56Me9FU=' 'sha256-MwGYjWzacjktbHnMlk4U1Qs778Ic+k42mJ73AoEZTx4=' 'sha256-rL0wmTiVOalf80jjHKJRkCqodIQ+tJkD/9DCrHxb5Ak=' 'sha256-RBNvo1WzZ4oRRq0W9+hknpT7T8If536DEMBg9hyq/4o=' 'sha256-yNz6wjsWn9w8ZacIAfIZQb1y4lH6CgXBR4r3CX3Hd1Y=' 'sha256-Jw5QU60J4WaHTVQJfCsFpSKDKI9T8enyNCwSeAdCDis=' 'sha256-USArMEYrBIg+vz2fzdIOunKbZ6VLaC58ks341TK/brc='; object-src 'none'; base-uri 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Constructo · Hybernská</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http%3A//www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23131518%22/%3E%3Csvg x=%226%22 y=%2214%22 width=%2252%22 height=%2236%22 viewBox=%22190 130 516 310%22%3E%3Cpath fill=%22%23FAD805%22 d=%22M498.35 265.33A154.8 154.8 0 1 0 498.35 304.67L430.02 304.67A87.46 87.46 0 1 1 430.02 265.33ZM445.2 172.19A151.02 151.02 0 0 1 484.72 228.17A87.46 87.46 0 1 1 484.72 341.83A151.02 151.02 0 0 1 445.2 397.81A154.8 154.8 0 1 0 445.2 172.19Z%22/%3E%3C/svg%3E%3C/svg%3E">
@@ -1213,6 +1213,8 @@ html input[type=checkbox]:focus-visible{outline:2px solid #1b1b1b;outline-offset
 .epp-r.kid{padding-left:18px}.epp-r.kid b{font-weight:500;font-size:12.5px}.epp-r.calc .hcap{font-size:11.5px;text-align:right}.epp-r.calc em{font-style:normal;text-align:right;font-weight:600}
 .epp-r b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hrow.hpat.l2 .hname{padding-left:calc(var(--dp,0) * 22px + 48px)}
+/* 5.34: přeřazení ve stromu myší */
+.hgrip{display:inline-block;cursor:grab;color:#9aa4ae;font-size:15px;line-height:1;padding:2px 5px 2px 0;margin-left:-6px;touch-action:none;user-select:none}.hgrip:hover{color:var(--ink)}body.hdragging,body.hdragging *{cursor:grabbing!important;user-select:none}.hrow.hdrag-src{opacity:.45}.hrow.hdrop-in{box-shadow:inset 0 0 0 2px var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent)!important}.hrow.hdrop-top{box-shadow:inset 0 3px 0 var(--accent)}.hrow.hdrop-bot{box-shadow:inset 0 -3px 0 var(--accent)}.hrow.hdrop-no{box-shadow:inset 0 0 0 2px var(--bad)}.toast.hundo{display:flex;gap:10px;align-items:center}.toast.hundo .btn{padding:3px 10px;font-size:12.5px;min-height:0}
 /* 5.34: strom – každá úroveň o kousek odsazená, tenká čára ukazuje, pod co řádek patří */
 .hrow.tl .hname,.hrow.hsum.l1.tl .hname,.hrow.kid.tl .hname,.hrow.hpat.tl .hname,.hrow.hpat.l2.tl .hname{position:relative;padding-left:calc(var(--tl,0) * 20px)}.hrow.hsum.l1.tl{padding-left:14px}
 .hrow.tl .hname::before{content:"";position:absolute;left:calc(var(--tl,0) * 20px - 13px);top:-9px;height:calc(50% + 9px);width:9px;border-left:1.5px solid #c3cad2;border-bottom:1.5px solid #c3cad2;border-bottom-left-radius:4px;pointer-events:none}.hrow.tl[style*="--tl:0"] .hname::before{content:none}.hrow.hpat.l2 .hpat-n{font-weight:500}
@@ -3376,6 +3378,53 @@ body.ig-on .scrim{z-index:70}body.ig-on .modal{z-index:71}.qp.hq.dock{z-index:60
     commit(); const ext = [...seen.keys()].filter(hid => !all.has(hByHid(hid))).length, over = D.hmg.filter(hMilOver).length;
     toast(`Skupina posunuta o ${d > 0 ? '+' : ''}${d} ${Math.abs(d) === 1 ? 'den' : Math.abs(d) < 5 ? 'dny' : 'dní'} (${all.size} ${all.size === 1 ? 'činnost' : all.size < 5 ? 'činnosti' : 'činností'})${ext ? ` · posunuto i ${ext} navazujících` : ''}${over ? ` · ◆ pozor: ${over} ${over === 1 ? 'milník překročen' : 'milníky překročeny'}` : ''}`);
   }
+  // 5.34 (Luboš 29. 11.): převzatý harmonogram se přeřadí myší – úchyt ⠿ vlevo u řádku, pustit na činnost / mezi řádky / na skupinu
+  function hUndoToast(msg, undo) {
+    const t = document.createElement('div'); t.className = 'toast hundo'; t.innerHTML = `<span></span> <button type="button" class="btn">Vrátit</button>`; t.firstChild.textContent = msg;
+    t.querySelector('button').onclick = () => { t.remove(); undo(); }; document.body.appendChild(t); setTimeout(() => t.remove(), 8000);
+  }
+  function hMoveTree(ms, tgt) {
+    const keep = new Set(); ms.forEach(m => { keep.add(m); hDesc(m).forEach(k => keep.add(k)); });
+    const snap = new Map(), sv = x => { if (!snap.has(x)) snap.set(x, {par: x.par, skup: x.skup, pod: x.pod, start: x.start, end: x.end}); };
+    const T = tgt.h, par = tgt.kind === 'in' ? T : tgt.kind === 'sib' ? (T.par ? hByHid(T.par) : null) : null;
+    ms.forEach(m => { sv(m);
+      if (par) m.par = par.hid; else delete m.par;
+      if (tgt.kind === 'grp') { if (tgt.skup !== undefined) { m.skup = tgt.skup; if (tgt.pod) m.pod = tgt.pod; else delete m.pod; } }
+      else { const r = T; m.skup = skupOf(r); const pd = podOf(r); if (pd) m.pod = pd; else delete m.pod; } });
+    for (let x = par, i = 0; x && i < 20; x = x.par ? hByHid(x.par) : null, i++) { const lo = ms.reduce((a, m) => m.start < a ? m.start : a, x.start), hi = ms.reduce((a, m) => m.end > a ? m.end : a, x.end); if (lo !== x.start || hi !== x.end) { sv(x); x.start = lo; x.end = hi; } }
+    if (par) S.hmgKidsOpen.add(par.hid);
+    commit();
+    const n = ms.length === 1 ? `${ms[0].hid} ${ms[0].name}` : `${ms.length} činností`;
+    hUndoToast(tgt.kind === 'in' ? `${n} je teď podčinnost „${T.name}“` : tgt.kind === 'sib' ? `${n} přesunuto vedle „${T.name}“` : `${n} přesunuto do skupiny ${tgt.label}`, () => { snap.forEach((o, x) => { ['par', 'skup', 'pod'].forEach(k => { if (o[k] === undefined) delete x[k]; else x[k] = o[k]; }); x.start = o.start; x.end = o.end; }); commit(); toast('Přesun vrácen'); });
+  }
+  function hTreeDrag(v, gmap) {
+    v.querySelectorAll('[data-grip]').forEach(gp => gp.onpointerdown = e => {
+      if (e.button) return; e.preventDefault(); e.stopPropagation();
+      const h0 = hByHid(Number(gp.dataset.grip)); if (!h0) return;
+      const ms = S.hmgSel && S.hmgSel.has(h0.hid) ? [...S.hmgSel].map(hByHid).filter(Boolean) : [h0];
+      const bad = new Set(); ms.forEach(m => { bad.add(m.hid); hDesc(m).forEach(k => bad.add(k.hid)); });
+      const tip = document.createElement('div'); tip.className = 'hdrag-tip'; document.body.appendChild(tip);
+      const src = gp.closest('.hrow'); src && src.classList.add('hdrag-src'); document.body.classList.add('hdragging');
+      let tgt = null, last = null, x0 = e.clientX, y0 = e.clientY, moved = false;
+      const clr = () => { if (last) last.classList.remove('hdrop-in', 'hdrop-top', 'hdrop-bot', 'hdrop-no'); last = null; };
+      const mv = ev => { if (Math.abs(ev.clientX - x0) + Math.abs(ev.clientY - y0) > 4) moved = true; if (!moved) return;
+        clr(); tgt = null; tip.style.left = Math.min(ev.clientX + 14, innerWidth - 300) + 'px'; tip.style.top = ev.clientY - 34 + 'px';
+        const el = document.elementFromPoint(ev.clientX, ev.clientY), row = el && el.closest('.hrow[data-h], .hsum[data-gk]');
+        const who = ms.length === 1 ? `${h0.hid} ${h0.name}` : `${ms.length} činností`;
+        if (!row) { tip.textContent = `${who} – pusťte na činnost nebo skupinu`; return; }
+        last = row; const r = row.getBoundingClientRect(), fy = (ev.clientY - r.top) / r.height;
+        if (row.dataset.gk) { const g = gmap[row.dataset.gk]; if (!g) return; const by = S.hmgBy === 'skup', l1 = row.classList.contains('l1');
+          tgt = {kind: 'grp', label: g.label, skup: by ? skupOf(g.hs[0]) : undefined, pod: by && l1 ? podOf(g.hs[0]) : ''}; row.classList.add('hdrop-in'); tip.textContent = `${who} → do ${l1 ? 'podskupiny' : 'skupiny'} ${g.label}`; return; }
+        const T = hByHid(Number(row.dataset.h)); if (!T) return;
+        if (bad.has(T.hid)) { row.classList.add('hdrop-no'); tip.textContent = 'Sem nejde – činnost nemůže být sama pod sebou'; return; }
+        if (fy > .28 && fy < .72) { tgt = {kind: 'in', h: T}; row.classList.add('hdrop-in'); tip.textContent = `${who} → podčinnost „${T.name}“`; }
+        else { tgt = {kind: 'sib', h: T}; row.classList.add(fy <= .28 ? 'hdrop-top' : 'hdrop-bot'); tip.textContent = `${who} → vedle „${T.name}“ (stejná úroveň)`; } };
+      const up = () => { document.removeEventListener('pointermove', mv); document.removeEventListener('pointerup', up); document.removeEventListener('pointercancel', up);
+        clr(); tip.remove(); src && src.classList.remove('hdrag-src'); document.body.classList.remove('hdragging');
+        if (!moved) return; S.hDragT = Date.now(); if (tgt) hMoveTree(ms, tgt); };
+      document.addEventListener('pointermove', mv); document.addEventListener('pointerup', up); document.addEventListener('pointercancel', up);
+    });
+  }
   function hSetDates(h, s, e) {
     const par = h.par ? hByHid(h.par) : null;
     if (par) { if (s < par.start) s = par.start; if (e > par.end) e = par.end; }
@@ -3835,7 +3884,7 @@ body.ig-on .scrim{z-index:70}body.ig-on .modal{z-index:71}.qp.hq.dock{z-index:60
         const cls = dv <= -10 ? 'bad' : dv < 0 ? 'mid' : 'ok';
         const xs = X(h.start), xe = X(addD(h.end, 1)), dur = dayDiff(h.start, addD(h.end, 1)), xa = X(addD(h.start, Math.round(dur * a.v / 100)));
         html += `<button type="button" class="hrow tl${dp ? ' kid' : ''}" data-h="${h.hid}"${dp ? ` data-kid="1"` : ''} style="--dp:${dp};--tl:${TB + dp}" aria-expanded="${open}">
-          <span class="hid">${S.hmgSel ? `<span class="hck${S.hmgSel.has(h.hid) ? ' on' : ''}" aria-hidden="true">${S.hmgSel.has(h.hid) ? '✓' : ''}</span>` : h.hid}</span>
+          <span class="hid">${RO() ? '' : `<span class="hgrip" data-grip="${h.hid}" title="Chytněte a přetáhněte: na činnost = stane se její podčinností, mezi řádky = vedle, na skupinu = do skupiny">⠿</span>`}${S.hmgSel ? `<span class="hck${S.hmgSel.has(h.hid) ? ' on' : ''}" aria-hidden="true">${S.hmgSel.has(h.hid) ? '✓' : ''}</span>` : h.hid}</span>
           <span class="hname">${kids.length ? `<b class="kcar" data-kt="${h.hid}" title="${kOpen ? 'Sbalit' : 'Rozbalit'} související činnosti">${kOpen ? '▾' : '▸'}</b>` : dp ? '<b class="kcar e">·</b>' : ''}${S.hmgBy !== 'obj' && !dp ? `<i class="hob" style="background:${objCol(h.obj)}" title="Objekt ${esc(h.obj)}">${esc(objShort(h.obj))}</i>` : ''}${esc(h.name)}${(() => { const n = hFloors(h).length; return n ? `<span class="hpt hpc${pOpen ? ' on' : ''}" data-hpc="${h.hid}" role="button" title="${pOpen ? 'Sbalit' : 'Ukázat'} podskupiny v grafu">${pOpen ? '▾' : '▸'} ${esc(hClenVl(h) ? hClenTxt(h, n) : ptSuf(h) || hClenTxt(h, n))}</span>` : ''; })()}${ls.length ? `<span class="lk">${ls.length} úk.</span>` : ''}${hNav(h).length ? `<span class="hnav" title="Začíná po: ${esc(hNav(h).map(n => `${n.hid} ${hByHid(n.hid).name} ${lagTxt(n.lag)}`).join(', '))}">⤷ po ${hNav(h).map(n => `${n.hid}${Number(n.lag) ? ' ' + lagTxt(n.lag) : ''}`).join(', ')}</span>` : ''}${h.mil ? `<span class="hmilb${hMilOver(h) ? ' over' : ''}" title="Milník – pevné dokončení ${fmtDY(h.mil)}">◆ ${fmtD(h.mil)}${hMilOver(h) ? ` překročen o ${hMilOver(h)} d` : ''}</span>` : ''}${RO() || S.hmgSel ? '' : `<span class="hplus" data-kadd="${h.hid}" role="button" title="Přidat související činnost pod „${esc(h.name)}“">+</span>`}<small>${kids.length ? `<span class="kcnt">${kids.length} ${kids.length === 1 ? 'související činnost' : kids.length < 5 ? 'související činnosti' : 'souvisejících činností'}</span> · ` : ''}${firmaOf(h) ? `<b class="hfm">${esc(firmaOf(h))}</b> · ` : ''}${esc(h.owner || '—')}${(() => { const u = [...new Set(ls.flatMap(t => taskPeople(t)))].filter(x => x !== 'Bez přiřazení'); return u.length && u.join(' / ') !== (h.owner || '') ? ` · úkol: ${esc(u.join(' / '))}` : ''; })()}</small></span>
           <span class="hdt mono hqe" style="font-size:12px" title="Klikněte a upravte termín, název, podlaží a hotovo">${fmtD(h.start)} – ${fmtD(h.end)} ${h.end.slice(2,4)}</span>
           <span class="htl" title="Termín ${fmtD(h.start)} – ${fmtD(h.end)}">${grid}<i class="pl${cls === 'bad' ? ' late' : ''}${a.v <= 0 ? ' pnz' : ''}" style="--oc:${objCol(h.obj)};left:${xs}%;width:${Math.max(.6, xe - xs)}%"></i><i class="ac" style="--oc:${objCol(h.obj)};left:${xs}%;width:${Math.max(0, xa - xs)}%"></i>${tdx}${h.mil && h.mil >= lo && h.mil < hi ? `<i class="hmil${hMilOver(h) ? ' over' : ''}" data-mil="${h.hid}" style="left:${(dayDiff(lo, h.mil) + 1) / span * 100}%" title="Milník ${fmtDY(h.mil)}${canHmg() ? ' – posuňte myší' : ''}"></i>` : ''}</span>
@@ -3929,6 +3978,7 @@ body.ig-on .scrim{z-index:70}body.ig-on .modal{z-index:71}.qp.hq.dock{z-index:60
       openEditor(null, {title: '', owner: '', obj, start: today, end: '', done: 0, status: 'todo', hmg: [], note: ''}, null, {skup: skupOf(h0), pod: b.closest('.l1') ? podOf(h0) : '', label: g.label}); });
     // 5.28/5.32: tažení pruhů myší (střed = posun, okraj = začátek / konec) a milníků ◆ – společná funkce hBarDrag, poslouchá na celém řádku (funguje i v Safari)
     if (!RO() && !S.hmgSel) v.querySelectorAll('.hrow[data-h]').forEach(row => { const tl = row.querySelector('.htl'), h = D.hmg.find(x => x.hid === Number(row.dataset.h)), pl = tl && tl.querySelector('.pl'); if (h && pl) hBarDrag(row, h, pl, tl.querySelector('.ac'), tl.querySelector('[data-mil]'), lo, span, tl); });
+    if (!RO()) hTreeDrag(v, gmap);
     if (!RO() && !S.hmgSel) v.querySelectorAll('.hrow.hpat[data-hpf]').forEach(row => { const tl = row.querySelector('.htl'), h = D.hmg.find(x => x.hid === Number(row.dataset.hpf)), pl = tl && tl.querySelector('.pl'); if (h && pl) hBarDrag(row, h, pl, tl.querySelector('.ac'), null, lo, span, tl); });
     if (!RO() && !S.hmgSel) v.querySelectorAll('.hsum[data-gk]').forEach(row => { const g = gmap[row.dataset.gk], tl = row.querySelector('.htl'), pl = tl && tl.querySelector('.pl'); if (g && pl) hBarDrag(row, {start: g.agg.start, end: g.agg.end}, pl, tl.querySelector('.ac'), null, lo, span, tl, {move: true, label: row.classList.contains('l1') ? 'Posun podskupiny' : 'Posun skupiny', apply: ds => hGrpShift(g.hs, dayDiff(g.agg.start, ds))}); });
     v.querySelectorAll('[data-hpf]').forEach(b => b.onclick = () => { if (Date.now() - (S.hDragT || 0) < 500) return; const h = D.hmg.find(x => x.hid === Number(b.dataset.hpf)); if (h) hmgRychle(h, b.querySelector('.hact') || b, b.dataset.f); });
