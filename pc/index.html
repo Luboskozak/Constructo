@@ -2,7 +2,7 @@
 <html lang="cs">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-hashes' 'sha256-9f8ZK5epjuMsYtXFjPqrgJI0L4QOAUYmJdHtT+RSH/c=' 'sha256-JJLKsMgBwKOK0NkeL2peZrQtNkc3RrsNxQJvZ9lDIew=' 'sha256-MguIPR6qNR8D3B+eAlK+bIRTZe8t3wkOY4B/56Me9FU=' 'sha256-MwGYjWzacjktbHnMlk4U1Qs778Ic+k42mJ73AoEZTx4=' 'sha256-rL0wmTiVOalf80jjHKJRkCqodIQ+tJkD/9DCrHxb5Ak=' 'sha256-RBNvo1WzZ4oRRq0W9+hknpT7T8If536DEMBg9hyq/4o=' 'sha256-yNz6wjsWn9w8ZacIAfIZQb1y4lH6CgXBR4r3CX3Hd1Y=' 'sha256-Jw5QU60J4WaHTVQJfCsFpSKDKI9T8enyNCwSeAdCDis=' 'sha256-r4I2nY3CNlhTnzlZrXm11d17p1xnOxEgbXaxmGN1jfk='; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-hashes' 'sha256-9f8ZK5epjuMsYtXFjPqrgJI0L4QOAUYmJdHtT+RSH/c=' 'sha256-JJLKsMgBwKOK0NkeL2peZrQtNkc3RrsNxQJvZ9lDIew=' 'sha256-MguIPR6qNR8D3B+eAlK+bIRTZe8t3wkOY4B/56Me9FU=' 'sha256-MwGYjWzacjktbHnMlk4U1Qs778Ic+k42mJ73AoEZTx4=' 'sha256-rL0wmTiVOalf80jjHKJRkCqodIQ+tJkD/9DCrHxb5Ak=' 'sha256-RBNvo1WzZ4oRRq0W9+hknpT7T8If536DEMBg9hyq/4o=' 'sha256-yNz6wjsWn9w8ZacIAfIZQb1y4lH6CgXBR4r3CX3Hd1Y=' 'sha256-Jw5QU60J4WaHTVQJfCsFpSKDKI9T8enyNCwSeAdCDis=' 'sha256-fTU5MUigf8cTu2A6DPAPvVfE4UcX2bOdYPjrNdwoy/w='; object-src 'none'; base-uri 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Constructo · Hybernská</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http%3A//www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23131518%22/%3E%3Csvg x=%226%22 y=%2214%22 width=%2252%22 height=%2236%22 viewBox=%22190 130 516 310%22%3E%3Cpath fill=%22%23FAD805%22 d=%22M498.35 265.33A154.8 154.8 0 1 0 498.35 304.67L430.02 304.67A87.46 87.46 0 1 1 430.02 265.33ZM445.2 172.19A151.02 151.02 0 0 1 484.72 228.17A87.46 87.46 0 1 1 484.72 341.83A151.02 151.02 0 0 1 445.2 397.81A154.8 154.8 0 1 0 445.2 172.19Z%22/%3E%3C/svg%3E%3C/svg%3E">
@@ -1492,7 +1492,7 @@ body.ig-on .scrim{z-index:70}body.ig-on .modal{z-index:71}.qp.hq.dock{z-index:60
 <script>
 (() => {
   const SOURCE = '<!doctype html>\n' + document.documentElement.outerHTML;
-  const APP_VERSION = '5.35';
+  const APP_VERSION = '5.36';
   const WEB_SCRIPT = "https://script.google.com/macros/s/AKfycbwJCT7cNtZyKrk21RItnIu4qu2SsSPhNyYdsbIJ5d8Q91esVBEVe82724ufLctboJb4/exec";  // adresa skriptu Google, vyplní se jen ve webové verzi (Netlify /pc)
   const WEB_HOME = 'https://lovely-gumption-be0f29.netlify.app';
   const KEY_BASE = 'hybernska-rizeni-data-v1';
@@ -2158,7 +2158,7 @@ body.ig-on .scrim{z-index:70}body.ig-on .modal{z-index:71}.qp.hq.dock{z-index:60
       <div class="hq-nadd"><input id="hq-nin" list="hq-ndl" placeholder="Číslo nebo název předchozí činnosti" aria-label="Předchozí činnost"><datalist id="hq-ndl">${D.hmg.filter(x => x.hid !== h.hid && !hNavReach(h, x)).map(x => `<option value="${x.hid} · ${esc(x.name)}">`).join('')}</datalist><span>+</span><input id="hq-nlag" type="number" value="0" aria-label="Dní po konci"><span>dní</span><button type="button" class="btn" id="hq-nok">Navázat</button></div>
       ${hNasl(h).length ? `<span class="hcap">Na tuto činnost navazuje: ${hNasl(h).map(x => `${x.hid} ${esc(x.name)} (${lagTxt((hNav(x).find(n => n.hid === h.hid) || {}).lag)})`).join(', ')}</span>` : ''}
       <label class="hq-l">◆ Milník – pevný termín dokončení${canHmg() ? '' : ' (nastaví jen Administrace)'}<span class="hq-mil"><input type="date" id="hq-mil" value="${esc(h.mil || '')}"${canHmg() ? '' : ' disabled'}>${canHmg() ? '<button type="button" class="btn" id="hq-milx">Zrušit milník</button>' : ''}</span></label>
-      <div class="hq-sec"><div class="hq-l">Související činnosti (pod touto)</div>${kids.length ? `<ul class="hq-kl">${kids.map(k => `<li><a href="#" data-hqk="${k.hid}"><b class="num">${k.hid}</b> ${esc(k.name)}</a><span class="hcap">${fmtD(k.start)} – ${fmtD(k.end)} · ${actualOf(k).v} %</span></li>`).join('')}</ul>` : '<span class="hcap">Zatím žádné.</span>'}<button type="button" class="btn" id="hq-kadd">+ Podčinnost</button></div>
+      <div class="hq-sec"><div class="hq-l">Související činnosti (pod touto)</div>${kids.length ? `<ul class="hq-kl">${kids.map(k => `<li><a href="#" data-hqk="${k.hid}"><b class="num">${k.hid}</b> ${esc(k.name)}</a><span class="hcap">${fmtD(k.start)} – ${fmtD(k.end)} · ${actualOf(k).v} %</span></li>`).join('')}</ul>` : '<span class="hcap">Zatím žádné.</span>'}<button type="button" class="btn" id="hq-kadd">+ Podčinnost</button>${canHmg() ? `<button type="button" class="btn" id="hq-nahr" title="Např. když se činnost a podčinnost opakují – ukáže výběr, čím tuto činnost nahradit">Odstranit a nahradit…</button>` : ''}</div>
       <div class="hq-sec"><div class="hq-l">Propojené úkoly</div>${ls.length ? `<ul class="hq-kl">${ls.map(t => `<li><a href="#" data-hqt="${esc(t.id)}">${esc(t.title)}</a><span class="hcap">${esc(ownerTxt(t) || '—')} · ${Number(t.done) || 0} %${(t.hmg || []).length > 1 ? ' · společný pro ' + (t.hmg || []).length + ' činnosti' : ''}</span></li>`).join('')}</ul>` : '<span class="hcap">Žádný úkol.</span>'}<button type="button" class="btn" id="hq-tadd">+ Úkol z této činnosti</button></div>
       ${hAddBtns('h', {kid: true})}
       <div class="qf hq-foot"><span class="sp"></span><button type="button" class="btn" id="hq-x" style="padding:6px 12px">Zrušit</button><button type="button" class="btn primary" id="hq-ok" style="padding:6px 14px">Uložit</button></div>`;
@@ -2239,6 +2239,7 @@ body.ig-on .scrim{z-index:70}body.ig-on .modal{z-index:71}.qp.hq.dock{z-index:60
     p.querySelectorAll('[data-hqk]').forEach(a => a.onclick = e => { e.preventDefault(); const k = D.hmg.find(x => x.hid === Number(a.dataset.hqk)); if (k) hmgRychle(k); });
     p.querySelectorAll('[data-hqt]').forEach(a => a.onclick = e => { e.preventDefault(); closeQuick(); openEditor(a.dataset.hqt); });
     $('#hq-kadd').onclick = () => { closeQuick(); hKidNew(h); };
+    if ($('#hq-nahr')) $('#hq-nahr').onclick = () => { closeQuick(); hNahraditCin(h); };
     { let r = h; for (let i = 0; r.par && i < 20; i++) r = hByHid(r.par) || r; const ctx = {obj: h.obj, skup: skupOf(r), pod: podOf(r), start: h.start, end: h.end, par: h.hid};
       p.querySelectorAll('[data-ha]').forEach(b => b.onclick = () => { if (h._nova) { D.hmg = D.hmg.filter(x => x !== h); } hAddAkce(b.dataset.ha, ctx); }); }
     $('#hq-tadd').onclick = () => { closeQuick(); const obj = /^(Dvůr|Před)/.test(h.obj) ? '' : h.obj.length <= 4 && !h.obj.includes(',') ? h.obj.split('').join(', ') : h.obj;
@@ -3484,6 +3485,40 @@ body.ig-on .scrim{z-index:70}body.ig-on .modal{z-index:71}.qp.hq.dock{z-index:60
     });
     setTimeout(() => { const i = $('#hn-n'); i && i.focus(); }, 30);
   }
+  // 5.36 (Luboš 29. 11.): zdvojená úroveň se řeší jen na rozhodnutí uživatele – „Odstranit a nahradit…“ ukáže výběr, čím položku nahradit
+  function hBak() { const bak = JSON.stringify({hmg: D.hmg, t: D.tasks.map(t => [t.id, t.hmg])}); store.set('hyb-hmg-pred-nahrazenim', bak);
+    return () => { const o = JSON.parse(bak); D.hmg = o.hmg; const tm = new Map(o.t); D.tasks.forEach(t => { if (tm.has(t.id)) t.hmg = tm.get(t.id); }); commit(); toast('Vráceno'); }; }
+  // podskupina → vybraná činnost (ostatní činnosti podskupiny se stanou jejími podčinnostmi), nebo nic (činnosti o úroveň výš)
+  function hNahraditPod(g, skup) {
+    const hs = g.hs.slice();
+    confirmModal(`Odstranit a nahradit podskupinu ${g.label}`, `<p class="hcap" style="margin:0 0 8px">Čím nahradit podskupinu <b>${esc(g.label)}</b>? Vybraná činnost bude přímo ve skupině <b>${esc(skup)}</b>${hs.length > 1 ? ' a ostatní činnosti podskupiny budou pod ní' : ''}. Nic se nesmaže.</p>
+      <div class="hpk">${hs.map((h, i) => `<label class="hpk-r"><input type="radio" name="hnr" value="${i}"${i ? '' : ' checked'}> <b class="num">${h.hid}</b> ${esc(h.name)} <span class="hcap">${fmtD(h.start)} – ${fmtD(h.end)} ${esc(h.end.slice(2, 4))}</span></label>`).join('')}
+      <label class="hpk-r"><input type="radio" name="hnr" value="-1"> <i>ničím – všechny činnosti jen posunout o úroveň výš do skupiny ${esc(skup)}</i></label></div>`, 'Odstranit a nahradit', () => {
+      const v = Number((document.querySelector('input[name=hnr]:checked') || {}).value ?? -1), H = v >= 0 ? hs[v] : null, undo = hBak();
+      hs.forEach(h => { h.skup = skupOf(h); delete h.pod; if (H && h !== H) h.par = H.hid; });
+      if (H) { const lo = hs.reduce((a, h) => h.start < a ? h.start : a, H.start), hi = hs.reduce((a, h) => h.end > a ? h.end : a, H.end); H.start = lo; H.end = hi; if (hs.length > 1) S.hmgKidsOpen.add(H.hid); }
+      commit(); hUndoToast(H ? `Podskupina ${g.label} nahrazena činností „${H.name}“` : `Podskupina ${g.label} odstraněna – činnosti jsou přímo ve skupině ${skup}`, undo); });
+  }
+  // činnost → vybraná podčinnost zaujme její místo (úkoly, návaznosti, podlaží, firma a milník se přenesou), nebo nic (podčinnosti o úroveň výš)
+  function hNahraditCin(P) {
+    if (!canHmg()) { toast('Odstranit činnost z harmonogramu smí jen Administrace (manažer projektu).'); return; }
+    const ks = hKids(P);
+    confirmModal(`Odstranit a nahradit činnost ${P.hid}`, `<p class="hcap" style="margin:0 0 8px">Čím nahradit činnost <b>${esc(P.name)}</b>? Vybraná podčinnost zaujme její místo ve stromu${ks.length > 1 ? ', ostatní podčinnosti budou pod ní' : ''}. Propojené úkoly, návaznosti, podlaží, firma a milník se na ni přenesou. Dá se to vrátit.</p>
+      <div class="hpk">${ks.map((h, i) => `<label class="hpk-r"><input type="radio" name="hnr" value="${i}"${i ? '' : ' checked'}> <b class="num">${h.hid}</b> ${esc(h.name)} <span class="hcap">${fmtD(h.start)} – ${fmtD(h.end)} ${esc(h.end.slice(2, 4))}</span></label>`).join('')}
+      <label class="hpk-r"><input type="radio" name="hnr" value="-1"${ks.length ? '' : ' checked'}> <i>ničím – podčinnosti jen posunout o úroveň výš${ks.length ? '' : ' (činnost nemá podčinnosti, jen se odstraní)'}</i></label></div>`, 'Odstranit a nahradit', () => {
+      const v = Number((document.querySelector('input[name=hnr]:checked') || {}).value ?? -1), K = v >= 0 ? ks[v] : null, undo = hBak();
+      const up = P.par, sk = skupOf(P), pd = podOf(P);
+      const place = x => { if (up) x.par = up; else delete x.par; x.skup = sk; if (pd) x.pod = pd; else delete x.pod; };
+      if (K) { place(K); ks.forEach(x => { if (x !== K) x.par = K.hid; });
+        ['patro', 'clen', 'patraPct', 'firma', 'mil', 'owner'].forEach(f => { if (!K[f] && P[f]) K[f] = P[f]; }); if (!(K.nav || []).length && (P.nav || []).length) K.nav = P.nav;
+        if (P.start < K.start) K.start = P.start; if (P.end > K.end) K.end = P.end; if (ks.length > 1) S.hmgKidsOpen.add(K.hid); }
+      else ks.forEach(place);
+      const to = K ? K.hid : null;
+      D.tasks.forEach(t => { if ((t.hmg || []).some(x => String(x) === String(P.hid))) t.hmg = [...new Set(t.hmg.map(x => String(x) === String(P.hid) ? (to ? String(to) : null) : String(x)).filter(Boolean))]; });
+      D.hmg.forEach(x => { if (x.nav) x.nav = x.nav.map(n => n.hid === P.hid ? (to ? Object.assign({}, n, {hid: to}) : null) : n).filter(n => n && n.hid !== x.hid); });
+      D.hmg = D.hmg.filter(x => x !== P);
+      commit(); hUndoToast(K ? `Činnost ${P.name} nahrazena „${K.name}“` : `Činnost ${P.name} odstraněna, podčinnosti jsou o úroveň výš`, undo); });
+  }
   function hKidNew(parent) {
     if (RO()) { toast('Jen prohlížení – harmonogram nejde měnit.'); return; }
     if (!parent) return;
@@ -3542,6 +3577,7 @@ body.ig-on .scrim{z-index:70}body.ig-on .modal{z-index:71}.qp.hq.dock{z-index:60
       <div class="hq-sec"><div class="hq-l">Činnosti – hotovo (klikněte na název pro podlaží, podskupiny a další úpravy)</div>
         <ul class="hq-kl gq-l">${g.hs.map(h => { const ac = actualOf(h), lk = linkedTasks(h).length; return `<li><a href="#" data-gh="${h.hid}"><b class="num">${h.hid}</b> ${esc(h.name)}</a><span class="hcap">${fmtD(h.start)} – ${fmtD(h.end)} ${esc(h.end.slice(2, 4))} · ${esc(firmaOf(h) || h.owner || '—')}${hFloors(h).length ? ' · ' + esc(hClenTxt(h, hFloors(h).length)) : ''}</span>${lk || hFloors(h).length ? `<a href="#" class="gq-pa" data-ghp="${h.hid}" title="Hotovo se počítá z úkolů / podlaží – klikněte a upravte">${ac.v} %</a>` : `<label class="gq-pc"><input type="number" min="0" max="100" step="5" data-gpc="${h.hid}" value="${ac.v}"> %</label>`}</li>`; }).join('')}</ul>
 </div>
+      ${sub ? `<div class="hq-sec"><div class="hq-l">Zdvojená úroveň?</div><span class="rng-hint">Když podskupina jen opakuje činnost (např. Rozvody → TZB rozvody), můžete ji odstranit a vybrat, čím ji nahradit.</span><div class="gacts"><button type="button" class="btn" id="gq-zrus">Odstranit a nahradit…</button></div></div>` : ''}
       ${hAddBtns('g', {patra: true})}
       <div class="qf hq-foot"><span class="sp"></span><button type="button" class="btn" id="gq-x" style="padding:6px 12px">Zrušit</button><button type="button" class="btn primary" id="gq-ok" style="padding:6px 14px">Uložit</button></div>`;
     document.body.appendChild(p);
@@ -3549,6 +3585,7 @@ body.ig-on .scrim{z-index:70}body.ig-on .modal{z-index:71}.qp.hq.dock{z-index:60
     const zavri = () => closeQuick();
     $('#gq-nova').onclick = e => { e.preventDefault(); hFirmaNova(n => { const sel = $('#gq-firma'); if (!sel) return; if (![...sel.options].some(o => o.value === n)) sel.insertAdjacentHTML('beforeend', `<option value="${esc(n)}">${esc(n)}</option>`); sel.value = n; }); };
     $('#gq-zav').onclick = zavri; $('#gq-x').onclick = zavri;
+    if ($('#gq-zrus')) $('#gq-zrus').onclick = () => { closeQuick(); hNahraditPod(g, skup); };
     { const r0 = g.hs[0], ctx = {obj: r0.obj, skup, pod, start: g.agg.start, end: g.agg.end};
       p.querySelectorAll('[data-ga]').forEach(b => b.onclick = () => { const a = b.dataset.ga; if (a === 'pa') { closeQuick(); hmgSkupDialog(g.hs.map(h => h.hid), sub ? 'Upravit podskupinu' : 'Upravit skupinu'); } else hAddAkce(a, ctx); }); }
     $('#gq-ok').onclick = () => {
@@ -3905,7 +3942,7 @@ body.ig-on .scrim{z-index:70}body.ig-on .modal{z-index:71}.qp.hq.dock{z-index:60
       <div class="hfil no-print"><label class="hfl-by">Uspořádat <select id="hf-by">${HBY.map(([k, l]) => `<option value="${k}"${S.hmgBy === k ? ' selected' : ''}>${l}</option>`).join('')}</select></label>
         <span class="hfl">Zobrazit jen</span>${hfUi(false)}
         <span style="flex:1"></span>
-        <button type="button" class="btn ro-hide" id="h-sel" aria-pressed="${!!S.hmgSel}">${S.hmgSel ? 'Ukončit slučování' : 'Sloučit do skupiny…'}</button>
+<button type="button" class="btn ro-hide" id="h-sel" aria-pressed="${!!S.hmgSel}">${S.hmgSel ? 'Ukončit slučování' : 'Sloučit do skupiny…'}</button>
         <button type="button" class="btn ig-open" id="h-inv">Podrobný harmonogram</button><button type="button" class="btn" id="h-nah">Náhled</button><button type="button" class="btn" id="h-tisk">Tisk</button><button type="button" class="btn" id="h-pdf">Stáhnout PDF</button><label class="hpat-ck" title="Ukáže pod každou činností její podlaží nebo vlastní podskupiny (byty, sekce…)"><input type="checkbox" id="h-pat"${S.hmgPatAll ? ' checked' : ''}> Zobrazit podskupiny</label></div>
       <div class="hrow head"><span>ID</span><span>Činnost</span><span class="hdt">Termín</span><span class="hscale">${ticks.map((t, i) => { if (!t[1]) return ''; const nx = ticks.slice(i + 1).find(u => u[1]); return `<span style="left:${t[0]}%;width:${((nx ? nx[0] : 100) - t[0]).toFixed(3)}%"${t[3] ? ` data-kr="${esc(t[3])}"` : ''}>${esc(t[1])}</span>`; }).join('')}</span><span class="hplan" style="text-align:right">Plán dnes</span><span style="text-align:right">Hotovo</span><span style="text-align:right">Odchylka</span></div>`;
     if (S.hmgEdit === 'new') html += hmgForm(Object.assign({hid: Math.max(0, ...D.hmg.map(h => h.hid)) + 1, name:'', obj: 'Celkově', owner: S.owner || '', start: today, end: today, pct: 0}, S.hmgNewPreset || {}), true);
