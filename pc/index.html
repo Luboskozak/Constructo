@@ -2,7 +2,7 @@
 <html lang="cs">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-hashes' 'sha256-9f8ZK5epjuMsYtXFjPqrgJI0L4QOAUYmJdHtT+RSH/c=' 'sha256-JJLKsMgBwKOK0NkeL2peZrQtNkc3RrsNxQJvZ9lDIew=' 'sha256-MguIPR6qNR8D3B+eAlK+bIRTZe8t3wkOY4B/56Me9FU=' 'sha256-MwGYjWzacjktbHnMlk4U1Qs778Ic+k42mJ73AoEZTx4=' 'sha256-rL0wmTiVOalf80jjHKJRkCqodIQ+tJkD/9DCrHxb5Ak=' 'sha256-RBNvo1WzZ4oRRq0W9+hknpT7T8If536DEMBg9hyq/4o=' 'sha256-yNz6wjsWn9w8ZacIAfIZQb1y4lH6CgXBR4r3CX3Hd1Y=' 'sha256-Jw5QU60J4WaHTVQJfCsFpSKDKI9T8enyNCwSeAdCDis=' 'sha256-QKgkM1pOeAF5KCyggVamNEfaeMHK5846JevUeYJLABM='; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-hashes' 'sha256-9f8ZK5epjuMsYtXFjPqrgJI0L4QOAUYmJdHtT+RSH/c=' 'sha256-JJLKsMgBwKOK0NkeL2peZrQtNkc3RrsNxQJvZ9lDIew=' 'sha256-MguIPR6qNR8D3B+eAlK+bIRTZe8t3wkOY4B/56Me9FU=' 'sha256-MwGYjWzacjktbHnMlk4U1Qs778Ic+k42mJ73AoEZTx4=' 'sha256-rL0wmTiVOalf80jjHKJRkCqodIQ+tJkD/9DCrHxb5Ak=' 'sha256-RBNvo1WzZ4oRRq0W9+hknpT7T8If536DEMBg9hyq/4o=' 'sha256-yNz6wjsWn9w8ZacIAfIZQb1y4lH6CgXBR4r3CX3Hd1Y=' 'sha256-Jw5QU60J4WaHTVQJfCsFpSKDKI9T8enyNCwSeAdCDis=' 'sha256-JIlGdctOB19R8KdcSbIE3z1smaX93v+1pLq/hmycezs='; object-src 'none'; base-uri 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Constructo · Hybernská</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http%3A//www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23131518%22/%3E%3Csvg x=%226%22 y=%2214%22 width=%2252%22 height=%2236%22 viewBox=%22190 130 516 310%22%3E%3Cpath fill=%22%23FAD805%22 d=%22M498.35 265.33A154.8 154.8 0 1 0 498.35 304.67L430.02 304.67A87.46 87.46 0 1 1 430.02 265.33ZM445.2 172.19A151.02 151.02 0 0 1 484.72 228.17A87.46 87.46 0 1 1 484.72 341.83A151.02 151.02 0 0 1 445.2 397.81A154.8 154.8 0 1 0 445.2 172.19Z%22/%3E%3C/svg%3E%3C/svg%3E">
@@ -1212,7 +1212,10 @@ html input[type=checkbox]:focus-visible{outline:2px solid #1b1b1b;outline-offset
 .hq-split{border:1px solid var(--line);background:var(--panel);border-radius:5px;padding:0 5px;font-size:13px;line-height:18px;cursor:pointer;color:var(--muted);margin-left:2px}.hq-split:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
 .epp-r.kid{padding-left:18px}.epp-r.kid b{font-weight:500;font-size:12.5px}.epp-r.calc .hcap{font-size:11.5px;text-align:right}.epp-r.calc em{font-style:normal;text-align:right;font-weight:600}
 .epp-r b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.hrow.hpat.l2 .hname{padding-left:calc(var(--dp,0) * 22px + 48px)}.hrow.hpat.l2 .hpat-n{font-weight:500}
+.hrow.hpat.l2 .hname{padding-left:calc(var(--dp,0) * 22px + 48px)}
+/* 5.34: strom – každá úroveň o kousek odsazená, tenká čára ukazuje, pod co řádek patří */
+.hrow.tl .hname,.hrow.hsum.l1.tl .hname,.hrow.kid.tl .hname,.hrow.hpat.tl .hname,.hrow.hpat.l2.tl .hname{position:relative;padding-left:calc(var(--tl,0) * 20px)}.hrow.hsum.l1.tl{padding-left:14px}
+.hrow.tl .hname::before{content:"";position:absolute;left:calc(var(--tl,0) * 20px - 13px);top:-9px;height:calc(50% + 9px);width:9px;border-left:1.5px solid #c3cad2;border-bottom:1.5px solid #c3cad2;border-bottom-left-radius:4px;pointer-events:none}.hrow.tl[style*="--tl:0"] .hname::before{content:none}.hrow.hpat.l2 .hpat-n{font-weight:500}
 .hpat-ck{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;cursor:pointer;margin-left:10px}
 .hnav{display:inline-block;font:500 10.5px var(--f-mono);padding:1px 6px;border-radius:999px;background:var(--info-soft);color:var(--info);margin-left:6px;vertical-align:1px}
 .hmilb{display:inline-block;font:600 10.5px var(--f-mono);padding:1px 6px;border-radius:999px;background:var(--ink);color:#fff;margin-left:6px;vertical-align:1px}.hmilb.over{background:var(--bad);color:#fff;animation:milpulse 1.6s ease-in-out infinite}
@@ -1487,7 +1490,7 @@ body.ig-on .scrim{z-index:70}body.ig-on .modal{z-index:71}.qp.hq.dock{z-index:60
 <script>
 (() => {
   const SOURCE = '<!doctype html>\n' + document.documentElement.outerHTML;
-  const APP_VERSION = '5.33';
+  const APP_VERSION = '5.34';
   const WEB_SCRIPT = "https://script.google.com/macros/s/AKfycbwJCT7cNtZyKrk21RItnIu4qu2SsSPhNyYdsbIJ5d8Q91esVBEVe82724ufLctboJb4/exec";  // adresa skriptu Google, vyplní se jen ve webové verzi (Netlify /pc)
   const WEB_HOME = 'https://lovely-gumption-be0f29.netlify.app';
   const KEY_BASE = 'hybernska-rizeni-data-v1';
@@ -3825,12 +3828,13 @@ body.ig-on .scrim{z-index:70}body.ig-on .modal{z-index:71}.qp.hq.dock{z-index:60
     if (S.hmgEdit === 'new') html += hmgForm(Object.assign({hid: Math.max(0, ...D.hmg.map(h => h.hid)) + 1, name:'', obj: 'Celkově', owner: S.owner || '', start: today, end: today, pct: 0}, S.hmgNewPreset || {}), true);
     if (!rows.length) html += `<div class="empty">V tomto období (podle filtru) nemá žádná činnost HMG termín. Zkuste delší období nebo šipky.</div>`;
     // 5.04: skupiny podle zvoleného seskupení; záhlaví skupiny má souhrnný pruh (od prvního zahájení do posledního dokončení, hotovo vážené délkou)
+    let TB = 0; // 5.34: úroveň ve stromu (skupina 0 → činnost → podčinnost …) pro odsazení
     const hRow = (h, dp = 0) => {
         const kids = hKids(h), kOpen = S.hmgKidsOpen.has(h.hid), pOpen = hFloors(h).length > 0 && (S.hmgPatAll ? !S.hmgPatOpen.has(h.hid) : S.hmgPatOpen.has(h.hid));
         const p = planPct(h), a = actualOf(h), dv = a.v - p, ls = linkedTasks(h), open = S.hmgOpen.has(h.hid);
         const cls = dv <= -10 ? 'bad' : dv < 0 ? 'mid' : 'ok';
         const xs = X(h.start), xe = X(addD(h.end, 1)), dur = dayDiff(h.start, addD(h.end, 1)), xa = X(addD(h.start, Math.round(dur * a.v / 100)));
-        html += `<button type="button" class="hrow${dp ? ' kid' : ''}" data-h="${h.hid}"${dp ? ` data-kid="1" style="--dp:${dp}"` : ''} aria-expanded="${open}">
+        html += `<button type="button" class="hrow tl${dp ? ' kid' : ''}" data-h="${h.hid}"${dp ? ` data-kid="1"` : ''} style="--dp:${dp};--tl:${TB + dp}" aria-expanded="${open}">
           <span class="hid">${S.hmgSel ? `<span class="hck${S.hmgSel.has(h.hid) ? ' on' : ''}" aria-hidden="true">${S.hmgSel.has(h.hid) ? '✓' : ''}</span>` : h.hid}</span>
           <span class="hname">${kids.length ? `<b class="kcar" data-kt="${h.hid}" title="${kOpen ? 'Sbalit' : 'Rozbalit'} související činnosti">${kOpen ? '▾' : '▸'}</b>` : dp ? '<b class="kcar e">·</b>' : ''}${S.hmgBy !== 'obj' && !dp ? `<i class="hob" style="background:${objCol(h.obj)}" title="Objekt ${esc(h.obj)}">${esc(objShort(h.obj))}</i>` : ''}${esc(h.name)}${(() => { const n = hFloors(h).length; return n ? `<span class="hpt hpc${pOpen ? ' on' : ''}" data-hpc="${h.hid}" role="button" title="${pOpen ? 'Sbalit' : 'Ukázat'} podskupiny v grafu">${pOpen ? '▾' : '▸'} ${esc(hClenVl(h) ? hClenTxt(h, n) : ptSuf(h) || hClenTxt(h, n))}</span>` : ''; })()}${ls.length ? `<span class="lk">${ls.length} úk.</span>` : ''}${hNav(h).length ? `<span class="hnav" title="Začíná po: ${esc(hNav(h).map(n => `${n.hid} ${hByHid(n.hid).name} ${lagTxt(n.lag)}`).join(', '))}">⤷ po ${hNav(h).map(n => `${n.hid}${Number(n.lag) ? ' ' + lagTxt(n.lag) : ''}`).join(', ')}</span>` : ''}${h.mil ? `<span class="hmilb${hMilOver(h) ? ' over' : ''}" title="Milník – pevné dokončení ${fmtDY(h.mil)}">◆ ${fmtD(h.mil)}${hMilOver(h) ? ` překročen o ${hMilOver(h)} d` : ''}</span>` : ''}${RO() || S.hmgSel ? '' : `<span class="hplus" data-kadd="${h.hid}" role="button" title="Přidat související činnost pod „${esc(h.name)}“">+</span>`}<small>${kids.length ? `<span class="kcnt">${kids.length} ${kids.length === 1 ? 'související činnost' : kids.length < 5 ? 'související činnosti' : 'souvisejících činností'}</span> · ` : ''}${firmaOf(h) ? `<b class="hfm">${esc(firmaOf(h))}</b> · ` : ''}${esc(h.owner || '—')}${(() => { const u = [...new Set(ls.flatMap(t => taskPeople(t)))].filter(x => x !== 'Bez přiřazení'); return u.length && u.join(' / ') !== (h.owner || '') ? ` · úkol: ${esc(u.join(' / '))}` : ''; })()}</small></span>
           <span class="hdt mono hqe" style="font-size:12px" title="Klikněte a upravte termín, název, podlaží a hotovo">${fmtD(h.start)} – ${fmtD(h.end)} ${h.end.slice(2,4)}</span>
@@ -3841,7 +3845,7 @@ body.ig-on .scrim{z-index:70}body.ig-on .modal{z-index:71}.qp.hq.dock{z-index:60
         </button>`;
         if (pOpen) { const fs = hFloors(h), anyV = fs.some(x => x.v !== null);
           const pRow = (lab, key, v, lvl) => { const fdv = v - p, fcls = fdv <= -10 ? 'bad' : fdv < 0 ? 'mid' : 'ok', xf = X(addD(h.start, Math.round(dur * v / 100)));
-            html += `<button type="button" class="hrow hpat${lvl ? ' l2' : ''}" data-hpf="${h.hid}" data-f="${esc(key)}" style="--dp:${dp}" title="Klikněte a upravte hotovo: ${esc(key)}">
+            html += `<button type="button" class="hrow hpat tl${lvl ? ' l2' : ''}" data-hpf="${h.hid}" data-f="${esc(key)}" style="--dp:${dp};--tl:${TB + dp + 1 + (lvl ? 1 : 0)}" title="Klikněte a upravte hotovo: ${esc(key)}">
               <span class="hid"></span><span class="hname"><span class="hpat-n">↳ ${esc(lab)}</span></span>
               <span class="hdt mono" style="font-size:11px;color:var(--muted)">${fmtD(h.start)} – ${fmtD(h.end)}</span>
               <span class="htl">${grid}<i class="pl${fcls === 'bad' ? ' late' : ''}${v <= 0 ? ' pnz' : ''}" style="--oc:${objCol(h.obj)};left:${xs}%;width:${Math.max(.6, xe - xs)}%"></i><i class="ac" style="--oc:${objCol(h.obj)};left:${xs}%;width:${Math.max(0, xf - xs)}%"></i>${tdx}</span>
@@ -3863,7 +3867,7 @@ body.ig-on .scrim{z-index:70}body.ig-on .modal{z-index:71}.qp.hq.dock{z-index:60
       const dv = a.act - a.plan, cls = dv <= -10 ? 'bad' : dv < 0 ? 'mid' : 'ok', fs = [...new Set(g.hs.map(firmaOf).filter(Boolean).flatMap(f => f.split(/,\s*/)))];
       const allSel = S.hmgSel && g.hs.every(h => S.hmgSel.has(h.hid));
       const meta = lvl === 0 && S.hmgBy === 'obj' && g.info ? ` · celkem ${fmtD(g.info.start)} ${g.info.start.slice(2,4)} – ${fmtD(g.info.end)} ${g.info.end.slice(2,4)} · ${g.info.pct} % v HMG` : '';
-      return `<div class="hrow hsum l${lvl}${fold ? ' fold' : ''}" data-gk="${esc(g.key)}" role="button" tabindex="0" aria-expanded="${!fold}" title="${S.hmgSel ? 'Vybrat celou skupinu' : 'Otevřít skupinu (šipka vlevo sbalí / rozbalí)'}">
+      return `<div class="hrow hsum l${lvl}${lvl ? ' tl' : ''}${fold ? ' fold' : ''}" data-gk="${esc(g.key)}"${lvl ? ' style="--tl:1"' : ''} role="button" tabindex="0" aria-expanded="${!fold}" title="${S.hmgSel ? 'Vybrat celou skupinu' : 'Otevřít skupinu (šipka vlevo sbalí / rozbalí)'}">
         <span class="hid">${S.hmgSel ? `<span class="hck${allSel ? ' on' : ''}" aria-hidden="true">${allSel ? '✓' : ''}</span>` : `<b class="hcar" data-gfold="1" title="${fold ? 'Rozbalit' : 'Sbalit'}">${fold ? '▸' : '▾'}</b>`}</span>
         <span class="hname">${lvl === 0 ? g.sw.map(c => `<i class="osw" style="background:${c}"></i>`).join('') : ''}${esc(lvl ? g.label.charAt(0).toUpperCase() + g.label.slice(1) : g.label)}${S.hmgBy === 'skup' && !RO() && !S.hmgSel ? `<button type="button" class="hsk-ed" data-gsk="${esc(g.key)}" title="Přejmenovat, nastavit firmu pro celou ${lvl ? 'podskupinu' : 'skupinu'}">✎</button><span class="hplus" data-gadd="${esc(g.key)}" role="button" title="Přidat položku do ${lvl ? 'podskupiny' : 'skupiny'} „${esc(g.label)}“">+</span>` : ''}<small>${g.hs.length} ${g.hs.length === 1 ? 'činnost' : g.hs.length < 5 ? 'činnosti' : 'činností'}${fs.length ? ' · ' + esc(fs.length > 3 ? fs.slice(0, 3).join(', ') + ' a další' : fs.join(', ')) : ''}${meta}</small></span>
         <span class="hdt mono" style="font-size:12px">${fmtD(a.start)}${a.start.slice(0, 4) !== a.end.slice(0, 4) ? ' ' + a.start.slice(2, 4) : ''} – ${fmtD(a.end)} ${a.end.slice(2,4)}</span>
@@ -3874,11 +3878,11 @@ body.ig-on .scrim{z-index:70}body.ig-on .modal{z-index:71}.qp.hq.dock{z-index:60
     const HG = hmgGroupsOf(rows, S.hmgBy), gmap = {};
     HG.forEach(g => { gmap[g.key] = g; (g.subs || []).forEach(x => { gmap[x.key] = x; }); });
     HG.forEach(g => {
-      if (g.top) { g.hs.forEach(h => hRow(h)); return; }
+      if (g.top) { TB = 0; g.hs.forEach(h => hRow(h)); return; }
       html += sumHead(g, 0);
       if (S.hmgFold.has(g.key)) return;
-      if (g.subs) g.subs.forEach(x => { if (x.flat) { x.hs.forEach(h => hRow(h)); return; } html += sumHead(x, 1); if (!S.hmgFold.has(x.key)) x.hs.forEach(h => hRow(h)); });
-      else g.hs.forEach(h => hRow(h));
+      if (g.subs) g.subs.forEach(x => { if (x.flat) { TB = 1; x.hs.forEach(h => hRow(h)); return; } html += sumHead(x, 1); TB = 2; if (!S.hmgFold.has(x.key)) x.hs.forEach(h => hRow(h)); });
+      else { TB = 1; g.hs.forEach(h => hRow(h)); }
     });
     if (S.hmgSel) html += `<div class="hselbar"><b>Vybráno ${S.hmgSel.size} ${S.hmgSel.size === 1 ? 'činnost' : S.hmgSel.size > 1 && S.hmgSel.size < 5 ? 'činnosti' : 'činností'}</b><span class="hcap">Klikněte na činnosti (nebo na celou skupinu), které patří k sobě – třeba všechny dveře.</span><span style="flex:1"></span><button type="button" class="btn primary" id="hs-go"${S.hmgSel.size ? '' : ' disabled'}>Sloučit do skupiny…</button><button type="button" class="btn" id="hs-x">Zrušit</button></div>`;
     const unl = TR().filter(t => !fromMeeting(t) && !(t.hmg || []).length);
