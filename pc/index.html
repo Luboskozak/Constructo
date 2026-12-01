@@ -2,7 +2,7 @@
 <html lang="cs">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-hashes' 'sha256-9f8ZK5epjuMsYtXFjPqrgJI0L4QOAUYmJdHtT+RSH/c=' 'sha256-JJLKsMgBwKOK0NkeL2peZrQtNkc3RrsNxQJvZ9lDIew=' 'sha256-MguIPR6qNR8D3B+eAlK+bIRTZe8t3wkOY4B/56Me9FU=' 'sha256-MwGYjWzacjktbHnMlk4U1Qs778Ic+k42mJ73AoEZTx4=' 'sha256-rL0wmTiVOalf80jjHKJRkCqodIQ+tJkD/9DCrHxb5Ak=' 'sha256-RBNvo1WzZ4oRRq0W9+hknpT7T8If536DEMBg9hyq/4o=' 'sha256-yNz6wjsWn9w8ZacIAfIZQb1y4lH6CgXBR4r3CX3Hd1Y=' 'sha256-Jw5QU60J4WaHTVQJfCsFpSKDKI9T8enyNCwSeAdCDis=' 'sha256-jA6TTxHokevTa1LSsmKvWJXgpAVtuhSC0SAAASHv1z0='; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-hashes' 'sha256-9f8ZK5epjuMsYtXFjPqrgJI0L4QOAUYmJdHtT+RSH/c=' 'sha256-JJLKsMgBwKOK0NkeL2peZrQtNkc3RrsNxQJvZ9lDIew=' 'sha256-MguIPR6qNR8D3B+eAlK+bIRTZe8t3wkOY4B/56Me9FU=' 'sha256-MwGYjWzacjktbHnMlk4U1Qs778Ic+k42mJ73AoEZTx4=' 'sha256-rL0wmTiVOalf80jjHKJRkCqodIQ+tJkD/9DCrHxb5Ak=' 'sha256-RBNvo1WzZ4oRRq0W9+hknpT7T8If536DEMBg9hyq/4o=' 'sha256-yNz6wjsWn9w8ZacIAfIZQb1y4lH6CgXBR4r3CX3Hd1Y=' 'sha256-Jw5QU60J4WaHTVQJfCsFpSKDKI9T8enyNCwSeAdCDis=' 'sha256-HJECVtmk6xHCsnvKKQy+g0cZ4MKulRt/EjOMCPRiQ18='; object-src 'none'; base-uri 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Constructo · Hybernská</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http%3A//www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23131518%22/%3E%3Csvg x=%226%22 y=%2214%22 width=%2252%22 height=%2236%22 viewBox=%22190 130 516 310%22%3E%3Cpath fill=%22%23FAD805%22 d=%22M498.35 265.33A154.8 154.8 0 1 0 498.35 304.67L430.02 304.67A87.46 87.46 0 1 1 430.02 265.33ZM445.2 172.19A151.02 151.02 0 0 1 484.72 228.17A87.46 87.46 0 1 1 484.72 341.83A151.02 151.02 0 0 1 445.2 397.81A154.8 154.8 0 1 0 445.2 172.19Z%22/%3E%3C/svg%3E%3C/svg%3E">
@@ -738,6 +738,9 @@ body.ro #btn-person,body.ro #p-new,body.ro .top-actions .me,body.ro #btn-menu,bo
 #zp-big{font-size:19px;white-space:nowrap}
 .zp-skript{background:#FFF4BF;border-bottom:1px solid #e0b100;padding:8px 18px;font-size:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}.zp-skript[hidden]{display:none}
 .zp-entry{border:2px solid var(--accent)!important}
+/* 5.40: rámeček Nový úkol z porady zůstává při rolování připnutý nahoře (na nízké obrazovce ne, aby úkoly byly vidět) */
+.zp-entry{position:sticky;top:0;z-index:6;background:var(--panel)}.zp-entry.stuck{box-shadow:0 -10px 0 8px var(--bg),0 12px 18px -8px rgba(0,0,0,.28)}
+@media (max-height:640px){.zp-entry{position:static}}
 .zp-egrid{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:12px;align-items:start}
 .zp-eside{display:flex;flex-direction:column;gap:8px}
 .zp-etools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px}.zp-etools button{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:4px 10px;font:inherit;font-size:13px;cursor:pointer}.zp-etools .hcap{margin-left:auto}
@@ -1492,7 +1495,7 @@ body.ig-on .scrim{z-index:70}body.ig-on .modal{z-index:71}.qp.hq.dock{z-index:60
 <script>
 (() => {
   const SOURCE = '<!doctype html>\n' + document.documentElement.outerHTML;
-  const APP_VERSION = '5.39';
+  const APP_VERSION = '5.40';
   const WEB_SCRIPT = "https://script.google.com/macros/s/AKfycbwJCT7cNtZyKrk21RItnIu4qu2SsSPhNyYdsbIJ5d8Q91esVBEVe82724ufLctboJb4/exec";  // adresa skriptu Google, vyplní se jen ve webové verzi (Netlify /pc)
   const WEB_HOME = 'https://lovely-gumption-be0f29.netlify.app';
   const KEY_BASE = 'hybernska-rizeni-data-v1';
@@ -9106,11 +9109,14 @@ ${[cxVystup, cxSekce, ranniData, ranniTelo, ranniPdfHtml, ranniMail].map(f => f.
   // nesplněné body z dřívějších porad, které v zápisu nejsou (každý úkol jednou)
   function zMissing(rec) {
     const ids = new Set(Object.values(rec.added || {})), keys = new Set((rec.rows || []).map(r => r.key)), out = [], no = Number(rec.no) || 1e9;
-    PORADY().filter(p => p.id !== rec.id && (Number(p.no) || 0) < no).sort((a, b) => (Number(b.no) || 0) - (Number(a.no) || 0)).forEach(p => (p.rows || []).forEach(r => {
-      if (r.off || r.doneAt || !String(r.title || '').trim() || keys.has(r.key)) return;
+    // 5.40: rozhoduje nejnovější porada, kde bod je – když je tam splněný nebo odebraný, ze starších porad se už nevrací
+    const doneIds = new Set(D.tasks.filter(zDone).map(t => t.id));
+    PORADY().filter(p => p.id !== rec.id && (Number(p.no) || 0) < no).sort((a, b) => (Number(b.no) || 0) - (Number(a.no) || 0) || (b.date || '').localeCompare(a.date || '')).forEach(p => (p.rows || []).forEach(r => {
+      if (keys.has(r.key)) return; keys.add(r.key);
       const id = (p.added || {})[r.key], t = id ? D.tasks.find(x => x.id === id) : null;
-      if (id && (!t || zDone(t) || ids.has(id))) return;
-      keys.add(r.key); if (id) ids.add(id); out.push({r, id});
+      if (r.off || r.doneAt || !String(r.title || '').trim()) { if (id) ids.add(id); return; }
+      if (id && (!t || zDone(t) || doneIds.has(id) || ids.has(id))) return;
+      if (id) ids.add(id); out.push({r, id});
     }));
     return out;
   }
@@ -9466,6 +9472,10 @@ ${[cxVystup, cxSekce, ranniData, ranniTelo, ranniPdfHtml, ranniMail].map(f => f.
     });
     // po zavření jiného okna (např. Upravit osobu) obnovit tabulku úkolů
     // popis úkolu roste pod sebe jako ve Wordu, i po změně šířky okna
+    // 5.40: připnutý rámeček Nový úkol – stín, když je připnutý, a nové úkoly se při posunu nezastrčí pod něj
+    (() => { const body = $('#porada .zp-body'), en = $('#zp-entry'); if (!body || !en) return;
+      const upd = () => { const st = getComputedStyle(en).position === 'sticky'; en.classList.toggle('stuck', st && body.scrollTop > 0 && en.getBoundingClientRect().top - body.getBoundingClientRect().top <= (parseFloat(getComputedStyle(body).paddingTop) || 0) + 2); body.style.scrollPaddingTop = st ? en.offsetHeight + 12 + 'px' : ''; };
+      body.addEventListener('scroll', upd, {passive: true}); if (window.ResizeObserver) new ResizeObserver(upd).observe(en); window.addEventListener('resize', upd); })();
     const zFitAll = () => document.querySelectorAll('#porada textarea, #zt-title').forEach(el => { if (!el.offsetParent) return; el.style.height = 'auto'; el.style.height = el.scrollHeight + 2 + 'px'; });
     document.addEventListener('input', e => { if (e.target.matches && e.target.matches('#porada textarea, #zt-title')) { e.target.style.height = 'auto'; e.target.style.height = e.target.scrollHeight + 2 + 'px'; } });
     try { new ResizeObserver(() => requestAnimationFrame(zFitAll)).observe($('#porada')); } catch (e) { window.addEventListener('resize', zFitAll); }
