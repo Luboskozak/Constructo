@@ -2,7 +2,7 @@
 <html lang="cs">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-hashes' 'sha256-9f8ZK5epjuMsYtXFjPqrgJI0L4QOAUYmJdHtT+RSH/c=' 'sha256-JJLKsMgBwKOK0NkeL2peZrQtNkc3RrsNxQJvZ9lDIew=' 'sha256-MguIPR6qNR8D3B+eAlK+bIRTZe8t3wkOY4B/56Me9FU=' 'sha256-MwGYjWzacjktbHnMlk4U1Qs778Ic+k42mJ73AoEZTx4=' 'sha256-rL0wmTiVOalf80jjHKJRkCqodIQ+tJkD/9DCrHxb5Ak=' 'sha256-RBNvo1WzZ4oRRq0W9+hknpT7T8If536DEMBg9hyq/4o=' 'sha256-yNz6wjsWn9w8ZacIAfIZQb1y4lH6CgXBR4r3CX3Hd1Y=' 'sha256-Jw5QU60J4WaHTVQJfCsFpSKDKI9T8enyNCwSeAdCDis=' 'sha256-HJECVtmk6xHCsnvKKQy+g0cZ4MKulRt/EjOMCPRiQ18='; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-hashes' 'sha256-9f8ZK5epjuMsYtXFjPqrgJI0L4QOAUYmJdHtT+RSH/c=' 'sha256-JJLKsMgBwKOK0NkeL2peZrQtNkc3RrsNxQJvZ9lDIew=' 'sha256-MguIPR6qNR8D3B+eAlK+bIRTZe8t3wkOY4B/56Me9FU=' 'sha256-MwGYjWzacjktbHnMlk4U1Qs778Ic+k42mJ73AoEZTx4=' 'sha256-rL0wmTiVOalf80jjHKJRkCqodIQ+tJkD/9DCrHxb5Ak=' 'sha256-RBNvo1WzZ4oRRq0W9+hknpT7T8If536DEMBg9hyq/4o=' 'sha256-yNz6wjsWn9w8ZacIAfIZQb1y4lH6CgXBR4r3CX3Hd1Y=' 'sha256-Jw5QU60J4WaHTVQJfCsFpSKDKI9T8enyNCwSeAdCDis=' 'sha256-MC+TcqrkNa8Q3vMbA8kv1skdSzGmfnGSgrG7LNrt6Mw='; object-src 'none'; base-uri 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Constructo · Hybernská</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http%3A//www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23131518%22/%3E%3Csvg x=%226%22 y=%2214%22 width=%2252%22 height=%2236%22 viewBox=%22190 130 516 310%22%3E%3Cpath fill=%22%23FAD805%22 d=%22M498.35 265.33A154.8 154.8 0 1 0 498.35 304.67L430.02 304.67A87.46 87.46 0 1 1 430.02 265.33ZM445.2 172.19A151.02 151.02 0 0 1 484.72 228.17A87.46 87.46 0 1 1 484.72 341.83A151.02 151.02 0 0 1 445.2 397.81A154.8 154.8 0 1 0 445.2 172.19Z%22/%3E%3C/svg%3E%3C/svg%3E">
@@ -1467,9 +1467,9 @@ body.ig-on .scrim{z-index:70}body.ig-on .modal{z-index:71}.qp.hq.dock{z-index:60
           <button type="button" class="btn pp-todo" id="pp-notodo">Odstranit z tisku nezahájené činnosti</button>
           <button type="button" class="btn" id="pp-all">Vybrat vše</button>
           <button type="button" class="btn" id="pp-none">Zrušit výběr</button>
-          <span class="hcap">Zaškrtnuté položky půjdou do PDF. Kliknutím na řádek položku přidáte nebo odeberete. Ve žlutém políčku Zbývá opravíte rozestavěnost – propíše se do úkolu i Harmonogramu.</span>
+          <span class="hcap">Zaškrtnuté položky půjdou do PDF. Kliknutím na řádek položku přidáte nebo odeberete. Ve žlutém políčku Zbývá opravíte rozestavěnost – propíše se do Harmonogramu (i do propojených úkolů).</span>
         </div>
-        <div style="overflow:auto"><table class="pp-tbl"><thead><tr><th class="c">Tisk</th><th class="c">Č.</th><th>Objekt</th><th>Činnost</th><th>Dodavatel</th><th>Odpovídá</th><th>Plán prací</th><th class="r">Zbývá <span style="font-weight:400">(opravit)</span></th><th>Stav</th></tr></thead><tbody id="pp-rows"></tbody></table></div>
+        <div style="overflow:auto"><table class="pp-tbl"><thead><tr><th class="c">Tisk</th><th class="c">Č.</th><th>Objekt</th><th>Činnost</th><th>Patro</th><th>Dodavatel</th><th>Odpovídá</th><th>Plán prací</th><th class="r">Zbývá <span style="font-weight:400">(opravit)</span></th><th>Stav</th></tr></thead><tbody id="pp-rows"></tbody></table></div>
       </div>
       <div class="pp-foot">
         <b id="pp-count"></b>
@@ -1495,7 +1495,7 @@ body.ig-on .scrim{z-index:70}body.ig-on .modal{z-index:71}.qp.hq.dock{z-index:60
 <script>
 (() => {
   const SOURCE = '<!doctype html>\n' + document.documentElement.outerHTML;
-  const APP_VERSION = '5.40';
+  const APP_VERSION = '5.41';
   const WEB_SCRIPT = "https://script.google.com/macros/s/AKfycbwJCT7cNtZyKrk21RItnIu4qu2SsSPhNyYdsbIJ5d8Q91esVBEVe82724ufLctboJb4/exec";  // adresa skriptu Google, vyplní se jen ve webové verzi (Netlify /pc)
   const WEB_HOME = 'https://lovely-gumption-be0f29.netlify.app';
   const KEY_BASE = 'hybernska-rizeni-data-v1';
@@ -6352,7 +6352,7 @@ body.ig-on .scrim{z-index:70}body.ig-on .modal{z-index:71}.qp.hq.dock{z-index:60
     const dd = s => { const d = pd(s); return `${d.getDate()}.${d.getMonth() + 1}`; };
     const BLUE = '#2c4a6e', LINE = '#c9d1db', ZEBRA = '#f3f6f9', RED = '#c0392b', GREY = '#777777';
     const doc = new PdfDoc(842, 595), R = doc.F.R, B = doc.F.B, M = 28, W = 842 - 2 * M, BOTTOM = 595 - M - 16;
-    const cols = [['Č.', 24, 'center'], ['Objekt', 70, 'center'], ['Činnost', 232, 'left'], ['Dodavatel', 130, 'left'], ['Odpovídá', 92, 'left'], ['Plán prací', 70, 'center'], ['Zbývá', 52, 'right'], ['Stav', W - 670, 'left']];
+    const cols = [['Č.', 24, 'center'], ['Objekt', 70, 'center'], ['Činnost', 206, 'left'], ['Patro', 62, 'left'], ['Dodavatel', 116, 'left'], ['Odpovídá', 86, 'left'], ['Plán prací', 66, 'center'], ['Zbývá', 46, 'right'], ['Stav', W - 676, 'left']];
     const FS = 8.5, LH = 10.4, PAD = 4;
     let y;
     const header = () => {
@@ -6373,11 +6373,11 @@ body.ig-on .scrim{z-index:70}body.ig-on .modal{z-index:71}.qp.hq.dock{z-index:60
       y += 13;
     });
     y += 2; header();
-    if (!rows.length) { doc.text(M + W / 2, y + 14, 'V tomto období nejsou žádné otevřené úkoly.', {size: FS, align: 'center', color: GREY}); y += 22; }
+    if (!rows.length) { doc.text(M + W / 2, y + 14, 'V tomto období nejsou v Harmonogramu žádné nedokončené činnosti.', {size: FS, align: 'center', color: GREY}); y += 22; }
     rows.forEach((t, i) => {
       const st = stOf(t), rem = 100 - (Number(t.done) || 0), a = t.start && t.start > o.from ? t.start : o.from, b = t.end && t.end < o.to ? t.end : o.to;
       const red = st === 'todo' || st === 'late';
-      const cells = [[String(i + 1)], [t.obj || ''], [t.title], [t.supplier || ''], [ownOf(t)], [`${dd(a)} – ${dd(b)}`],
+      const cells = [[String(i + 1)], [t.obj || ''], [ppTit(t)], [t.patro || ''], [t.supplier || ''], [ownOf(t)], [`${dd(a)} – ${dd(b)}`],
         noPct(t) ? ['neuvedeno', {color: GREY}] : [rem + ' %', rem === 100 ? {bold: true, color: RED} : {}], [STAV[st], red ? {bold: true, color: RED} : {}]];
       const lines = cells.map(([s, st2], k) => wrapText(s, st2 && st2.bold ? B : R, FS, cols[k][1] - 2 * PAD));
       const h = Math.max(...lines.map(l => l.length)) * LH + 2 * PAD - 1;
@@ -6394,7 +6394,7 @@ body.ig-on .scrim{z-index:70}body.ig-on .modal{z-index:71}.qp.hq.dock{z-index:60
       let vx = M; doc.line(vx, y, vx, y + h, LINE); cols.forEach(([, w]) => { vx += w; doc.line(vx, y, vx, y + h, LINE); });
       y += h;
     });
-    const sum = `Celkem ${rows.length} činností.${todo ? ` Nezahájeno: ${todo} (zbývá 100 %).` : ''}${late ? ` Ve skluzu: ${late}.` : ''}${np ? ` U ${np} rozpracovaných úkolů zatím není zadané procento hotovo (neuvedeno).` : ''} Zbývá = podíl práce, který u činnosti ještě zbývá dokončit.`;
+    const sum = `Celkem ${rows.length} činností.${todo ? ` Nezahájeno: ${todo} (zbývá 100 %).` : ''}${late ? ` Ve skluzu: ${late}.` : ''}${np ? ` U ${np} rozpracovaných činností zatím není zadané procento hotovo (neuvedeno).` : ''} Zbývá = podíl práce, který u činnosti ještě zbývá dokončit.`;
     const sl = wrapText(sum, R, 8, W);
     if (y + 14 + sl.length * 10 + 40 > BOTTOM) { doc.page(); y = M; }
     y += 14; sl.forEach(l => { doc.text(M, y, l, {size: 8, color: '#333333'}); y += 10; });
@@ -6410,17 +6410,33 @@ body.ig-on .scrim{z-index:70}body.ig-on .modal{z-index:71}.qp.hq.dock{z-index:60
   /* ---------- plán prací na zvolené období (tisk / PDF) ---------- */
   const DOW = ['neděle', 'pondělí', 'úterý', 'středa', 'čtvrtek', 'pátek', 'sobota'];
   const mondayOf = s => { const d = pd(s); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return iso(d); };
+  /* 5.41: Plán prací čerpá z Harmonogramu – položky jsou činnosti a podčinnosti HMG (nejnižší úroveň stromu), s termínem,
+     hotovo, firmou provádějící, odpovědnou osobou a podlažím. Řádek je „snímek“ činnosti (id 'h' + číslo činnosti). */
+  const ppHotHmg = h => actualOf(h).v;
+  const ppStHmg = h => { const a = ppHotHmg(h); if (a >= 100) return 'done'; if (a - planPct(h) <= -10) return 'late'; if (a <= 0) return 'todo'; return 'doing'; };
+  const ppCesta = h => { const c = []; for (let x = h.par ? hByHid(h.par) : null, i = 0; x && i < 10; x = x.par ? hByHid(x.par) : null, i++) c.unshift(x.name); return c; };
   function planRows(o) {
-    return TR().filter(t => !fromMeeting(t)).filter(t => {
-      const st = eff(t);
-      if (st === 'done' && !o.done) return false;
-      if (t.start && t.start > o.to) return false;
-      if (t.end ? t.end < o.from : !o.noEnd) return false;
-      if (o.sect && !objHit(t.obj, o.sect)) return false;
-      if (o.owner && !hasPerson(t, o.owner)) return false;
+    return D.hmg.filter(h => h.start && h.end && !hKids(h).length).filter(h => {
+      const a = ppHotHmg(h);
+      if (a >= 100 && !o.done) return false;
+      if (h.start > o.to || h.end < o.from) return false;
+      if (o.sect && !objMatch(h, o.sect)) return false;
+      if (o.owner && !(h.owner || '').split(/\s*\/\s*/).map(canonOwner).includes(o.owner) && !linkedTasks(h).some(t => hasPerson(t, o.owner))) return false;
       return true;
-    });
+    }).sort((x, y) => (x.objOrder || 0) - (y.objOrder || 0) || String(x.obj).localeCompare(String(y.obj), 'cs') || skupOf(x).localeCompare(skupOf(y), 'cs') || String(x.start).localeCompare(String(y.start)) || x.hid - y.hid)
+      .map(h => { const ls = linkedTasks(h), own = String(h.owner || '').trim() || [...new Set(ls.map(ownerTxt).filter(Boolean))].join(', ');
+        return {id: 'h' + h.hid, hid: h.hid, obj: h.obj || '', skup: skupOf(h), cesta: ppCesta(h).join(' › '), title: h.name || '', patro: patroTxt(h) || '', supplier: firmaOf(h) || '', start: h.start, end: h.end,
+          done: ppHotHmg(h), status: '', _st: ppStHmg(h), _own: own, _pat: hFloors(h).some(x => x.v !== null)}; });
   }
+  // hotovo činnosti HMG z Plánu prací: stejná pravidla jako rychlé okno činnosti v Harmonogramu (propojené úkoly → setDone, jinak vlastní % činnosti)
+  function ppSetHot(r, v) {
+    const h = hByHid(r.hid); if (!h) return false; v = pct(v);
+    const ls = linkedTasks(h), shared = ls.some(t => (t.hmg || []).length > 1);
+    if (ls.length && !shared && !h.vlastni) { let ch = false; ls.forEach(t => { if (setDone(t, v)) ch = true; }); return ch; }
+    if ((Number(h.pct) || 0) === v && (h.vlastni || !ls.length)) return false;
+    h.pct = v; if (ls.length) h.vlastni = true; commit(); return true;
+  }
+  const ppTit = t => (t.cesta ? t.cesta + ' › ' : '') + (t.title || '');
   function planRange(a, b) {
     const A = pd(a), B = pd(b);
     if (A.getFullYear() !== B.getFullYear()) return `${fmtDY(a)} - ${fmtDY(b)}`;
@@ -6438,7 +6454,7 @@ body.ig-on .scrim{z-index:70}body.ig-on .modal{z-index:71}.qp.hq.dock{z-index:60
     const P = o.pname ? {name: o.pname} : D.project || {};
     const body = rows.map((t, i) => {
       const st = stOf(t), rem = 100 - (Number(t.done) || 0), a = t.start && t.start > o.from ? t.start : o.from, b = t.end && t.end < o.to ? t.end : o.to;
-      return `<tr><td class="c">${i + 1}</td><td class="c">${esc(t.obj || '')}</td><td>${esc(t.title)}</td><td>${esc(t.supplier || '')}</td><td>${esc(ownOf(t))}</td><td class="c nw">${dd(a)} – ${dd(b)}</td>${noPct(t) ? '<td class="r nw muted">neuvedeno</td>' : `<td class="r nw${rem === 100 ? ' red b' : ''}">${rem} %</td>`}<td class="${st === 'todo' || st === 'late' ? 'red b' : ''}">${STAV[st]}</td></tr>`;
+      return `<tr><td class="c">${i + 1}</td><td class="c">${esc(t.obj || '')}</td><td>${t.cesta ? `<span style="color:#6b7279">${esc(t.cesta)} › </span>` : ''}${esc(t.title)}</td><td>${esc(t.patro || '')}</td><td>${esc(t.supplier || '')}</td><td>${esc(ownOf(t))}</td><td class="c nw">${dd(a)} – ${dd(b)}</td>${noPct(t) ? '<td class="r nw muted">neuvedeno</td>' : `<td class="r nw${rem === 100 ? ' red b' : ''}">${rem} %</td>`}<td class="${st === 'todo' || st === 'late' ? 'red b' : ''}">${STAV[st]}</td></tr>`;
     }).join('');
     const title = `${P.name || 'Stavba'} – ${kind.toLowerCase()} ${rng.replace(' - ', '–')}`;
     return `<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(kind)} ${esc(rng)}</title><style>
@@ -6461,9 +6477,9 @@ thead{display:table-header-group}tr{break-inside:avoid}
 <div class="meta"><b>Stavba:</b><span>${esc(P.name || '')}</span><b>Zhotovitel:</b><span>${esc(o.company)}</span>
 <b>Podklad:</b><span>${esc(o.basis)}</span><b>Zpracoval:</b><span>${esc(o.author)}</span>
 <b>Období:</b><span>${DOW[pd(o.from).getDay()]} ${fmtD(o.from)} – ${DOW[pd(o.to).getDay()]} ${fmtDY(o.to)}${filt ? ' · ' + esc(filt) : ''}</span><b>Datum:</b><span>${fmtDY(o.date || today)}</span></div>
-<table><thead><tr><th class="c">Č.</th><th>Objekt</th><th>Činnost</th><th>Dodavatel</th><th>Odpovídá</th><th>Plán prací</th><th>Zbývá</th><th>Stav</th></tr></thead>
-<tbody>${body || '<tr><td colspan="8" class="c">V tomto období nejsou žádné otevřené úkoly.</td></tr>'}</tbody></table>
-<p class="sum">Celkem ${rows.length} činností.${todo ? ` Nezahájeno: ${todo} (zbývá 100 %).` : ''}${late ? ` Ve skluzu: ${late}.` : ''}${np ? ` U ${np} rozpracovaných úkolů zatím není zadané procento hotovo (neuvedeno).` : ''} Zbývá = podíl práce, který u činnosti ještě zbývá dokončit.</p>
+<table><thead><tr><th class="c">Č.</th><th>Objekt</th><th>Činnost</th><th>Patro</th><th>Dodavatel</th><th>Odpovídá</th><th>Plán prací</th><th>Zbývá</th><th>Stav</th></tr></thead>
+<tbody>${body || '<tr><td colspan="9" class="c">V tomto období nejsou v Harmonogramu žádné nedokončené činnosti.</td></tr>'}</tbody></table>
+<p class="sum">Celkem ${rows.length} činností.${todo ? ` Nezahájeno: ${todo} (zbývá 100 %).` : ''}${late ? ` Ve skluzu: ${late}.` : ''}${np ? ` U ${np} rozpracovaných činností zatím není zadané procento hotovo (neuvedeno).` : ''} Zbývá = podíl práce, který u činnosti ještě zbývá dokončit.</p>
 <div class="sig"><span>Zpracoval: ..............................................</span><span>Převzal: ..............................................</span><span>Dne: ......................</span></div>
 </div></body></html>`;
   }
@@ -6473,25 +6489,24 @@ thead{display:table-header-group}tr{break-inside:avoid}
     const from0 = cfg.from && cfg.from >= today ? cfg.from : nextMon, to0 = cfg.to && cfg.to >= from0 ? cfg.to : addD(from0, 5);
     const people = owners();
     confirmModal('Plán prací', `
-      <p class="hcap" style="margin-top:0">Vyberte období. V dalším kroku zaškrtnete položky, které mají být v PDF, a pak plán uložíte nebo vytisknete.</p>
+      <p class="hcap" style="margin-top:0">Plán prací se sestaví z <b>Harmonogramu</b> – činnosti a podčinnosti, které v období probíhají. Vyberte období. V dalším kroku zaškrtnete položky, které mají být v PDF, a pak plán uložíte nebo vytisknete.</p>
       <div class="two"><div class="fld"><label for="pl-from">Od</label><input id="pl-from" type="date" value="${from0}"></div><div class="fld"><label for="pl-to">Do</label><input id="pl-to" type="date" value="${to0}"></div></div>
       <div class="quick" style="margin:6px 0 10px"><button type="button" data-pw="0">Tento týden</button><button type="button" data-pw="7">Příští týden</button><button type="button" data-pw="14">Za 14 dní</button></div>
       <div class="two"><div class="fld"><label for="pl-sect">Objekty</label><select id="pl-sect"><option value="">Všechny</option>${SECT.map(x => `<option ${cfg.sect === x ? 'selected' : ''}>${x}</option>`).join('')}</select></div>
         <div class="fld"><label for="pl-owner">Odpovídá</label><select id="pl-owner"><option value="">Všichni</option>${people.map(x => `<option ${cfg.owner === x ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select></div></div>
-      <label style="display:flex;gap:8px;align-items:center;margin:8px 0"><input type="checkbox" id="pl-noend" ${cfg.noEnd === false ? '' : 'checked'}> Zahrnout i úkoly bez termínu dokončení</label>
       <div class="fld"><label for="pl-comp">Zhotovitel</label><input id="pl-comp" value="${esc(cfg.company || (D.project && D.project.company) || '')}"></div>
       <div class="fld"><label for="pl-auth">Zpracoval</label><input id="pl-auth" value="${esc(cfg.author || me() || '')}"></div>
-      <div class="fld"><label for="pl-basis">Podklad</label><input id="pl-basis" value="${esc(cfg.basis || `HMG stavby (stav k ${hmgDateTxt()}), úkoly z aplikace Řízení prací`)}"></div>
+      <div class="fld"><label for="pl-basis">Podklad</label><input id="pl-basis" value="${esc(cfg.basis || `Harmonogram stavby (stav k ${hmgDateTxt()})`)}"></div>
       <p class="hcap" id="pl-count"></p>`, 'Pokračovat k výběru položek', () => {
         const o = read(); store.set('hyb-plan', JSON.stringify(o));
         planPick(o);
       }, [['Uložené plány', () => { PP = null; ppShow('arch'); }]]);
-    const read = () => ({from: $('#pl-from').value, to: $('#pl-to').value, sect: $('#pl-sect').value, owner: $('#pl-owner').value, noEnd: $('#pl-noend').checked, done: false,
+    const read = () => ({from: $('#pl-from').value, to: $('#pl-to').value, sect: $('#pl-sect').value, owner: $('#pl-owner').value, done: false,
       company: $('#pl-comp').value.trim(), author: $('#pl-auth').value.trim(), basis: $('#pl-basis').value.trim()});
     const count = () => { const o = read(), ok = o.from && o.to && o.to >= o.from; $('#m-ok').disabled = !ok;
-      $('#pl-count').textContent = ok ? `V období je ${planRows(o).length} úkolů, vybírat budete v dalším kroku.` : 'Zadejte datum Od a Do (Do nesmí být dřív než Od).'; };
+      $('#pl-count').textContent = ok ? `V období je v Harmonogramu ${planRows(o).length} ${zN(planRows(o).length, 'činnost', 'činnosti', 'činností')}, vybírat budete v dalším kroku.` : 'Zadejte datum Od a Do (Do nesmí být dřív než Od).'; };
     document.querySelectorAll('[data-pw]').forEach(b => b.onclick = () => { const f = addD(mondayOf(today), +b.dataset.pw); $('#pl-from').value = f; $('#pl-to').value = addD(f, 5); count(); });
-    ['pl-from', 'pl-to', 'pl-sect', 'pl-owner', 'pl-noend'].forEach(id => $('#' + id).addEventListener('change', count));
+    ['pl-from', 'pl-to', 'pl-sect', 'pl-owner'].forEach(id => $('#' + id).addEventListener('change', count));
     count();
   }
 
@@ -9516,8 +9531,8 @@ ${[cxVystup, cxSekce, ranniData, ranniTelo, ranniPdfHtml, ranniMail].map(f => f.
     $('#pp-rows').innerHTML = PP.rows.length ? PP.rows.map(t => {
       const on = !PP.off.has(t.id), st = stOf(t), rem = 100 - (Number(t.done) || 0), a = t.start && t.start > o.from ? t.start : o.from, b = t.end && t.end < o.to ? t.end : o.to;
       const noPct = !(Number(t.done) > 0) && t.status === 'doing';
-      return `<tr data-id="${esc(t.id)}" class="${on ? '' : 'off'}"><td class="c"><input type="checkbox" ${on ? 'checked' : ''} aria-label="Zahrnout do PDF"></td><td class="c">${on ? ++n : ''}</td><td>${esc(t.obj || '')}</td><td class="pp-t">${esc(t.title)}</td><td>${esc(t.supplier || '')}</td><td>${esc(ownOf(t))}</td><td class="nw">${dd(a)} – ${dd(b)}</td><td class="r nw pp-zb">${RO() ? (noPct ? '<span class="hcap">neuvedeno</span>' : `<span class="${rem === 100 ? 'pp-red' : ''}">${rem} %</span>`) : `<label class="pp-rem${rem === 100 && !noPct ? ' red' : ''}" title="Kolik procent práce ještě zbývá. Opravte a stiskněte Enter – hotovo se dopočítá a propíše do úkolu i Harmonogramu."><input type="number" min="0" max="100" step="5" inputmode="numeric" value="${noPct ? '' : rem}" placeholder="?" aria-label="Zbývá v procentech"> %</label><span class="pp-hot">hotovo ${noPct ? '?' : 100 - rem} %</span>`}</td><td class="${st === 'todo' || st === 'late' ? 'pp-red' : ''}">${PP_STAV[st]}${on ? '' : '<br><span class="hcap">nebude v tisku</span>'}</td></tr>`;
-    }).join('') : '<tr><td colspan="9" class="c" style="padding:18px">V tomto období nejsou žádné otevřené úkoly.</td></tr>';
+      return `<tr data-id="${esc(t.id)}" class="${on ? '' : 'off'}"><td class="c"><input type="checkbox" ${on ? 'checked' : ''} aria-label="Zahrnout do PDF"></td><td class="c">${on ? ++n : ''}</td><td>${esc(t.obj || '')}</td><td class="pp-t">${t.cesta ? `<span class="hcap">${esc(t.cesta)} ›</span><br>` : ''}${esc(t.title)}</td><td>${esc(t.patro || '')}</td><td>${esc(t.supplier || '')}</td><td>${esc(ownOf(t))}</td><td class="nw">${dd(a)} – ${dd(b)}</td><td class="r nw pp-zb">${RO() || t._pat ? (noPct ? '<span class="hcap">neuvedeno</span>' : `<span class="${rem === 100 ? 'pp-red' : ''}">${rem} %</span>`) + (t._pat && !RO() ? '<br><span class="hcap" title="Hotovo je zadané po podlažích – opravte ho v Harmonogramu u činnosti.">po podlažích</span>' : '') : `<label class="pp-rem${rem === 100 && !noPct ? ' red' : ''}" title="Kolik procent práce ještě zbývá. Opravte a stiskněte Enter – hotovo se dopočítá a propíše do Harmonogramu i propojených úkolů."><input type="number" min="0" max="100" step="5" inputmode="numeric" value="${noPct ? '' : rem}" placeholder="?" aria-label="Zbývá v procentech"> %</label><span class="pp-hot">hotovo ${noPct ? '?' : 100 - rem} %</span>`}</td><td class="${st === 'todo' || st === 'late' ? 'pp-red' : ''}">${PP_STAV[st]}${on ? '' : '<br><span class="hcap">nebude v tisku</span>'}</td></tr>`;
+    }).join('') : '<tr><td colspan="10" class="c" style="padding:18px">V tomto období nejsou v Harmonogramu žádné nedokončené činnosti.</td></tr>';
     // 5.02: rozestavěnost (zbývá) jde opravit přímo v řádku – hotovo = 100 − zbývá, uloží se do úkolu (setDone),
     // takže se propíše do Úkolů, Harmonogramu (pruh i činnost HMG z propojených úkolů), historie postupu i ke kolegům.
     $('#pp-rows').querySelectorAll('.pp-zb').forEach(td => {
@@ -9527,7 +9542,8 @@ ${[cxVystup, cxSekce, ranniData, ranniTelo, ranniPdfHtml, ranniMail].map(f => f.
       const save = () => {
         if (inp.value === '') return;
         const zb = pct(inp.value);
-        if (setDone(t, 100 - zb)) toast(`${t.title}: zbývá ${zb} %, hotovo ${100 - zb} %`);
+        if (ppSetHot(t, 100 - zb)) toast(`${t.title}: zbývá ${zb} %, hotovo ${100 - zb} % – propsáno do Harmonogramu`);
+        const nr = planRows(Object.assign({}, PP.o, {done: true})).find(x => x.id === t.id); if (nr) Object.assign(t, nr);   // řádek zůstane v seznamu i při 100 %
         ppRender();
       };
       inp.onchange = save;
@@ -9547,7 +9563,7 @@ ${[cxVystup, cxSekce, ranniData, ranniTelo, ranniPdfHtml, ranniMail].map(f => f.
   // snímek vybraných řádků pro archiv (stav a odpovědné osoby v době uložení)
   function ppRecord() {
     const o = Object.assign({}, PP.o, {pname: (D.project || {}).name || '', date: today});
-    const rows = ppSel().map(t => ({id: t.id, obj: t.obj || '', title: t.title || '', supplier: t.supplier || '', start: t.start || '', end: t.end || '', done: Number(t.done) || 0, status: t.status || '', _st: eff(t), _own: ownerTxt(t)}));
+    const rows = ppSel().map(t => ({id: t.id, hid: t.hid, obj: t.obj || '', cesta: t.cesta || '', title: t.title || '', patro: t.patro || '', supplier: t.supplier || '', start: t.start || '', end: t.end || '', done: Number(t.done) || 0, status: t.status || '', _st: stOf(t), _own: ownOf(t)}));
     return {kind: 'plan', o, rows, all: PP.rows.length, by: me(), date: today, savedAt: new Date().toISOString(), text: ppTitle(o)};
   }
   // opakované uložení / tisk téhož výběru přepíše stejný záznam, nový výběr (znovu z tlačítka Plán prací) založí nový
