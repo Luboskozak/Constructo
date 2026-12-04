@@ -2,7 +2,7 @@
 <html lang="cs">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-hashes' 'sha256-9f8ZK5epjuMsYtXFjPqrgJI0L4QOAUYmJdHtT+RSH/c=' 'sha256-JJLKsMgBwKOK0NkeL2peZrQtNkc3RrsNxQJvZ9lDIew=' 'sha256-MguIPR6qNR8D3B+eAlK+bIRTZe8t3wkOY4B/56Me9FU=' 'sha256-MwGYjWzacjktbHnMlk4U1Qs778Ic+k42mJ73AoEZTx4=' 'sha256-rL0wmTiVOalf80jjHKJRkCqodIQ+tJkD/9DCrHxb5Ak=' 'sha256-RBNvo1WzZ4oRRq0W9+hknpT7T8If536DEMBg9hyq/4o=' 'sha256-yNz6wjsWn9w8ZacIAfIZQb1y4lH6CgXBR4r3CX3Hd1Y=' 'sha256-Jw5QU60J4WaHTVQJfCsFpSKDKI9T8enyNCwSeAdCDis=' 'sha256-+I1g790Sa7xpMGnsoL0cXIdtyN0f3K8dAa+BSMtmvXY='; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-hashes' 'sha256-9f8ZK5epjuMsYtXFjPqrgJI0L4QOAUYmJdHtT+RSH/c=' 'sha256-JJLKsMgBwKOK0NkeL2peZrQtNkc3RrsNxQJvZ9lDIew=' 'sha256-MguIPR6qNR8D3B+eAlK+bIRTZe8t3wkOY4B/56Me9FU=' 'sha256-MwGYjWzacjktbHnMlk4U1Qs778Ic+k42mJ73AoEZTx4=' 'sha256-rL0wmTiVOalf80jjHKJRkCqodIQ+tJkD/9DCrHxb5Ak=' 'sha256-RBNvo1WzZ4oRRq0W9+hknpT7T8If536DEMBg9hyq/4o=' 'sha256-yNz6wjsWn9w8ZacIAfIZQb1y4lH6CgXBR4r3CX3Hd1Y=' 'sha256-Jw5QU60J4WaHTVQJfCsFpSKDKI9T8enyNCwSeAdCDis=' 'sha256-1XDl2nw3CMjJEs2FLPfThxsCTIq2pD3lsvpYueyqVxs='; object-src 'none'; base-uri 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Constructo · Hybernská</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http%3A//www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23131518%22/%3E%3Csvg x=%226%22 y=%2214%22 width=%2252%22 height=%2236%22 viewBox=%22190 130 516 310%22%3E%3Cpath fill=%22%23FAD805%22 d=%22M498.35 265.33A154.8 154.8 0 1 0 498.35 304.67L430.02 304.67A87.46 87.46 0 1 1 430.02 265.33ZM445.2 172.19A151.02 151.02 0 0 1 484.72 228.17A87.46 87.46 0 1 1 484.72 341.83A151.02 151.02 0 0 1 445.2 397.81A154.8 154.8 0 1 0 445.2 172.19Z%22/%3E%3C/svg%3E%3C/svg%3E">
@@ -806,7 +806,7 @@ body:has(#qp.dock) #planp{right:min(560px,100vw)}
 .pp-rem input:focus{outline:2px solid #F4D23C;background:#fff}
 .pp-rem.red input{color:var(--bad)}
 .pp-hot{display:block;font-size:11.5px;color:var(--muted)}
-.pp-tbl td.pp-zb,.pp-tbl td.pp-dt{cursor:default}.pp-dt input{font:13px var(--f-body);padding:4px 5px;border:1px solid #e3c94a;border-radius:6px;background:#fffbe6;color:var(--ink);width:128px}.pp-open{all:unset;cursor:pointer;font-weight:600;color:var(--ink);border-bottom:1px dashed #9aa5b1}.pp-open:hover{color:#1f6fd1;border-bottom-color:#1f6fd1}
+.pp-tbl td.pp-zb,.pp-tbl td.pp-dt{cursor:default}.pp-fls{display:flex;flex-direction:column;gap:3px;align-items:flex-end}.pp-fl{display:flex;gap:5px;align-items:center;font-size:12px;color:var(--muted)}.pp-fl input{width:52px;padding:3px 5px;border:1px solid #e3c94a;border-radius:6px;background:#fffbe6;font:600 13px var(--f-body);text-align:right;color:var(--ink)}.pp-dt input{font:13px var(--f-body);padding:4px 5px;border:1px solid #e3c94a;border-radius:6px;background:#fffbe6;color:var(--ink);width:128px}.pp-open{all:unset;cursor:pointer;font-weight:600;color:var(--ink);border-bottom:1px dashed #9aa5b1}.pp-open:hover{color:#1f6fd1;border-bottom-color:#1f6fd1}
 .pp-foot{position:sticky;bottom:0;display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;box-shadow:0 -4px 14px rgba(0,0,0,.06)}
 .pp-foot .btn{font-size:15px;padding:10px 18px;font-weight:600}
 .pp-arch{display:flex;gap:10px;align-items:center;padding:10px 4px;border-bottom:1px solid var(--line)}
@@ -1496,7 +1496,7 @@ body.ig-on .scrim{z-index:70}body.ig-on .modal{z-index:71}.qp.hq.dock{z-index:60
 <script>
 (() => {
   const SOURCE = '<!doctype html>\n' + document.documentElement.outerHTML;
-  const APP_VERSION = '5.43';
+  const APP_VERSION = '5.44';
   const WEB_SCRIPT = "https://script.google.com/macros/s/AKfycbwJCT7cNtZyKrk21RItnIu4qu2SsSPhNyYdsbIJ5d8Q91esVBEVe82724ufLctboJb4/exec";  // adresa skriptu Google, vyplní se jen ve webové verzi (Netlify /pc)
   const WEB_HOME = 'https://lovely-gumption-be0f29.netlify.app';
   const KEY_BASE = 'hybernska-rizeni-data-v1';
@@ -6433,7 +6433,7 @@ body.ig-on .scrim{z-index:70}body.ig-on .modal{z-index:71}.qp.hq.dock{z-index:60
       .map(h => { const vse = ppStrom(h), nk = vse.length - 1;
         const own = String(h.owner || '').trim() || ppSpoj(vse.map(x => String(x.owner || '').trim() || linkedTasks(x).map(ownerTxt).join(', ')));
         return {id: 'h' + h.hid, hid: h.hid, obj: h.obj || '', skup: skupOf(h), cesta: '', title: h.name || '', patro: patroTxt(h) || ppSpoj(vse.slice(1).map(patroTxt)), supplier: firmaOf(h) || ppSpoj(vse.slice(1).map(firmaOf)), start: h.start, end: h.end,
-          done: ppHotHmg(h), status: '', _st: ppStHmg(h), _own: own, _nk: nk, _pat: !nk && hFloors(h).some(x => x.v !== null)}; });
+          done: ppHotHmg(h), status: '', _st: ppStHmg(h), _own: own, _nk: nk, _pat: !nk && hFloors(h).some(x => x.v !== null), _fl: ppFl(h, nk)}; });
   }
   // hotovo činnosti HMG z Plánu prací: stejná pravidla jako rychlé okno činnosti v Harmonogramu (propojené úkoly → setDone, jinak vlastní % činnosti)
   function ppSetHot(r, v) {
@@ -6442,6 +6442,19 @@ body.ig-on .scrim{z-index:70}body.ig-on .modal{z-index:71}.qp.hq.dock{z-index:60
     if (ls.length && !shared && !h.vlastni) { let ch = false; ls.forEach(t => { if (setDone(t, v)) ch = true; }); return ch; }
     if ((Number(h.pct) || 0) === v && (h.vlastni || !ls.length)) return false;
     h.pct = v; if (ls.length) h.vlastni = true; commit(); return true;
+  }
+  // 5.44: hotovo po podlažích (i dalším členění „podlaží › byt“) – každé podlaží má v řádku své políčko
+  const ppFl = (h, nk) => { if (nk) return null; const f = hFloors(h); if (!f.some(x => x.v !== null)) return null;
+    return f.map(x => ({f: x.f, v: x.v || 0, kids: x.kids.map(k => ({key: k.key, f: k.f, v: k.v || 0}))})); };
+  function ppSetFloor(r, key, v) {
+    const h = hByHid(r.hid); if (!h || !r._fl) return false; v = pct(v);
+    const vals = {}; r._fl.forEach(x => { if (x.kids.length) x.kids.forEach(k => { vals[k.key] = k.key === key ? v : pct(k.v); }); else vals[x.f] = x.f === key ? v : pct(x.v); });
+    const fv = x => x.kids.length ? Math.round(x.kids.reduce((a, k) => a + vals[k.key], 0) / x.kids.length) : vals[x.f];
+    const av = Math.round(r._fl.reduce((a, x) => a + fv(x), 0) / r._fl.length), now = new Date().toISOString();
+    const ls = h.vlastni ? [] : linkedTasks(h), shared = ls.some(t => (t.hmg || []).length > 1), wr = shared ? [] : ls;
+    if (wr.length) wr.forEach(t => { t.patraPct = Object.assign({}, vals); t.updatedAt = now; t.updatedBy = me(); if (!setDone(t, av)) commit(); });
+    else { h.patraPct = vals; h.pct = av; if (ls.length) h.vlastni = true; commit(); }
+    return true;
   }
   const ppTerm = t => { const f = x => { if (!x) return '?'; const d = pd(x); return `${d.getDate()}.${d.getMonth() + 1}.${String(d.getFullYear()).slice(2)}`; }; return t.start || t.end ? `${f(t.start)} – ${f(t.end)}` : ''; };
   const ppTit = t => (t.cesta ? t.cesta + ' › ' : '') + (t.title || '');
@@ -9543,11 +9556,16 @@ ${[cxVystup, cxSekce, ranniData, ranniTelo, ranniPdfHtml, ranniMail].map(f => f.
     $('#pp-rows').innerHTML = PP.rows.length ? PP.rows.map(t => {
       const on = !PP.off.has(t.id), st = stOf(t), rem = 100 - (Number(t.done) || 0), a = t.start && t.start > o.from ? t.start : o.from, b = t.end && t.end < o.to ? t.end : o.to;
       const noPct = !(Number(t.done) > 0) && t.status === 'doing';
-      return `<tr data-id="${esc(t.id)}" class="${on ? '' : 'off'}"><td class="c"><input type="checkbox" ${on ? 'checked' : ''} aria-label="Zahrnout do PDF"></td><td class="c">${on ? ++n : ''}</td><td>${esc(t.obj || '')}</td><td class="pp-t">${t.cesta ? `<span class="hcap">${esc(t.cesta)} ›</span><br>` : ''}<button type="button" class="pp-open" title="Otevřít činnost – stejné okno jako v Harmonogramu">${esc(t.title)}</button>${t._nk ? `<br><span class="hcap">${t._nk} ${zN(t._nk, 'podčinnost', 'podčinnosti', 'podčinností')} · hotovo = průměr</span>` : ''}</td><td>${esc(t.patro || '')}</td><td>${esc(t.supplier || '')}</td><td>${esc(ownOf(t))}</td><td class="pp-dt nw">${RO() ? esc(fmtD(t.start)) : `<input type="date" data-k="s" value="${esc(t.start || '')}" aria-label="Zahájení činnosti" title="Zahájení celé činnosti – změna se propíše do Harmonogramu">`}</td><td class="pp-dt nw">${RO() ? esc(fmtDY(t.end)) : `<input type="date" data-k="e" value="${esc(t.end || '')}" aria-label="Konec činnosti" title="Konec celé činnosti – změna se propíše do Harmonogramu">`}</td><td class="r nw pp-zb">${RO() || t._pat || t._nk ? (noPct ? '<span class="hcap">neuvedeno</span>' : `<span class="${rem === 100 ? 'pp-red' : ''}">${100 - rem} %</span>`) + (!RO() && (t._pat || t._nk) ? `<br><span class="hcap" title="Hotovo se počítá z ${t._nk ? 'podčinností' : 'podlaží'} – opravte ho kliknutím na název činnosti.">${t._nk ? 'z podčinností' : 'po podlažích'}</span>` : '') : `<label class="pp-rem${rem === 100 && !noPct ? ' red' : ''}" title="Kolik procent práce je hotovo. Opravte a stiskněte Enter – propíše se do Harmonogramu i propojených úkolů."><input type="number" min="0" max="100" step="5" inputmode="numeric" value="${noPct ? '' : 100 - rem}" placeholder="?" aria-label="Hotovo v procentech"> %</label><span class="pp-hot">zbývá ${noPct ? '?' : rem} %</span>`}</td><td class="${st === 'todo' || st === 'late' ? 'pp-red' : ''}">${PP_STAV[st]}${on ? '' : '<br><span class="hcap">nebude v tisku</span>'}</td></tr>`;
+      return `<tr data-id="${esc(t.id)}" class="${on ? '' : 'off'}"><td class="c"><input type="checkbox" ${on ? 'checked' : ''} aria-label="Zahrnout do PDF"></td><td class="c">${on ? ++n : ''}</td><td>${esc(t.obj || '')}</td><td class="pp-t">${t.cesta ? `<span class="hcap">${esc(t.cesta)} ›</span><br>` : ''}<button type="button" class="pp-open" title="Otevřít činnost – stejné okno jako v Harmonogramu">${esc(t.title)}</button>${t._nk ? `<br><span class="hcap">${t._nk} ${zN(t._nk, 'podčinnost', 'podčinnosti', 'podčinností')} · hotovo = průměr</span>` : ''}</td><td>${esc(t.patro || '')}</td><td>${esc(t.supplier || '')}</td><td>${esc(ownOf(t))}</td><td class="pp-dt nw">${RO() ? esc(fmtD(t.start)) : `<input type="date" data-k="s" value="${esc(t.start || '')}" aria-label="Zahájení činnosti" title="Zahájení celé činnosti – změna se propíše do Harmonogramu">`}</td><td class="pp-dt nw">${RO() ? esc(fmtDY(t.end)) : `<input type="date" data-k="e" value="${esc(t.end || '')}" aria-label="Konec činnosti" title="Konec celé činnosti – změna se propíše do Harmonogramu">`}</td><td class="r nw pp-zb">${!RO() && t._fl ? `<div class="pp-fls">${t._fl.map(x => x.kids.length ? x.kids.map(k => `<label class="pp-fl"><span>${esc(x.f)} › ${esc(k.f)}</span><input type="number" min="0" max="100" step="5" data-fk="${esc(k.key)}" value="${k.v}" aria-label="Hotovo ${esc(x.f)} ${esc(k.f)}"> %</label>`).join('') : `<label class="pp-fl"><span>${esc(x.f)}</span><input type="number" min="0" max="100" step="5" data-fk="${esc(x.f)}" value="${x.v}" aria-label="Hotovo ${esc(x.f)}"> %</label>`).join('')}<span class="pp-hot">celkem hotovo ${100 - rem} %</span></div>` : RO() || t._pat || t._nk ? (noPct ? '<span class="hcap">neuvedeno</span>' : `<span class="${rem === 100 ? 'pp-red' : ''}">${100 - rem} %</span>`) + (!RO() && (t._pat || t._nk) ? `<br><span class="hcap" title="Hotovo se počítá z ${t._nk ? 'podčinností' : 'podlaží'} – opravte ho kliknutím na název činnosti.">${t._nk ? 'z podčinností' : 'po podlažích'}</span>` : '') : `<label class="pp-rem${rem === 100 && !noPct ? ' red' : ''}" title="Kolik procent práce je hotovo. Opravte a stiskněte Enter – propíše se do Harmonogramu i propojených úkolů."><input type="number" min="0" max="100" step="5" inputmode="numeric" value="${noPct ? '' : 100 - rem}" placeholder="?" aria-label="Hotovo v procentech"> %</label><span class="pp-hot">zbývá ${noPct ? '?' : rem} %</span>`}</td><td class="${st === 'todo' || st === 'late' ? 'pp-red' : ''}">${PP_STAV[st]}${on ? '' : '<br><span class="hcap">nebude v tisku</span>'}</td></tr>`;
     }).join('') : '<tr><td colspan="11" class="c" style="padding:18px">V tomto období nejsou v Harmonogramu žádné nedokončené činnosti.</td></tr>';
     // 5.02: rozestavěnost (zbývá) jde opravit přímo v řádku – hotovo = 100 − zbývá, uloží se do úkolu (setDone),
     // takže se propíše do Úkolů, Harmonogramu (pruh i činnost HMG z propojených úkolů), historie postupu i ke kolegům.
     $('#pp-rows').querySelectorAll('.pp-zb').forEach(td => {
+      const fls = td.querySelectorAll('input[data-fk]');
+      if (fls.length) { td.onclick = e => e.stopPropagation(); const t = PP.rows.find(x => x.id === td.parentNode.dataset.id);
+        fls.forEach(i => { i.onfocus = () => i.select(); i.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); i.blur(); } };
+          i.onchange = () => { if (i.value === '') { ppRender(); return; } if (ppSetFloor(t, i.dataset.fk, i.value)) toast(`${t.title}: ${i.dataset.fk} hotovo ${pct(i.value)} % – propsáno do Harmonogramu`); S.ppRefresh(); }; });
+        return; }
       const inp = td.querySelector('input'); if (!inp) return;
       td.onclick = e => e.stopPropagation();
       const t = PP.rows.find(x => x.id === td.parentNode.dataset.id);
