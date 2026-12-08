@@ -276,7 +276,7 @@ const CXFirmy = (() => {
       const ksHtml = () => ks.map((k, i) => `<div class="cxf-pr" data-ki="${i}">
           <input data-kf="jmeno" value="${esc(k.jmeno || '')}" placeholder="Jméno a příjmení" aria-label="Jméno a příjmení">
           <input data-kf="funkce" list="cxf-pozl" value="${esc(k.funkce || '')}" placeholder="Pozice (vyberte nebo napište vlastní)" aria-label="Pozice">
-          <input data-kf="email" type="email" value="${esc(k.email || '')}" placeholder="E-mail" aria-label="E-mail">
+          <input data-kf="email" type="email" multiple value="${esc(k.email || '')}" placeholder="E-mail" aria-label="E-mail">
           <input data-kf="tel" type="tel" value="${esc(k.tel || '')}" placeholder="Telefon" aria-label="Telefon">
           <div class="pa"><label><input type="checkbox" data-kf="posilat"${k.posilat !== false ? ' checked' : ''}> posílat zprávy</label><button type="button" class="cxf-b del" data-krm="${i}">Odebrat</button></div></div>`).join('');
       const ov = okno(ed ? 'Upravit firmu / pracovníky' : 'Přidat firmu / pracovníky', `
@@ -292,7 +292,7 @@ const CXFirmy = (() => {
         const g = k => ov.querySelector('#cxf-' + k).value.trim(), n = g('firma');
         if (!n) { toast('Napište název firmy (nebo IČO a Hledat v ARES).'); ov.querySelector('#cxf-firma').focus(); return 'keep'; }
         const kk = ks.filter(k => k.jmeno || k.email || k.tel);
-        const spatny = kk.find(k => k.email && !EMAIL_RE.test(k.email));
+        const spatny = kk.find(k => k.email && String(k.email).split(/[,;\s]+/).filter(Boolean).some(x => !EMAIL_RE.test(x)));   // 5.48: víc adres oddělených čárkou
         if (spatny) { toast('E-mail ' + spatny.email + ' nevypadá správně.'); return 'keep'; }
         const ico0 = g('ico').replace(/\s/g, '');
         const jina = data().firmy.find(x => x.id !== (ed && ed.id) && stejnaFirma(x, {firma: n, ico: ico0}));

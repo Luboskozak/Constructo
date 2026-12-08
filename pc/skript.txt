@@ -1,7 +1,7 @@
 // Constructo (Řízení prací Hybernská) – sdílené úložiště dat a fotek z mobilu (Google Apps Script), verze skriptu 19
 // Data se ukládají do souboru rizeni-praci-hybernska-data.json na Disku Google; každý den se uloží i záložní kopie.
 const HESLO = '@@HESLO@@';
-const SKRIPT_VERZE = 23;
+const SKRIPT_VERZE = 24;
 
 function doGet(e) { return odpoved_(e.parameter.key, Number(e.parameter.rev), null, {mobil: e.parameter.mobil === '1'}); }
 function doPost(e) {
@@ -258,8 +258,7 @@ function dochPrijemci_(d) {
   Object.keys(pp).forEach(function (n) {
     const x = pp[n] || {}, pr = x.prava || {};
     const smi = adm.indexOf(n) >= 0 || (pr.doch === undefined ? !!vych[x.role] : !!pr.doch);
-    const a = String(x.email || '').split(',')[0].trim();
-    if (smi && x.access !== 'nahlizi' && a.indexOf('@') > 0 && out.indexOf(a) < 0) out.push(a);
+    String(x.email || '').split(/[,;\s]+/).forEach(function (a) { if (smi && x.access !== 'nahlizi' && a.indexOf('@') > 0 && out.indexOf(a) < 0) out.push(a); });   // 24: všechny adresy osoby
   });
   return out;
 }
@@ -710,8 +709,8 @@ function zavada_(b) {
   const o = {to: komu, subject: String(b.predmet || 'Hlášení závady').slice(0, 200), body: String(b.text || ''), htmlBody: String(b.html || ''), inlineImages: obr,
     attachments: (b.pdf ? [blob_(b.pdf, 'application/pdf', String(b.pdfJmeno || 'zavada.pdf').replace(/[^\w.-]/g, '_'))] : []).concat(b.priloha && b.priloha.data ? [blob_(b.priloha.data, String(b.priloha.mime || 'application/octet-stream'), String(b.priloha.jmeno || 'priloha').replace(/[^\w.-]/g, '_'))] : []),
     name: (String(b.od || '').slice(0, 60) || 'Constructo') + ' (Constructo)'};
-  const zpet = String(b.odpovedet || '').trim();
-  if (adr.test(zpet)) { o.replyTo = zpet; o.cc = zpet; }
+  const zpet = String(b.odpovedet || '').split(/[,;\s]+/).filter(function (a) { return adr.test(a); });   // 24: autor může mít víc adres
+  if (zpet.length) { o.replyTo = zpet[0]; o.cc = zpet.join(','); }
   MailApp.sendEmail(o);
   if (b.cid) p.setProperty('mail:' + b.cid, '1');
   return json_({ok: true});
@@ -855,7 +854,7 @@ function kolegaOdpoved_(b) {
 // Upozornění tomu, kdo zprávu poslal (e-mail z karty osoby v Lidech).
 function kolegaUpozornit_(d, ts, o) {
   const lide = (d.project && d.project.people) || {}, t = ts[0], kdo = t.createdBy || '';
-  const komu = String((lide[kdo] && lide[kdo].email) || '').split(',')[0].trim();
+  const komu = String((lide[kdo] && lide[kdo].email) || '').split(/[,;\s]+/).filter(function (a) { return a.indexOf('@') > 0; }).join(',');
   if (!komu || komu.indexOf('@') < 1 || kdo === o.jmeno) return;
   const esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]; }); };
   const co = {vedomi: 'bere na vědomí', splneno: 'hlásí: splněno', odpoved: 'odpověděl(a)'}[o.stav];
@@ -869,8 +868,9 @@ function kolegaUpozornit_(d, ts, o) {
 // Upozornění tomu, kdo zprávu poslal (jeho e-mail z mobilu, jinak z karty osoby v Lidech).
 function firmaUpozornit_(d, r, o) {
   const lide = (d.project && d.project.people) || {}, adr = /^[^@\s,;]+@[^@\s,;]+\.[^@\s,;]+$/;
-  const komu = adr.test(String(r.odEmail || '')) ? r.odEmail : (lide[r.by] && lide[r.by].email) || '';
-  if (!adr.test(komu)) return;
+  const sezn = function (x) { return String(x || '').split(/[,;\s]+/).filter(function (a) { return adr.test(a); }); };   // 24: víc adres
+  const komu = (sezn(r.odEmail).length ? sezn(r.odEmail) : sezn(lide[r.by] && lide[r.by].email)).join(',');
+  if (!komu) return;
   const esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]; }); };
   const co = {vedomi: 'potvrdila přijetí', opraveno: 'hlásí, že je opraveno', nesouhlas: 'nesouhlasí'}[o.stav];
   const termin = o.termin ? o.termin.split('-').reverse().map(Number).join('. ') : '';
@@ -934,7 +934,8 @@ function rpDenTydne_(s) { const p = s.split('-').map(Number); return (new Date(D
 function rpLide_(d) {
   const lide = (d.project && d.project.people) || {}, tym = Array.isArray(d.project && d.project.team) ? d.project.team : Object.keys(lide);
   const adr = /^[^@ ,;]+@[^@ ,;]+[.][^@ ,;]+$/;
-  return tym.filter(function (n, i) { return n && tym.indexOf(n) === i && lide[n] && adr.test(String(lide[n].email || '').trim()); }).map(function (n) { return {n: n, email: String(lide[n].email).trim()}; });
+  const vse = function (n) { return String((lide[n] && lide[n].email) || '').split(/[,;\s]+/).filter(function (a) { return adr.test(a); }).join(','); };   // 24: víc adres
+  return tym.filter(function (n, i) { return n && tym.indexOf(n) === i && lide[n] && vse(n); }).map(function (n) { return {n: n, email: vse(n)}; });
 }
 function rpKlic_(n) { return 'rpn:' + Utilities.base64EncodeWebSafe(Utilities.newBlob(String(n)).getBytes()); }
 function rpStav_(p, tok) { try { return tok ? JSON.parse(p.getProperty('rp:' + tok) || 'null') : null; } catch (x) { return null; } }
@@ -1045,7 +1046,7 @@ function samoHodinove() {
   if (!c.duvod || /has not been used in project|SERVICE_DISABLED/i.test(c.duvod) || Date.now() - (c.mail || 0) < 7 * 86400000) return;   // 19: e-mail o chybě nejvýš jednou týdně
   try {
     const d = nacti_(p) || {}, P = d.project || {}, pp = P.people || {}, adm = Array.isArray(P.admins) && P.admins.length ? P.admins : ['Luboš Kozák'];
-    const komu = adm.map(function (n) { return String((pp[n] || {}).email || '').split(',')[0].trim(); }).filter(function (a) { return a.indexOf('@') > 0; });
+    const komu = [].concat.apply([], adm.map(function (n) { return String((pp[n] || {}).email || '').split(/[,;\s]+/); })).filter(function (a) { return a.indexOf('@') > 0; });
     if (!komu.length) return;
     MailApp.sendEmail({to: komu.join(','), name: 'Constructo', subject: 'Constructo: skript na Googlu se nedaří aktualizovat',
       htmlBody: '<p>Skript Constructa na Googlu je ve verzi ' + SKRIPT_VERZE + ' a novější verzi se nepodařilo nahrát.</p><p>Důvod od Googlu: <i>' + String(c.duvod).replace(/[<>&]/g, '') + '</i></p>' +
