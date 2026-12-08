@@ -38,6 +38,32 @@ const CXZprava = (() => {
     push(`xref\n0 ${total}\n0000000000 65535 f \n` + offs.slice(1).map(o => String(o).padStart(10, '0') + ' 00000 n \n').join('') + `trailer\n<< /Size ${total} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`);
     return new Blob(parts, {type: 'application/pdf'});
   }
+  // 5.45: jednoduché formátování textu zprávy – # Nadpis nebo **celý řádek** = nadpis, **slovo** = tučně, - / • = odrážka, 1. = číslovaný bod, odsazení mezerami = pod bodem
+  function slova(s, vse) {
+    const out = [];
+    let pred = ''; String(s).split(/(\*\*[^*]+\*\*)/).forEach(c => { if (!c) return; const b = vse || /^\*\*[^*]+\*\*$/.test(c), lep = out.length && /^\S/.test(c) && !/\s$/.test(pred); pred = c; (b && !vse ? c.slice(2, -2) : c.replace(/\*\*/g, '')).split(/\s+/).filter(Boolean).forEach((t, i) => out.push({t, b, g: !!(lep && i === 0)})); });
+    return out;
+  }
+  function bloky(text) {
+    return String(text == null ? '' : text).replace(/\r/g, '').split('\n').map(raw => {
+      if (!raw.trim()) return {k: 'gap'};
+      const sub = /^\s{2,}\S/.test(raw), s = raw.trim(); let m;
+      if ((m = s.match(/^#{1,3}\s+(.+)$/)) || (m = s.match(/^\*\*([^*]+)\*\*:?$/))) return {k: 'h', ind: 0, mark: '', slova: slova(m[1], true)};
+      if ((m = s.match(/^[-•–*]\s+(.+)$/))) return {k: 'li', ind: sub ? 2 : 1, mark: '•', slova: slova(m[1])};
+      if ((m = s.match(/^(\d{1,2}[.)])\s+(.+)$/))) return {k: 'li', ind: sub ? 2 : 1, mark: m[1], slova: slova(m[2])};
+      return {k: 'p', ind: sub ? 1 : 0, mark: '', slova: slova(s)};
+    });
+  }
+  const maFormat = text => /(^|\n)\s*(#{1,3}\s|[-•*]\s|\d{1,2}[.)]\s)|\*\*[^*]+\*\*/.test(String(text || ''));
+  // text zprávy jako HTML (e-mail, detail zprávy); bez značek = stejné jako dřív
+  function richHtml(text) {
+    if (!maFormat(text)) return esc(text).replace(/\n/g, '<br>');
+    const sl = a => a.map((w, i) => (i && !w.g ? ' ' : '') + (w.b ? '<b>' + esc(w.t) + '</b>' : esc(w.t))).join('');
+    return bloky(text).map(b => b.k === 'gap' ? '<div style="height:8px"></div>'
+      : b.k === 'h' ? `<div style="font-weight:800;font-size:1.12em;margin:12px 0 4px">${sl(b.slova)}</div>`
+      : b.k === 'li' ? `<div style="padding-left:${b.ind * 24}px;text-indent:-20px;margin:3px 0"><b style="display:inline-block;width:20px;text-indent:0">${esc(b.mark)}</b>${sl(b.slova)}</div>`
+      : `<div style="padding-left:${b.ind * 24}px;margin:2px 0">${sl(b.slova)}</div>`).join('');
+  }
   const esc = x => String(x == null ? '' : x).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'})[c]);
   const b64 = b => new Promise(res => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1] || ''); r.onerror = () => res(''); r.readAsDataURL(b); });
   const STITEK = o => o.zapis ? {l: 'DENNÍ ZÁZNAM', bg: '#0f9d74', fg: '#ffffff', h: 'DENNÍ ZÁZNAM'} : o.firma ? {l: String(o.typL || 'Zpráva').toUpperCase(), bg: '#16191c', fg: '#F4D23C', h: 'ZPRÁVA PRO FIRMU'} : o.info ? {l: 'NA VĚDOMÍ', bg: '#2b6cb0', fg: '#ffffff', h: 'NA VĚDOMÍ'} : {l: 'ÚKOL', bg: '#16191c', fg: '#F4D23C', h: 'ÚKOL PRO KOLEGY'};
@@ -86,8 +112,22 @@ const CXZprava = (() => {
     });
     y += boxH + 56;
     nadpis(o.firma ? 'Zpráva pro firmu' : 'Zpráva');
-    font(400, 26);
-    wrapT(g, o.text, CW).forEach(l => { misto(40); font(400, 26); g.fillStyle = '#16191c'; if (l) g.fillText(l, M, y); y += l ? 38 : 20; });
+    if (!maFormat(o.text)) { font(400, 26); wrapT(g, o.text, CW).forEach(l => { misto(40); font(400, 26); g.fillStyle = '#16191c'; if (l) g.fillText(l, M, y); y += l ? 38 : 20; }); }
+    else bloky(o.text).forEach(b => {   // 5.45: nadpisy, tučně, odrážky
+      if (b.k === 'gap') { y += 16; return; }
+      const h = b.k === 'h', fs = h ? 31 : 26, lh = h ? 42 : 37, x0 = M + b.ind * 46, maxW = CW - b.ind * 46, fw = w => h ? 800 : w.b ? 700 : 400;
+      if (h) { misto(110); y += 16; }
+      font(400, fs); const sp = g.measureText(' ').width, rad = []; let cur = [], sw = 0;
+      b.slova.forEach(w => { font(fw(w), fs); const ww = g.measureText(w.t).width; const m = cur.length && !w.g ? sp : 0; if (cur.length && !w.g && sw + m + ww > maxW) { rad.push(cur); cur = []; sw = 0; } sw += (cur.length && !w.g ? sp : 0) + ww; cur.push({w, ww}); });
+      if (cur.length) rad.push(cur);
+      rad.forEach((r, i) => {
+        misto(lh); g.fillStyle = '#16191c';
+        if (i === 0 && b.mark) { font(700, fs); g.fillText(b.mark, x0 - 40, y); }
+        let x = x0; r.forEach(({w, ww}, k) => { if (k && !w.g) x += sp; font(fw(w), fs); g.fillText(w.t, x, y); x += ww; });
+        y += lh;
+      });
+      if (h) y += 4;
+    });
     y += 40;
     const fotky = [];   // JPEG fotek pro e-mail (cid:f0…)
     const src = (o.fotky || []).map(fotoSrc).filter(Boolean);
@@ -147,7 +187,7 @@ const CXZprava = (() => {
 <div style="font-size:21px;font-weight:800;margin:10px 0 16px;line-height:1.3">${e(o.predmet)}</div>
 ${tlac(true)}
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f4f1;border-radius:10px">${radky.join('')}</table>
-${sek('Zpráva')}<div style="font-size:15px;line-height:1.6">${e(o.text).replace(/\n/g, '<br>')}</div>
+${sek('Zpráva')}<div style="font-size:15px;line-height:1.6">${richHtml(o.text)}</div>
 ${ff ? sek('Fotodokumentace') + '<div>' + ff + '</div>' + (n > 6 ? `<p style="font-size:13px;color:#6b7279;margin:4px 0 0">Všech ${n} fotek je v PDF v příloze.</p>` : '') : ''}
 ${tlac(false)}
 <p style="font-size:13px;color:#6b7279;margin:18px 0 0">${o.firma ? '' : o.reakce ? (o.info ? 'Zprávu najdete i v Constructu v záložce Zprávy. ' : 'Úkol najdete i v Constructu v záložce Úkoly. ') : (o.info ? 'Zprávu najdete v Constructu v záložce Zprávy. ' : 'Úkol najdete v Constructu v záložce Úkoly. Až bude hotový, klikněte Splněno. ')}Celý formulář je v příloze jako PDF.</p>
@@ -173,6 +213,6 @@ ${tlac(false)}
     return btoa(String.fromCharCode(...b)).replace(/\+/g, '-').replace(/\//g, '_').slice(0, 22);
   }
   const reakceUrl = async (web, key, grp) => { try { const t = await tok(key, grp); return t ? String(web).replace(/\/pc\/?$/, '').replace(/\/$/, '') + '/reakce/#' + grp + '.' + t : ''; } catch (e) { return ''; } };
-  return {formular, html, udaje, b64, tok, reakceUrl, jpegPdf};
+  return {formular, html, udaje, b64, tok, reakceUrl, jpegPdf, richHtml};
 })();
 if (typeof window !== 'undefined') window.CXZprava = CXZprava;

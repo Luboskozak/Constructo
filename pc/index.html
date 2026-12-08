@@ -2,7 +2,7 @@
 <html lang="cs">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-hashes' 'sha256-9f8ZK5epjuMsYtXFjPqrgJI0L4QOAUYmJdHtT+RSH/c=' 'sha256-JJLKsMgBwKOK0NkeL2peZrQtNkc3RrsNxQJvZ9lDIew=' 'sha256-MguIPR6qNR8D3B+eAlK+bIRTZe8t3wkOY4B/56Me9FU=' 'sha256-MwGYjWzacjktbHnMlk4U1Qs778Ic+k42mJ73AoEZTx4=' 'sha256-rL0wmTiVOalf80jjHKJRkCqodIQ+tJkD/9DCrHxb5Ak=' 'sha256-RBNvo1WzZ4oRRq0W9+hknpT7T8If536DEMBg9hyq/4o=' 'sha256-yNz6wjsWn9w8ZacIAfIZQb1y4lH6CgXBR4r3CX3Hd1Y=' 'sha256-Jw5QU60J4WaHTVQJfCsFpSKDKI9T8enyNCwSeAdCDis=' 'sha256-1XDl2nw3CMjJEs2FLPfThxsCTIq2pD3lsvpYueyqVxs='; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-hashes' 'sha256-9f8ZK5epjuMsYtXFjPqrgJI0L4QOAUYmJdHtT+RSH/c=' 'sha256-JJLKsMgBwKOK0NkeL2peZrQtNkc3RrsNxQJvZ9lDIew=' 'sha256-MguIPR6qNR8D3B+eAlK+bIRTZe8t3wkOY4B/56Me9FU=' 'sha256-MwGYjWzacjktbHnMlk4U1Qs778Ic+k42mJ73AoEZTx4=' 'sha256-rL0wmTiVOalf80jjHKJRkCqodIQ+tJkD/9DCrHxb5Ak=' 'sha256-RBNvo1WzZ4oRRq0W9+hknpT7T8If536DEMBg9hyq/4o=' 'sha256-yNz6wjsWn9w8ZacIAfIZQb1y4lH6CgXBR4r3CX3Hd1Y=' 'sha256-Jw5QU60J4WaHTVQJfCsFpSKDKI9T8enyNCwSeAdCDis=' 'sha256-a9gvch/gdyO4X5ZgaZuzDZlCXzskQHM5cBaxESnZ70Y='; object-src 'none'; base-uri 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Constructo · Hybernská</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http%3A//www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23131518%22/%3E%3Csvg x=%226%22 y=%2214%22 width=%2252%22 height=%2236%22 viewBox=%22190 130 516 310%22%3E%3Cpath fill=%22%23FAD805%22 d=%22M498.35 265.33A154.8 154.8 0 1 0 498.35 304.67L430.02 304.67A87.46 87.46 0 1 1 430.02 265.33ZM445.2 172.19A151.02 151.02 0 0 1 484.72 228.17A87.46 87.46 0 1 1 484.72 341.83A151.02 151.02 0 0 1 445.2 397.81A154.8 154.8 0 1 0 445.2 172.19Z%22/%3E%3C/svg%3E%3C/svg%3E">
@@ -974,6 +974,7 @@ a.btn{text-decoration:none;color:var(--ink);display:inline-flex;align-items:cent
 .zv-gal.pdf{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}.zv-gal.pdf img{height:auto;object-fit:contain;border:1px solid #ddd}.zv-row .zv-th.ph{display:grid;place-items:center;background:#f4f4f1;color:#9aa1a8;font-size:11px;text-align:center;line-height:1.2}
 
 .zv-nesouhlas,.zv-vraceno{background:#fdeae6;color:#c0341f}.zv-uzavreno{background:#dcefe3;color:#2f8a52}
+.zv-ulozeno{background:#eef0f3;color:#4a5056;box-shadow:inset 0 0 0 1px #c3c8ce}
 .zv-odp{margin-top:5px;font-size:12.5px;background:var(--soft);border-left:3px solid #F4D23C;border-radius:4px;padding:4px 8px;line-height:1.4}
 .zv-h4{margin:6px 0 0;font-size:14px}
 .zv-hist{display:flex;flex-direction:column;gap:8px}
@@ -1496,7 +1497,7 @@ body.ig-on .scrim{z-index:70}body.ig-on .modal{z-index:71}.qp.hq.dock{z-index:60
 <script>
 (() => {
   const SOURCE = '<!doctype html>\n' + document.documentElement.outerHTML;
-  const APP_VERSION = '5.44';
+  const APP_VERSION = '5.45';
   const WEB_SCRIPT = "https://script.google.com/macros/s/AKfycbwJCT7cNtZyKrk21RItnIu4qu2SsSPhNyYdsbIJ5d8Q91esVBEVe82724ufLctboJb4/exec";  // adresa skriptu Google, vyplní se jen ve webové verzi (Netlify /pc)
   const WEB_HOME = 'https://lovely-gumption-be0f29.netlify.app';
   const KEY_BASE = 'hybernska-rizeni-data-v1';
@@ -5501,14 +5502,14 @@ body.ig-on .scrim{z-index:70}body.ig-on .modal{z-index:71}.qp.hq.dock{z-index:60
         <label for="nz-end">Odstranit nejpozději do</label><input type="date" id="nz-end" value="${esc(NZ.end)}">
         <label>Na vědomí kolegům <span class="hcap">(dostanou kopii e-mailem s PDF a uvidí ji ve Zprávách)</span></label>
         <div class="nz-lide">${team.filter(n => n !== me()).map(n => `<label class="nz-ch"><input type="checkbox" data-nk="${esc(n)}"${NZ.kopie.has(n) ? ' checked' : ''}> ${esc(n)}</label>`).join('')}</div>`}
-      <label for="nz-text">Text zprávy</label><textarea id="nz-text" rows="6" placeholder="Co se stalo, co je potřeba…">${esc(NZ.text)}</textarea>
+      <label for="nz-text">Text zprávy <span class="hcap">(# Nadpis · **tučně** · - odrážka · 1. číslovaný bod)</span></label><textarea id="nz-text" rows="8" placeholder="Co se stalo, co je potřeba…">${esc(NZ.text)}</textarea>
       <label>Fotky, obrázky a výřezy z výkresů (nejvýš 12)</label>
       <div class="nz-fotky" id="nz-fotky">${NZ.fotky.map((f, i) => `<span class="nz-f"><img src="${f}" alt="Obrázek ${i + 1}"><button type="button" data-nx="${i}" title="Odebrat">×</button></span>`).join('')}
         ${NZ.fotky.length < 12 ? `<label class="btn nz-add">+ Obrázek ze souboru<input type="file" id="nz-file" accept="image/*,application/pdf,.pdf" multiple hidden></label>
         ${(sch => sch ? `<button type="button" class="btn nz-add nz-sch" id="nz-sch" title="${esc(sch.popis)}"><img src="${sch.dataUrl}" alt="">📋 Vložit zkopírovaný výřez</button>` : '')(window.CXDok && CXDok.schranka && CXDok.schranka())}
         <button type="button" class="btn nz-add" id="nz-vyrez">📐 Výřez z výkresu…</button>` : ''}</div>
       <div class="hcap">Obrázek můžete do zprávy i vložit (Ctrl+V, na Macu ⌘+V) nebo ho sem přetáhnout myší. Ze souboru PDF se vloží první strana.</div>
-      <div class="hcap">Zpráva odejde e-mailem i s formulářem PDF (stejně jako z mobilu) a uloží se do Zpráv.</div></div>`;
+      <div class="hcap">Zpráva odejde e-mailem i s formulářem PDF (stejně jako z mobilu) a uloží se do Zpráv.${NZ.druh === 'firma' ? ' „Uložit bez odeslání“ ji jen uloží do Zpráv – firmě ji pošlete později tlačítkem v detailu zprávy.' : ''}</div></div>`;
     const ulozPole = () => { const t = $('#nz-text'); if (t) NZ.text = t.value; const e = $('#nz-end'); if (e) NZ.end = e.value; const m = $('#nz-misto'); if (m) NZ.misto = m.value; };
     const prekresli = () => { ulozPole(); const b = document.querySelector('#overlay .modal > div'); if (b) { b.innerHTML = body(); napoj(); } };
     function napoj() {
@@ -5541,14 +5542,15 @@ body.ig-on .scrim{z-index:70}body.ig-on .modal{z-index:71}.qp.hq.dock{z-index:60
       }
       prekresli();
     }
-    confirmModal('Nová zpráva', body(), 'Odeslat', () => { ulozPole(); nzOdeslat(); return 'keep'; }, [['Náhled PDF', () => {}]]);
+    confirmModal('Nová zpráva', body(), 'Odeslat', () => { ulozPole(); nzOdeslat(); return 'keep'; }, [['Náhled PDF', () => {}], ['Uložit bez odeslání', () => {}]]);
     document.querySelector('#overlay .modal').classList.add('wide');
     $('#scrim').onclick = null;   // kliknutím vedle se rozepsaná zpráva neztratí
     const nb = document.querySelector('#overlay [data-x="0"]'); if (nb) nb.onclick = async () => { ulozPole(); try { const x = nzSestav(); if (!x) return; const fm = await CXZprava.formular(x.o); const u = URL.createObjectURL(fm.pdf); if (!window.open(u, '_blank')) download(x.o.cislo + '.pdf', fm.pdf, 'application/pdf'); } catch (e) { toast('Náhled se nepodařilo připravit.'); } };
+    const ub = document.querySelector('#overlay [data-x="1"]'); if (ub) ub.onclick = () => { ulozPole(); if (NZ.druh !== 'firma') { toast('Uložit bez odeslání jde jen u zprávy pro firmu.'); return; } nzOdeslat(true); };
     napoj();
   }
   // údaje pro formulář; null = něco chybí (řekne co)
-  function nzSestav() {
+  function nzSestav(jen) {
     const P = D.project || {}, stavba = P.name || 'Stavba', text = NZ.text.trim(), at = new Date().toISOString();
     if (!text && !NZ.fotky.length) { toast('Napište text zprávy nebo přidejte fotku.'); return null; }
     if (NZ.druh === 'kol') {
@@ -5561,12 +5563,12 @@ body.ig-on .scrim{z-index:70}body.ig-on .modal{z-index:71}.qp.hq.dock{z-index:60
     }
     const f = firmyList().find(x => x.id === NZ.firma);
     if (!f) { toast('Vyberte firmu.'); return null; }
-    const em = firmaEmaily(f); if (!em.length) { toast('Firma nemá e-mail. Doplňte ho ve Firmy / osoby na projektu.'); return null; }
+    const em = firmaEmaily(f); if (!em.length && !jen) { toast('Firma nemá e-mail. Doplňte ho ve Firmy / osoby na projektu.'); return null; }
     const typ = NZ_TYPY.find(x => x[0] === NZ.typ) || NZ_TYPY[0], id = 'z' + Date.now().toString(36), tok = nzTok(), d = new Date();
     const cislo = 'Z-' + today.replace(/-/g, '') + '-' + id.slice(-4).toUpperCase(), predmet = `${typ[2]}${NZ.misto.trim() ? ' – ' + NZ.misto.trim() : ''}`;
     const o = {stavba, firma: true, typL: typ[1], cislo, datum: d.toLocaleDateString('cs-CZ'), predmet, text: text || typ[2], web: WEB_HOME + '/pc/', odkaz: `${WEB_HOME}/odpoved/#${id}.${tok}`,
       polozky: [['Stavba', stavba], ['Místo', NZ.misto.trim() || '—'], ['Pro firmu', [f.firma, firmaKomu(f), em.join(', ')].filter(Boolean).join('\n')], ['Odstranit nejpozději do', NZ.end ? fmtDY(NZ.end) : '—'], ['Zapsal', me() || '—'], ['Datum zjištění', fmtDY(today)]], fotky: NZ.fotky.slice()};
-    return {kol: false, f, em, typ, id, tok, cislo, o};
+    return {kol: false, f, em, typ, id, tok, cislo, o, jen: !!jen};
   }
   // 4.99: e-maily a fotky se posílají souběžně (6 naráz) a na pozadí – okno se hned zavře, dá se pracovat dál
   const poolMap = async (xs, n, fn) => { const out = new Array(xs.length); let i = 0; await Promise.all(Array.from({length: Math.min(n, xs.length)}, async () => { while (i < xs.length) { const k = i++; out[k] = await fn(xs[k], k); } })); return out; };
@@ -5678,12 +5680,12 @@ body.ig-on .scrim{z-index:70}body.ig-on .modal{z-index:71}.qp.hq.dock{z-index:60
     return {poslano, missing, chyby, autor};
   }
   let nzBezi = false;
-  async function nzOdeslat() {
-    if (nzBezi) return; const x = nzSestav(); if (!x) return;
+  async function nzOdeslat(jen) {
+    if (nzBezi) return; const x = nzSestav(jen); if (!x) return;
     const zal = {druh: NZ.druh, info: NZ.info, to: new Set(NZ.to), end: NZ.end, obj: new Set(NZ.obj), firma: NZ.firma, typ: NZ.typ, misto: NZ.misto, text: NZ.text, fotky: NZ.fotky.slice(), kopie: new Set(NZ.kopie)};
     const N = {fotky: zal.fotky, misto: zal.misto, text: zal.text, kopie: zal.kopie};
-    nzHotovo('Odesílám na pozadí – můžete hned pracovat dál. Až e-maily odejdou, ukáže se to tady.');
-    bgOdeslat(x.kol ? 'Zpráva' : 'Zpráva pro ' + x.f.firma, krok => nzOdeslatBg(x, N, krok), () => { if (!NZ.text && !NZ.fotky.length) { Object.assign(NZ, zal); toast('Zpráva neodešla. Je připravená znovu v „Nová zpráva“ – stačí ji otevřít a dát Odeslat.', 15000); } });
+    nzHotovo(x.jen ? 'Ukládám zprávu do Zpráv (nikam se neposílá)…' : 'Odesílám na pozadí – můžete hned pracovat dál. Až e-maily odejdou, ukáže se to tady.');
+    bgOdeslat(x.kol ? 'Zpráva' : (x.jen ? 'Uložení zprávy pro ' : 'Zpráva pro ') + x.f.firma, krok => nzOdeslatBg(x, N, krok), () => { if (!NZ.text && !NZ.fotky.length) { Object.assign(NZ, zal); toast('Zpráva neodešla. Je připravená znovu v „Nová zpráva“ – stačí ji otevřít a dát Odeslat.', 15000); } });
   }
   async function nzOdeslatBg(x, NZ, krok) {
     {
@@ -5702,6 +5704,11 @@ body.ig-on .scrim{z-index:70}body.ig-on .modal{z-index:71}.qp.hq.dock{z-index:60
         if (fotky[0]) foto = fotky[0];
         const rec = {id: x.id, cislo: x.cislo, at: new Date().toISOString(), by: me() || '', typ: x.typ[1], firma: x.f.firma, email: x.em.join(', '), patro: '', room: NZ.misto.trim(), komu: firmaKomu(x.f),
           predmet: x.o.predmet, popis: NZ.text.trim(), text: x.o.text, via: ['mail'], server: true, tok: x.tok, odEmail: mujEm, stav: 'odeslano', pdf, foto, z: 'web'}; if (fotky.length > 1) rec.fotky = fotky;
+        if (x.jen) {   // 5.45: jen uložit do Zpráv, nic neposílat; údaje formuláře zůstanou pro pozdější odeslání
+          const zo = Object.assign({}, x.o); delete zo.fotky;
+          Object.assign(rec, {stav: 'ulozeno', via: [], zo}); D.zavady = (D.zavady || []).concat([rec]); commit();
+          return `Zpráva pro ${x.f.firma} je uložená ve Zprávách. Nikam neodešla.`;
+        }
         const kopie = [...NZ.kopie].filter(n => n !== me()).sort((a, b) => a.localeCompare(b, 'cs')); if (kopie.length) rec.kopie = kopie;
         D.zavady = (D.zavady || []).concat([rec]); commit();   // uložit dřív než e-mail: firma odpovídá přes odkaz, který hledá tuto zprávu
         krok('Posílám firmě…');
@@ -5732,7 +5739,7 @@ body.ig-on .scrim{z-index:70}body.ig-on .modal{z-index:71}.qp.hq.dock{z-index:60
   const zPopis = z => String(z.popis || z.predmet || z.text || '').trim();
   const zKomu = z => String(z.komu || '').trim();
   // stav zprávy: firma odpovídá přes odkaz v e-mailu (stránka /odpoved/), uzavírá jen stavba
-  const ZSTAV = {odeslano: 'Čeká na firmu', vedomi: 'Firma potvrdila', opraveno: 'Opraveno – zkontrolovat', nesouhlas: 'Firma nesouhlasí', vraceno: 'Vráceno firmě', uzavreno: 'Uzavřeno'};
+  const ZSTAV = {ulozeno: 'Uloženo – neodesláno', odeslano: 'Čeká na firmu', vedomi: 'Firma potvrdila', opraveno: 'Opraveno – zkontrolovat', nesouhlas: 'Firma nesouhlasí', vraceno: 'Vráceno firmě', uzavreno: 'Uzavřeno'};
   const ZCO = {vedomi: 'Bereme na vědomí', opraveno: 'Opraveno', nesouhlas: 'Nesouhlasíme', vraceno: 'Vráceno firmě k opravě', uzavreno: 'Uzavřeno'};
   const zStav = z => ZSTAV[z.stav] ? z.stav : 'odeslano';
   const zFirmaOdp = z => (z.odpovedi || []).filter(o => !o.nase).slice(-1)[0] || null;
@@ -5905,13 +5912,14 @@ body.ig-on .scrim{z-index:70}body.ig-on .modal{z-index:71}.qp.hq.dock{z-index:60
       ${zFotkyHtml(z, th)}
       <p class="hcap" style="margin:0">${esc(zDatum(z))} ${esc(zCas(z))} · poslal ${esc(z.by || '–')}${zVia(z) ? ' · poslané ' + esc(zVia(z)) : ''}</p>
       <p style="margin:0"><b>${esc(z.firma || 'Bez firmy')}</b>${zKomu(z) ? ' · ' + esc(zKomu(z)) : ''}${z.email ? '<br>' + esc(z.email) : ''}${zMisto(z) ? '<br>' + esc(zMisto(z)) : ''}${(z.kopie || []).length ? '<br>Na vědomí: ' + esc(z.kopie.join(', ')) : ''}</p>
-      ${z.text ? `<div class="zv-txt">${esc(z.text)}</div>` : ''}
+      ${z.text ? `<div class="zv-txt" style="white-space:normal">${CXZprava.richHtml(z.text)}</div>` : ''}
+      ${st === 'ulozeno' && !ro ? `<div class="zv-a" style="justify-content:flex-start"><button type="button" class="btn primary" id="zv-poslat">✉ Odeslat firmě</button><span class="hcap">Zpráva je zatím jen uložená. Firma ji dostane e-mailem i s PDF až po kliknutí.</span></div>` : ''}
       <div class="zv-a" style="justify-content:flex-start">${pdf ? `<a class="btn" href="${esc(pdf)}" target="_blank" rel="noopener">Formulář PDF</a>` : ''}${odk ? '<button type="button" class="btn" id="zv-odkaz">Kopírovat odkaz pro firmu</button>' : ''}${ro ? '' : '<button type="button" class="btn" id="zv-fwd">↪ Přeposlat dál</button><button type="button" class="btn" id="zv-ukol">✚ Udělat z toho úkol</button>'}</div>
       ${ro || !z.firma ? '' : `<h4 class="zv-h4">Poslat kopii kolegům (na vědomí)</h4>
       <div class="nz-lide">${(D.project.team || []).filter(n => n && n !== me()).map(n => `<label class="nz-ch"><input type="checkbox" data-zkk="${esc(n)}"> ${esc(n)}${(z.kopie || []).includes(n) ? ' ✓' : ''}</label>`).join('')}</div>
       <div class="zv-a" style="justify-content:flex-start"><button type="button" class="btn" id="zv-kopie">Poslat kopii vybraným</button><span class="hcap">Každý dostane zvlášť e-mail od Constructa s textem zprávy a odkazem na PDF, které dostala firma. Firmě se nic neposílá. ✓ = kopii už dostal.</span></div>`}
       <h4 class="zv-h4">Odpovědi</h4>
-      ${hist ? `<div class="zv-hist">${hist}</div>` : `<p class="hcap" style="margin:0">${odk ? 'Firma zatím neodpověděla. Odpoví přes odkaz v e-mailu, který dostala.' : 'Tahle zpráva odešla dřív, než šlo odpovídat přes odkaz.'}</p>`}
+      ${hist ? `<div class="zv-hist">${hist}</div>` : `<p class="hcap" style="margin:0">${st === 'ulozeno' ? 'Zpráva zatím nikam neodešla.' : odk ? 'Firma zatím neodpověděla. Odpoví přes odkaz v e-mailu, který dostala.' : 'Tahle zpráva odešla dřív, než šlo odpovídat přes odkaz.'}</p>`}
       ${ro ? '' : `<div class="zv-uz"><label for="zv-pozn">${st === 'uzavreno' ? 'Proč znovu otevřít' : 'Poznámka (u Vrátit firmě povinná, firma ji uvidí)'}</label><textarea id="zv-pozn" placeholder="${st === 'uzavreno' ? 'např. vada se znovu objevila' : 'např. zkontrolováno na stavbě 4. 11., v pořádku / spáry stále nejsou přetmelené'}"></textarea>
         <div class="zv-a" style="justify-content:flex-start">${st === 'uzavreno' ? '<button type="button" class="btn" id="zv-vrat">Znovu otevřít a vrátit firmě</button>' : '<button type="button" class="btn primary" id="zv-zav">✓ Zkontrolováno – uzavřít</button><button type="button" class="btn" id="zv-vrat">Vrátit firmě k opravě</button>'}</div></div>`}</div>`, '');
     document.querySelector('#overlay .modal').classList.add('wide');
@@ -5922,6 +5930,24 @@ body.ig-on .scrim{z-index:70}body.ig-on .modal{z-index:71}.qp.hq.dock{z-index:60
       r.odpovedi = (r.odpovedi || []).concat([o]); r.stav = stav; commit(); return r;
     };
     zFotkyNapoj(z);
+    const zp = $('#zv-poslat'); if (zp) zp.onclick = () => {   // 5.45: odeslat dříve uloženou zprávu
+      const r = ZAV().find(x => x.id === id), f = firmyList().find(x => x.firma === (r && r.firma));
+      if (!r || !r.zo) { toast('U této zprávy chybí údaje pro odeslání.'); return; }
+      if (!SY) { toast('Odeslat jde jen s připojením ke Googlu.'); return; }
+      const em = f ? firmaEmaily(f) : []; if (!em.length) { toast('Firma nemá e-mail. Doplňte ho ve Firmy / osoby na projektu.'); return; }
+      zavri();
+      bgOdeslat('Zpráva pro ' + r.firma, async krok => {
+        const P = D.project || {}, stavba = P.name || 'Stavba', mujEm = String(personOf(me()).email || '').split(/[,;\s]+/).filter(Boolean)[0] || '';
+        const o = Object.assign({}, r.zo, {fotky: r.fotky || (r.foto ? [r.foto] : [])}); o.polozky = (o.polozky || []).map(p => p[0] === 'Pro firmu' ? [p[0], [f.firma, firmaKomu(f), em.join(', ')].filter(Boolean).join('\n')] : p);
+        krok('Připravuji PDF…'); const fm = await CXZprava.formular(o), pdfB = await CXZprava.b64(fm.pdf), obr = {logo: fm.logo}; fm.fotky.forEach((b, i) => { if (b) obr['f' + i] = b; });
+        Object.assign(r, {stav: 'odeslano', via: ['mail'], email: em.join(', '), komu: firmaKomu(f), odeslanoAt: new Date().toISOString()}); commit();
+        krok('Posílám firmě…');
+        const fB = {key: SY.key, akce: 'zavada', cid: r.id, komu: em.join(','), predmet: `Constructo · ${stavba} – ${o.predmet}`, html: CXZprava.html(o, fm.fotky), text: o.text + '\n\nOdpovědět: ' + o.odkaz, pdf: pdfB, pdfJmeno: r.cislo + '.pdf', obr, od: me() || 'Constructo', odpovedet: mujEm};
+        const x = await mailPokus(fB);
+        if (!x || !x.ok) { mailDoFronty(fB, {kind: 'firma', ref: r.id, n: r.firma, label: 'Zpráva pro firmu: ' + String(o.predmet || '').slice(0, 60)}, x && x.error); return 'E-mail firmě zatím neodešel, zkouším to znovu (až hodinu).'; }
+        return `Odesláno firmě ${r.firma} na ${em.join(', ')}.`;
+      }, () => {});
+    };
     const fw = $('#zv-fwd'); if (fw) fw.onclick = () => {   // 4.93: otevře Novou zprávu s textem této zprávy a odkazem na PDF
       zavri(); const p = zPdfUrl(z);
       Object.assign(NZ, {druh: 'kol', info: true, to: new Set(), firma: '', misto: zMisto(z) || '', text: `Přeposílám zprávu ${z.cislo || ''} (${z.firma || 'bez firmy'}, poslal ${z.by || '–'} ${zDatum(z)}):\n\n${(z.text || zPopis(z) || '').trim()}${p ? '\n\nFormulář PDF: ' + p : ''}`, fotky: []});
