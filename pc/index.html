@@ -2,7 +2,7 @@
 <html lang="cs">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-hashes' 'sha256-9f8ZK5epjuMsYtXFjPqrgJI0L4QOAUYmJdHtT+RSH/c=' 'sha256-JJLKsMgBwKOK0NkeL2peZrQtNkc3RrsNxQJvZ9lDIew=' 'sha256-MguIPR6qNR8D3B+eAlK+bIRTZe8t3wkOY4B/56Me9FU=' 'sha256-MwGYjWzacjktbHnMlk4U1Qs778Ic+k42mJ73AoEZTx4=' 'sha256-rL0wmTiVOalf80jjHKJRkCqodIQ+tJkD/9DCrHxb5Ak=' 'sha256-RBNvo1WzZ4oRRq0W9+hknpT7T8If536DEMBg9hyq/4o=' 'sha256-yNz6wjsWn9w8ZacIAfIZQb1y4lH6CgXBR4r3CX3Hd1Y=' 'sha256-Jw5QU60J4WaHTVQJfCsFpSKDKI9T8enyNCwSeAdCDis=' 'sha256-2bwHlA4kdsycra4mxYjirJY36vJ0m0qUwY9RWKfLKLU=' 'sha256-aTJaXcwe+Q0nFRfGBabfnPwNF3x/DMV52gT2LQ7DCMk='; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-hashes' 'sha256-9f8ZK5epjuMsYtXFjPqrgJI0L4QOAUYmJdHtT+RSH/c=' 'sha256-JJLKsMgBwKOK0NkeL2peZrQtNkc3RrsNxQJvZ9lDIew=' 'sha256-MguIPR6qNR8D3B+eAlK+bIRTZe8t3wkOY4B/56Me9FU=' 'sha256-MwGYjWzacjktbHnMlk4U1Qs778Ic+k42mJ73AoEZTx4=' 'sha256-rL0wmTiVOalf80jjHKJRkCqodIQ+tJkD/9DCrHxb5Ak=' 'sha256-RBNvo1WzZ4oRRq0W9+hknpT7T8If536DEMBg9hyq/4o=' 'sha256-yNz6wjsWn9w8ZacIAfIZQb1y4lH6CgXBR4r3CX3Hd1Y=' 'sha256-Jw5QU60J4WaHTVQJfCsFpSKDKI9T8enyNCwSeAdCDis=' 'sha256-2bwHlA4kdsycra4mxYjirJY36vJ0m0qUwY9RWKfLKLU=' 'sha256-aTJaXcwe+Q0nFRfGBabfnPwNF3x/DMV52gT2LQ7DCMk=' 'sha256-EwTf2Xq/XxZZBLKLhr8Hzf2tYklJOlsMOUq7xJpjRro='; object-src 'none'; base-uri 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Constructo · Hybernská</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http%3A//www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23131518%22/%3E%3Csvg x=%226%22 y=%2214%22 width=%2252%22 height=%2236%22 viewBox=%22190 130 516 310%22%3E%3Cpath fill=%22%23FAD805%22 d=%22M498.35 265.33A154.8 154.8 0 1 0 498.35 304.67L430.02 304.67A87.46 87.46 0 1 1 430.02 265.33ZM445.2 172.19A151.02 151.02 0 0 1 484.72 228.17A87.46 87.46 0 1 1 484.72 341.83A151.02 151.02 0 0 1 445.2 397.81A154.8 154.8 0 1 0 445.2 172.19Z%22/%3E%3C/svg%3E%3C/svg%3E">
@@ -958,7 +958,9 @@ a.btn{text-decoration:none;color:var(--ink);display:inline-flex;align-items:cent
 #zv-tisk::before{content:"⎙";margin-right:6px}
 /* 4.20: stav zprávy a odpovědi firem */
 .zv-st{margin-right:4px;vertical-align:1px;background:#e8eaed;color:#16191c}
-.zv-vedomi{background:#dfeaf6;color:#2b6cb0}.zv-opraveno{background:#FFF4BF;color:#6d5600;box-shadow:inset 0 0 0 1.5px #d9b300}
+.zv-up{margin:0 6px 0 0;vertical-align:1px;border:1px solid #d9b300;background:#FFF4BF;color:#6d5600;border-radius:999px;font-size:12px;font-weight:700;padding:2px 10px;cursor:pointer}.zv-up:hover{background:#F4D23C}.zv-up.arm{background:#d63b24;border-color:#d63b24;color:#fff}
+.zv-upi{font-size:11.5px;color:#a8650a;font-weight:600;margin-right:6px;vertical-align:1px}
+.zv-vedomi{background:#dcefe3;color:#1d6b3c}.zv-opraveno{background:#FFF4BF;color:#6d5600;box-shadow:inset 0 0 0 1.5px #d9b300}
 .nz{display:grid;gap:8px;min-width:min(620px,86vw)}.nz>label{font-size:12px;font-weight:700;color:var(--muted,#6b7279);text-transform:uppercase;letter-spacing:.04em;margin-top:6px}
 .nz textarea,.nz input:not([type=checkbox]):not([type=file]),.nz select{width:100%;font:inherit;padding:8px 10px;border:1px solid #d9d9d3;border-radius:8px;box-sizing:border-box}
 .nz-lide{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}.nz-ch{display:flex;gap:6px;align-items:center;font-size:14px}.nz-obj{display:flex;gap:6px}.nz-obj .btn[aria-pressed=true]{background:#F4D23C;border-color:#F4D23C}
@@ -1518,7 +1520,7 @@ body.ig-on .scrim{z-index:70}body.ig-on .modal{z-index:71}.qp.hq.dock{z-index:60
 <script>
 (() => {
   const SOURCE = '<!doctype html>\n' + document.documentElement.outerHTML;
-  const APP_VERSION = '5.51';
+  const APP_VERSION = '5.52';
   const WEB_SCRIPT = "https://script.google.com/macros/s/AKfycbwJCT7cNtZyKrk21RItnIu4qu2SsSPhNyYdsbIJ5d8Q91esVBEVe82724ufLctboJb4/exec";  // adresa skriptu Google, vyplní se jen ve webové verzi (Netlify /pc)
   const WEB_HOME = 'https://lovely-gumption-be0f29.netlify.app';
   const KEY_BASE = 'hybernska-rizeni-data-v1';
@@ -5816,6 +5818,43 @@ body.ig-on .scrim{z-index:70}body.ig-on .modal{z-index:71}.qp.hq.dock{z-index:60
   const zStav = z => ZSTAV[z.stav] ? z.stav : 'odeslano';
   const zFirmaOdp = z => (z.odpovedi || []).filter(o => !o.nase).slice(-1)[0] || null;
   const zOdkaz = z => z.tok ? `${WEB_HOME}/odpoved/#${z.id}.${z.tok}` : '';
+  /* 5.52: Upozornit firmu (Luboš 9. 12.) – u zprávy, na kterou firma nereagovala, krátký e-mail ve stylu Constructa.
+     Když firma odpoví, stav zezelená (Firma potvrdila ✓). Kdy se upozorňovalo, je vidět u zprávy (z.upozorneni). */
+  const zCekaNaFirmu = z => ['odeslano', 'vraceno'].includes(zStav(z)) && !zFirmaOdpNova(z);
+  const zFirmaOdpNova = z => { const o = zFirmaOdp(z); if (!o) return null; return zStav(z) === 'vraceno' && String(o.at || '') < String(((z.odpovedi || []).filter(x => x.nase).slice(-1)[0] || {}).at || '') ? null : o; };
+  function zUpHtml(z) {
+    const up = z.upozorneni || [], posl = up[up.length - 1];
+    const info = up.length ? `<span class="zv-upi" title="${esc(up.map(u => zKdy(u.at) + ' · ' + (u.by || '')).join('\n'))}">upozorněno ${up.length > 1 ? up.length + '× · ' : ''}${esc(zKdy(posl.at))}</span>` : '';
+    if (!zCekaNaFirmu(z) || !z.email || RO()) return info;
+    return `<button type="button" class="zv-up" data-zup="${esc(z.id)}" title="Pošle firmě krátký e-mail: zatím jste nereagovali">Upozornit</button>${info}`;
+  }
+  const zTypAk = t => ({'Reklamace': 'reklamaci', 'Nedodělek': 'výzvu k odstranění nedodělku', 'Dotaz': 'dotaz', 'Nekvalitní práce': 'reklamaci nekvalitní práce', 'BOZP': 'upozornění BOZP', 'Nepořádek': 'výzvu k úklidu'})[t] || 'zprávu';
+  async function zUpozornit(id, btn) {
+    const z = ZAV().find(x => x.id === id); if (!z || !z.email) return;
+    if (!SY) { toast('E-mail jde poslat jen s připojením ke Googlu (Data → Automatická synchronizace).'); return; }
+    if (!btn.dataset.arm) { btn.dataset.arm = 1; btn.textContent = 'Opravdu poslat?'; btn.classList.add('arm'); setTimeout(() => { if (btn.isConnected && btn.dataset.arm) { delete btn.dataset.arm; btn.textContent = 'Upozornit'; btn.classList.remove('arm'); } }, 4000); return; }
+    const P = D.project || {}, stavba = P.name || 'Stavba', odkaz = zOdkaz(z), pdf = zPdfUrl(z), dnu = Math.max(1, Math.round((Date.now() - (Date.parse(z.at) || Date.now())) / 864e5));
+    const co = zTypAk(z.typ), pred = z.predmet || zPopis(z).slice(0, 90) || z.typ || '';
+    const html = `<div style="font-family:Arial,sans-serif;font-size:15px;color:#16191c;max-width:600px">
+      <div style="background:#131518;color:#F4D23C;border-radius:10px 10px 0 0;padding:12px 18px;font-weight:700;letter-spacing:.04em">CONSTRUCTO · UPOZORNĚNÍ</div>
+      <div style="border:1px solid #e4e4df;border-top:0;border-radius:0 0 10px 10px;padding:16px 18px">
+      <p style="font-size:18px;margin:0 0 10px"><b>Doposud jste nereagovali na naši ${esc(co)}.</b></p>
+      <p style="margin:0 0 6px">${esc(z.cislo || '')} · odesláno ${esc(zDatum(z))} (před ${dnu} ${dnu === 1 ? 'dnem' : 'dny'})</p>
+      <p style="margin:0 0 6px"><b>${esc(pred)}</b>${zMisto(z) ? '<br>' + esc(zMisto(z)) : ''}</p>
+      <p style="margin:12px 0">Prosíme o odpověď: potvrďte převzetí a termín odstranění.</p>
+      ${odkaz ? `<p style="margin:16px 0"><a href="${esc(odkaz)}" style="display:inline-block;background:#131518;color:#fff;padding:13px 22px;border-radius:10px;font-weight:700;text-decoration:none">Odpovědět &rarr;</a></p>` : ''}
+      ${pdf ? `<p style="margin:0 0 12px"><a href="${esc(pdf)}" style="color:#2b6cb0">Původní zpráva (PDF)</a></p>` : ''}
+      <p style="color:#555;margin:12px 0 0">S pozdravem<br>${esc(me() || '')}<br>${esc(stavba)}</p></div></div>`;
+    const text = `Doposud jste nereagovali na naši ${co} ${z.cislo || ''} (odesláno ${zDatum(z)}): ${pred}.\nProsíme o odpověď: potvrďte převzetí a termín odstranění.${odkaz ? '\n\nOdpovědět: ' + odkaz : ''}${pdf ? '\nPDF: ' + pdf : ''}`;
+    btn.disabled = true; btn.textContent = 'Posílám…';
+    try {
+      const r = await mailPokus({key: SY.key, akce: 'zavada', cid: z.id + '-up-' + today, komu: z.email, predmet: `Constructo · ${stavba} – Upozornění: čekáme na vaši odpověď (${z.cislo || z.typ || ''})`, html, text,
+        od: me() || 'Constructo', odpovedet: String(((P.people || {})[me()] || {}).email || '').split(/[,;\s]+/).filter(x => x.includes('@'))[0] || ''});
+      if (r && r.ok) { const x = (D.zavady || []).find(q => q.id === id); if (x) { x.upozorneni = (x.upozorneni || []).concat([{at: new Date().toISOString(), by: me() || ''}]); commit(); } toast(`Upozornění odešlo firmě ${z.firma} na ${z.email}.`); }
+      else toast('Upozornění se nepodařilo odeslat: ' + ((r && r.error) || 'neznámá chyba'), 6000);
+    } catch (e) { toast('Upozornění se nepodařilo odeslat.'); }
+    if (S.view === 'zavady') renderZavady();
+  }
   const zKdy = s => { const d = new Date(s); return isNaN(d) ? '' : d.toLocaleDateString('cs-CZ', {day: 'numeric', month: 'numeric'}) + ' ' + d.toLocaleTimeString('cs-CZ', {hour: '2-digit', minute: '2-digit'}); };
   const zVia = z => (z.via || []).map(v => v === 'mail' ? (z.server ? 'e-mailem' : 'e-mail (ručně)') : v === 'wa' ? 'WhatsApp' : v).join(' + ');
   const zDt = z => z.at ? new Date(z.at) : null;
@@ -5887,7 +5926,7 @@ body.ig-on .scrim{z-index:70}body.ig-on .modal{z-index:71}.qp.hq.dock{z-index:60
         const th = zThumb(z), pdf = zPdfUrl(z);
         html += `<div class="zv-row" data-zv="${esc(z.id)}">
           ${(n => n > 1 ? zvTh(z.foto).replace('<div class="zv-th', `<div title="${n} fotek – všechny v Detailu" class="zv-pocet-${n} zv-th`).replace(/<\/div>$/, `<span class="zv-n">${n}</span></div>`) : zvTh(z.foto))((z.fotky || []).length)}
-          <div><div class="zv-t"><span class="pill zv-typ ${zTypCls(z.typ)}">${esc(z.typ || 'Závada')}</span><span class="pill zv-st zv-${zStav(z)}">${ZSTAV[zStav(z)]}</span>${zvNova(z) ? '<span class="pill zv-new">NOVÉ</span>' : ''} ${esc(zPopis(z) || 'bez popisu')}</div>
+          <div><div class="zv-t"><span class="pill zv-typ ${zTypCls(z.typ)}">${esc(z.typ || 'Závada')}</span><span class="pill zv-st zv-${zStav(z)}">${zFirmaOdp(z) && zStav(z) !== 'uzavreno' ? '✓ ' : ''}${ZSTAV[zStav(z)]}</span>${zUpHtml(z)}${zvNova(z) ? '<span class="pill zv-new">NOVÉ</span>' : ''} ${esc(zPopis(z) || 'bez popisu')}</div>
             <div class="sm"><span>${esc(zDatum(z))} ${esc(zCas(z))}</span>${zMisto(z) ? `<span>${esc(zMisto(z))}</span>` : ''}${z.cislo ? `<span class="zv-c">${esc(z.cislo)}</span>` : ''}${zVia(z) ? `<span>poslané ${esc(zVia(z))}</span>` : ''}</div>${(o => o ? `<div class="zv-odp"><b>${esc(ZCO[o.stav] || o.stav)}</b> · ${esc(o.jmeno || '')} · ${esc(zKdy(o.at))}${o.text ? ': ' + esc(o.text.length > 140 ? o.text.slice(0, 140) + '…' : o.text) : ''}${(o.fotky || []).length ? ` · ${o.fotky.length} ${o.fotky.length === 1 ? 'fotka' : o.fotky.length < 5 ? 'fotky' : 'fotek'}` : ''}</div>` : '')(zFirmaOdp(z))}</div>
           <div><b>${esc(z.firma || '–')}</b>${zKomu(z) ? `<small class="zv-komu">${esc(zKomu(z))}</small>` : ''}${z.email ? `<small>${esc(z.email)}</small>` : ''}${zKopieLide(z).length ? `<small class="zv-nv">Na vědomí: ${esc(zKopieLide(z).join(', '))}</small>` : ''}${(zDupl().opak.get(z.id) || []).length ? `<small class="zv-nv">Posláno znovu ${(zDupl().opak.get(z.id) || []).length}× (naposledy ${esc(zDatum(zDupl().opak.get(z.id).slice(-1)[0]))})</small>` : ''}</div>
           <div>${esc(z.by || '–')}</div>
@@ -5904,6 +5943,7 @@ body.ig-on .scrim{z-index:70}body.ig-on .modal{z-index:71}.qp.hq.dock{z-index:60
     $('#zv-q').oninput = e => { ZF.q = e.target.value; const p = e.target.selectionStart; renderZavady(); const i = $('#zv-q'); i.focus(); try { i.setSelectionRange(p, p); } catch (x) {} };
     v.querySelectorAll('[data-zs]').forEach(b => b.onclick = () => { ZF.sort = b.dataset.zs; store.set('hyb-zsort4', ZF.sort); renderZavady(); });
     v.querySelectorAll('[data-zd]').forEach(b => b.onclick = () => zavadaDetail(b.dataset.zd));
+    v.querySelectorAll('[data-zup]').forEach(b => b.onclick = e => { e.stopPropagation(); zUpozornit(b.dataset.zup, b); });
     v.querySelectorAll('[data-zkd]').forEach(b => b.onclick = () => admKol(b.dataset.zkd));   // 5.49: Administrace místo okna úkolu
     v.querySelectorAll('[data-zkm]').forEach(b => b.onclick = () => kolPoslat(b.dataset.zkm, b));
     // 4.93: klepnutí kamkoli na řádek zprávu otevře (jako tlačítko Detail)
@@ -7079,7 +7119,7 @@ thead{display:table-header-group}tr{break-inside:avoid}
     return `// Constructo (Řízení prací Hybernská) – sdílené úložiště dat a fotek z mobilu (Google Apps Script), verze skriptu 19
 // Data se ukládají do souboru rizeni-praci-hybernska-data.json na Disku Google; každý den se uloží i záložní kopie.
 const HESLO = '${key}';
-const SKRIPT_VERZE = 24;
+const SKRIPT_VERZE = 25;
 
 function doGet(e) { return odpoved_(e.parameter.key, Number(e.parameter.rev), null, {mobil: e.parameter.mobil === '1'}); }
 function doPost(e) {
@@ -7700,8 +7740,9 @@ function odborne_(b) {
     'Popis od pracovníka může být ukrajinsky nebo směsí ukrajinštiny a češtiny, zprávu ale vždy piš česky. Popis od pracovníka přepiš odborně a přesně. Z fotek doplň jen to, co je na nich jasně vidět, nic si nevymýšlej. Když se to hodí, odkaž na konkrétní ČSN nebo technologický postup výrobce; ' +
     'normy a postupy si můžeš ověřit vyhledáním na webu, neuváděj čísla norem, která sis neověřil. ' +
     'Pokud je popis tak nejasný, že z něj nejde poznat, o jakou vadu jde, a doplnění od pracovníka to neřeší, odpověz místo zprávy jediným řádkem: DOTAZ: a jedna krátká, jednoduchá otázka pro pracovníka na stavbě (není odborník). ' +
-    'Jinak vrať jen hotovou zprávu bez Markdownu, hvězdiček a nadpisů v této stavbě: první řádek „Předmět: …“, prázdný řádek, „Dobrý den,“, odstavec se zjištěním (stavba, datum kontroly, místo), ' +
-    'odstavec „Popis vady: …“, odstavec s požadavkem na odstranění a termínem, věta o přílohách (fotodokumentace a výřez půdorysu s vyznačeným místem), „S pozdravem“, prázdný řádek a pole podpis přesně tak, jak je.';
+    'Zprávu piš VÝSTIŽNĚ, HESLOVITĚ A KRÁTCE (firmy dlouhé texty nečtou): bez vaty a zdvořilostních obratů navíc, celé tělo zprávy nejvýš kolem 80 slov. ' +
+    'Jinak vrať jen hotovou zprávu bez Markdownu, hvězdiček a nadpisů v této stavbě: první řádek „Předmět: …“ (krátce), prázdný řádek, „Dobrý den,“, pak krátké řádky: ' +
+    '„Místo: …“, „Zjištěno: …“ (datum kontroly), „Vada: …“ (1–3 odrážky „- “, každá jedno heslo nebo krátká věta), „Požadujeme: …“ (co udělat), „Termín: …“, „Přílohy: fotky, výřez půdorysu“, prázdný řádek, „S pozdravem“, prázdný řádek a pole podpis přesně tak, jak je.';
   const zpravy = [{role: 'user', content: obsah}];
   let o = {};
   for (let kolo = 0; kolo < 4; kolo++) {
@@ -7945,9 +7986,11 @@ function formulace_(b) {
   if (!klic) return json_({error: 'klic'});
   const text = String(b.text || '').slice(0, 1500);
   if (!text.trim()) return json_({text: ''});
-  const zadani = 'Jsi zkušený stavbyvedoucí generálního dodavatele a píšeš zápis z kontrolního dne stavby ' + String(b.stavba || '').slice(0, 80) + '. Dostaneš jeden bod porady, který někdo rychle napsal během jednání svými slovy (zkratky, překlepy, chybějící slova). Nejdřív pochop, o co jde a co je předmětem bodu. ' +
-    'Přepiš ho jako profesionální stavbyvedoucí do zápisu z kontrolního dne: spisovná čeština, správná stavební terminologie, věcně, stručně a jednoznačně (kdo, co, kde, do kdy). Odrážky a číslování zachovej. Zachovej smysl a přesně zachovej jména, firmy, čísla, místa a termíny; nic nepřidávej a nevymýšlej. ' +
-    'Zkratky, kterým nerozumíš, nech beze změny. Odpověz jen přepsaným textem bez uvozovek a bez komentáře.';
+  // 25: výstižně, heslovitě a krátce (Luboš 9. 12.: dlouhé texty nikdo nečte)
+  const zadani = 'Jsi zkušený stavbyvedoucí generálního dodavatele stavby ' + String(b.stavba || '').slice(0, 80) + '. Dostaneš text, který někdo rychle napsal nebo nadiktoval (bod porady nebo zprávu pro firmu či kolegy; zkratky, překlepy, chybějící slova). Nejdřív pochop, o co jde. ' +
+    'Přepiš ho VÝSTIŽNĚ, HESLOVITĚ A KRÁTCE, aby se dal přečíst za pár vteřin: spisovná čeština, správná stavební terminologie, bez zdvořilostních frází a bez opakování. ' +
+    'Je-li v textu víc věcí, dej každou na vlastní řádek jako odrážku „- “ (jedna krátká věta nebo heslo, ideálně do 12 slov). Uveď jen to podstatné: co, kde, kdo, do kdy. Celkem co nejméně slov, nanejvýš zhruba polovina původní délky, pokud to jde bez ztráty informace. ' +
+    'Přesně zachovej jména, firmy, čísla, místnosti, rozměry a termíny; nic nepřidávej a nevymýšlej. Zkratky, kterým nerozumíš, nech beze změny. Odpověz jen přepsaným textem bez uvozovek, bez nadpisu a bez komentáře.';
   const r = UrlFetchApp.fetch('https://api.anthropic.com/v1/messages', {method: 'post', contentType: 'application/json', muteHttpExceptions: true,
     headers: {'x-api-key': klic, 'anthropic-version': '2026-10-21', 'anthropic-beta': 'server-side-fallback-2026-07-01'},
     payload: JSON.stringify({model: 'claude-opus-5-5', max_tokens: 600, fallbacks: 'default', output_config: {effort: 'low'}, system: zadani, messages: [{role: 'user', content: text}]})});

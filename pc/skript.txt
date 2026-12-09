@@ -1,7 +1,7 @@
 // Constructo (Řízení prací Hybernská) – sdílené úložiště dat a fotek z mobilu (Google Apps Script), verze skriptu 19
 // Data se ukládají do souboru rizeni-praci-hybernska-data.json na Disku Google; každý den se uloží i záložní kopie.
 const HESLO = '@@HESLO@@';
-const SKRIPT_VERZE = 24;
+const SKRIPT_VERZE = 25;
 
 function doGet(e) { return odpoved_(e.parameter.key, Number(e.parameter.rev), null, {mobil: e.parameter.mobil === '1'}); }
 function doPost(e) {
@@ -654,8 +654,9 @@ function odborne_(b) {
     'Popis od pracovníka může být ukrajinsky nebo směsí ukrajinštiny a češtiny, zprávu ale vždy piš česky. Popis od pracovníka přepiš odborně a přesně. Z fotek doplň jen to, co je na nich jasně vidět, nic si nevymýšlej. Když se to hodí, odkaž na konkrétní ČSN nebo technologický postup výrobce; ' +
     'normy a postupy si můžeš ověřit vyhledáním na webu, neuváděj čísla norem, která sis neověřil. ' +
     'Pokud je popis tak nejasný, že z něj nejde poznat, o jakou vadu jde, a doplnění od pracovníka to neřeší, odpověz místo zprávy jediným řádkem: DOTAZ: a jedna krátká, jednoduchá otázka pro pracovníka na stavbě (není odborník). ' +
-    'Jinak vrať jen hotovou zprávu bez Markdownu, hvězdiček a nadpisů v této stavbě: první řádek „Předmět: …“, prázdný řádek, „Dobrý den,“, odstavec se zjištěním (stavba, datum kontroly, místo), ' +
-    'odstavec „Popis vady: …“, odstavec s požadavkem na odstranění a termínem, věta o přílohách (fotodokumentace a výřez půdorysu s vyznačeným místem), „S pozdravem“, prázdný řádek a pole podpis přesně tak, jak je.';
+    'Zprávu piš VÝSTIŽNĚ, HESLOVITĚ A KRÁTCE (firmy dlouhé texty nečtou): bez vaty a zdvořilostních obratů navíc, celé tělo zprávy nejvýš kolem 80 slov. ' +
+    'Jinak vrať jen hotovou zprávu bez Markdownu, hvězdiček a nadpisů v této stavbě: první řádek „Předmět: …“ (krátce), prázdný řádek, „Dobrý den,“, pak krátké řádky: ' +
+    '„Místo: …“, „Zjištěno: …“ (datum kontroly), „Vada: …“ (1–3 odrážky „- “, každá jedno heslo nebo krátká věta), „Požadujeme: …“ (co udělat), „Termín: …“, „Přílohy: fotky, výřez půdorysu“, prázdný řádek, „S pozdravem“, prázdný řádek a pole podpis přesně tak, jak je.';
   const zpravy = [{role: 'user', content: obsah}];
   let o = {};
   for (let kolo = 0; kolo < 4; kolo++) {
@@ -899,9 +900,11 @@ function formulace_(b) {
   if (!klic) return json_({error: 'klic'});
   const text = String(b.text || '').slice(0, 1500);
   if (!text.trim()) return json_({text: ''});
-  const zadani = 'Jsi zkušený stavbyvedoucí generálního dodavatele a píšeš zápis z kontrolního dne stavby ' + String(b.stavba || '').slice(0, 80) + '. Dostaneš jeden bod porady, který někdo rychle napsal během jednání svými slovy (zkratky, překlepy, chybějící slova). Nejdřív pochop, o co jde a co je předmětem bodu. ' +
-    'Přepiš ho jako profesionální stavbyvedoucí do zápisu z kontrolního dne: spisovná čeština, správná stavební terminologie, věcně, stručně a jednoznačně (kdo, co, kde, do kdy). Odrážky a číslování zachovej. Zachovej smysl a přesně zachovej jména, firmy, čísla, místa a termíny; nic nepřidávej a nevymýšlej. ' +
-    'Zkratky, kterým nerozumíš, nech beze změny. Odpověz jen přepsaným textem bez uvozovek a bez komentáře.';
+  // 25: výstižně, heslovitě a krátce (Luboš 9. 12.: dlouhé texty nikdo nečte)
+  const zadani = 'Jsi zkušený stavbyvedoucí generálního dodavatele stavby ' + String(b.stavba || '').slice(0, 80) + '. Dostaneš text, který někdo rychle napsal nebo nadiktoval (bod porady nebo zprávu pro firmu či kolegy; zkratky, překlepy, chybějící slova). Nejdřív pochop, o co jde. ' +
+    'Přepiš ho VÝSTIŽNĚ, HESLOVITĚ A KRÁTCE, aby se dal přečíst za pár vteřin: spisovná čeština, správná stavební terminologie, bez zdvořilostních frází a bez opakování. ' +
+    'Je-li v textu víc věcí, dej každou na vlastní řádek jako odrážku „- “ (jedna krátká věta nebo heslo, ideálně do 12 slov). Uveď jen to podstatné: co, kde, kdo, do kdy. Celkem co nejméně slov, nanejvýš zhruba polovina původní délky, pokud to jde bez ztráty informace. ' +
+    'Přesně zachovej jména, firmy, čísla, místnosti, rozměry a termíny; nic nepřidávej a nevymýšlej. Zkratky, kterým nerozumíš, nech beze změny. Odpověz jen přepsaným textem bez uvozovek, bez nadpisu a bez komentáře.';
   const r = UrlFetchApp.fetch('https://api.anthropic.com/v1/messages', {method: 'post', contentType: 'application/json', muteHttpExceptions: true,
     headers: {'x-api-key': klic, 'anthropic-version': '2026-10-21', 'anthropic-beta': 'server-side-fallback-2026-07-01'},
     payload: JSON.stringify({model: 'claude-opus-5-5', max_tokens: 600, fallbacks: 'default', output_config: {effort: 'low'}, system: zadani, messages: [{role: 'user', content: text}]})});
