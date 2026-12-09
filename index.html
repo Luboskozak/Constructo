@@ -2,7 +2,7 @@
 <html lang="cs">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-hashes' 'sha256-lqC7sWlxUpPfgot2s3UqdGOD95SV7zEUR06KBkxl0kc=' 'sha256-SiQMiLK7hMKCXAQWdyts2F31zxd5tIWXKg6dO0lJRxA='; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-hashes' 'sha256-lqC7sWlxUpPfgot2s3UqdGOD95SV7zEUR06KBkxl0kc=' 'sha256-OAYfTMPoCsm99uhN/eyaOd1VD7eyOQ3d50sXcv2wnw8='; object-src 'none'; base-uri 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Constructo</title>
 <meta name="theme-color" content="#131518">
@@ -279,25 +279,34 @@ body.ro .nav [data-v="hlaseni"],body.ro .nav [data-v="odeslane"]{display:none}
   .sheet{left:50%;right:auto;width:560px;transform:translateX(-50%)}
 }
 
-/* 1.47 Sběr dat */
+/* 1.47 Sběr dat – 1.48 střídmý vzhled (ikony místo emoji) */
 .sber{display:flex;flex-direction:column;gap:12px}
-.sb-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.sb-b{min-height:104px;border-radius:20px;border:2px solid var(--line);background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:17px;font-weight:800;color:var(--ink)}
-.sb-b span{font-size:38px;line-height:1}.sb-b.sb-foto{background:var(--y);border-color:var(--y)}.sb-b.rec{background:var(--red);border-color:var(--red);color:#fff;animation:sbp 1.2s infinite}
-@keyframes sbp{50%{opacity:.75}}
-.sb-uklad{font-weight:700;color:var(--mut);text-align:center}
+.sb-ico{width:24px;height:24px;flex:none}
+.sb-foto{display:flex;align-items:center;justify-content:center;gap:12px;min-height:76px;border-radius:16px;border:0;background:var(--k);color:#fff;font-size:18px;font-weight:800}
+.sb-foto .sb-ico{width:30px;height:30px;color:var(--y)}
+.sb-btns{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.sb-b{min-height:76px;border-radius:14px;border:1px solid var(--line);background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:13px;font-weight:700;color:var(--ink);padding:6px 2px}
+.sb-b.rec{background:var(--red);border-color:var(--red);color:#fff}
+.sb-b.rec .sb-dot{width:8px;height:8px;border-radius:50%;background:#fff;display:inline-block;margin-right:5px;animation:sbp 1s infinite}
+@keyframes sbp{50%{opacity:.2}}
+.sb-uklad{font-size:13px;font-weight:600;color:var(--mut);text-align:center}
 .sb-l{font-weight:700;font-size:14px}.sb-l small{color:var(--mut);font-weight:500}
-.sb-h{font-weight:700;font-size:14px;color:var(--mut)}.sb-h b{color:var(--ink)}
+.sb-h{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;font-weight:600;color:var(--mut);border-top:1px solid var(--line);padding-top:10px}.sb-h b{color:var(--ink);font-size:15px}
 .sb-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-.sb-it{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;background:#e9e9e4;display:grid;place-items:center}
-.sb-it img{width:100%;height:100%;object-fit:cover}.sb-it .sb-ic{font-size:30px}
-.sb-it em{position:absolute;left:4px;bottom:4px;background:rgba(0,0,0,.65);color:#fff;font-style:normal;font-size:11px;font-weight:700;border-radius:6px;padding:1px 5px}
-.sb-it i{position:absolute;left:4px;top:4px;background:var(--y);border-radius:6px;font-style:normal;font-size:12px;padding:0 5px}
-.sb-it button{position:absolute;right:3px;top:3px;min-width:26px;height:26px;border-radius:13px;border:0;background:rgba(0,0,0,.6);color:#fff;font-weight:800;font-size:15px;padding:0 6px}.sb-it button.arm{background:var(--red);font-size:11px}
-.sb-konec{min-height:64px;font-size:18px}.sb-konec:disabled{opacity:.45}
+.sb-it{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;background:var(--k2);color:#fff;display:grid;place-items:center}
+.sb-it img{width:100%;height:100%;object-fit:cover}.sb-it>.sb-ico{width:28px;height:28px;opacity:.85}
+.sb-it em{position:absolute;left:4px;bottom:4px;display:flex;align-items:center;gap:3px;background:rgba(19,21,24,.78);color:#fff;font-style:normal;font-size:10.5px;font-weight:700;border-radius:5px;padding:2px 5px}
+.sb-it em .sb-ico{width:12px;height:12px}
+.sb-it i{position:absolute;left:4px;top:4px;display:flex;gap:2px}
+.sb-it i span{width:20px;height:20px;border-radius:5px;background:var(--y);color:var(--k);display:grid;place-items:center}.sb-it i .sb-ico{width:12px;height:12px}
+.sb-it i span.pin{background:var(--red);color:#fff}
+.sb-it button{position:absolute;right:3px;top:3px;min-width:24px;height:24px;border-radius:12px;border:0;background:rgba(19,21,24,.7);color:#fff;font-weight:700;font-size:14px;padding:0 6px}.sb-it button.arm{background:var(--red);font-size:11px}
+.sb-k{display:flex;gap:8px}.sb-k .big{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;font-size:14px;min-height:46px;padding:0 10px;border-width:1px}.sb-k .sb-ico{width:18px;height:18px}
+.sb-mi{font-size:13px;color:var(--mut)}.sb-mi b{color:var(--ink)}
+.sb-konec{min-height:58px;font-size:17px;display:flex;align-items:center;justify-content:center;gap:8px}.sb-konec:disabled{opacity:1;background:#e4e4df;border-color:#e4e4df;color:#9a9fa4}.sb-konec:disabled .sb-ico{color:#9a9fa4}.sb-konec .sb-ico{width:20px;height:20px;color:var(--y)}
 .sb-neod{flex-wrap:wrap}.sb-neod span{display:flex;flex-direction:column;gap:2px}.sb-neod small{font-weight:500;font-size:13px}
-.sb-ok{background:var(--grn2);border-radius:14px;padding:10px 12px;font-size:14px}
-.sb-ic{font-size:30px;flex:none}
+.sb-ok{display:flex;gap:8px;align-items:flex-start;background:var(--grn2);color:#1d5a35;border-radius:12px;padding:10px 12px;font-size:13.5px}.sb-ok .sb-ico{width:18px;height:18px;margin-top:1px}
+.card .sb-ic{width:30px;height:30px;flex:none;color:var(--mut)}
 /* 5.11 (Luboš 25. 11.): jednotná zaškrtávací pole všude – zaškrtnuto = zelená fajfka ✅, nezaškrtnuto = červený křížek ❌ */
 html input[type=checkbox]{-webkit-appearance:none!important;appearance:none!important;width:20px!important;height:20px!important;min-width:20px;min-height:20px!important;flex:none;margin:0 2px;padding:0!important;border-radius:5px!important;border:1.5px solid #e3a0a0!important;background:#fdeeee url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6.5 6.5l7 7M13.5 6.5l-7 7' stroke='%23d23c3c' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") center/16px no-repeat!important;cursor:pointer;vertical-align:-5px;box-shadow:none!important;transition:background-color .12s,border-color .12s}
 html input[type=checkbox]:checked{border-color:#2f9e4f!important;background:#34a853 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.2 3.2L15 7' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat!important}
@@ -828,16 +837,16 @@ html input[type=checkbox]:focus-visible{outline:2px solid #1b1b1b;outline-offset
     if (it.kind === 'zmail') return 'E-mail pro firmu ' + (it.firma || '') + (it.predmet ? ' – ' + it.predmet : '');
     if (it.kind === 'zavada') return 'Uložení do Constructa: ' + (r.typ || 'Zpráva pro firmu') + (r.firma ? ' · ' + r.firma : '');
     if (it.kind === 'upd') return 'Změna úkolu';
-    if (it.kind === 'sber') return 'Sběr dat: ' + ({foto: 'fotka', video: 'video', audio: 'nahrávka'}[it.typ] || 'položka') + (it.hold ? ' (v telefonu, odešle se po „Ukončit a poslat mně“)' : '');
+    if (it.kind === 'sber') return 'Sběr dat: ' + ({foto: 'fotka', video: 'video', audio: 'hlas', misto: 'špendlík'}[it.typ] || 'položka') + (it.hold ? ' (v telefonu, odešle se po „Ukončit a poslat mně“)' : '');
     return (it.info ? 'Na vědomí' : 'Úkol') + ' pro tým: ' + ((it.text || '').trim().split('\n')[0].slice(0, 90) || 'foto bez popisu');
   }
   // 1.47: na každé obrazovce je vidět, že něco zatím neodešlo
-  function neodHtml() { const n = Q.filter(x => x.state !== 'sent' && !x.hold).length; return n ? `<div class="banner sb-neod"><span><b>⏳ Zatím neodesláno: ${n}</b><small>${online ? 'Odesílá se na pozadí.' : 'Bez signálu – odejde samo, až bude signál.'}</small></span><button type="button" data-go="archiv">Ukázat</button></div>` : ''; }
+  function neodHtml() { const n = Q.filter(x => x.state !== 'sent' && !x.hold).length; return n ? `<div class="banner sb-neod"><span><b>Zatím neodesláno: ${n}</b><small>${online ? 'Odesílá se na pozadí.' : 'Bez signálu – odejde samo, až bude signál.'}</small></span><button type="button" data-go="archiv">Ukázat</button></div>` : ''; }
   function cekaHtml() {
     const sbW = Q.filter(x => x.kind === 'sber' && x.state !== 'sent'), sbH = sbW.filter(x => x.hold).length, sbO = sbW.length - sbH;
     const w = Q.filter(x => x.state !== 'sent' && x.kind !== 'sber').sort((a, b) => b.at.localeCompare(a.at));
-    const sbHtml = (sbO ? `<div class="card task" data-go="sber"><div class="t1"><span class="sb-ic">📷</span><div class="tx"><h4>Sběr dat: ${sbO} ${sbO === 1 ? 'položka' : sbO < 5 ? 'položky' : 'položek'}</h4><div class="m"><span>${online ? 'odesílá se na pozadí' : 'odejde samo, až bude signál'}</span>${sbW.some(x => x.err) ? `<span style="color:var(--red)">${esc(sbW.find(x => x.err).err)}</span>` : ''}</div></div><span class="pill p-wait">Zatím neodesláno</span></div></div>` : '')
-      + (sbH ? `<div class="card task" data-go="sber"><div class="t1"><span class="sb-ic">📷</span><div class="tx"><h4>Sběr dat: ${sbH} v telefonu</h4><div class="m"><span>odešle se po „Ukončit a poslat mně“</span></div></div><span class="pill p-wait">Ve sběru</span></div></div>` : '');
+    const sbHtml = (sbO ? `<div class="card task" data-go="sber"><div class="t1">${sbSvg('foto').replace('sb-ico', 'sb-ic')}<div class="tx"><h4>Sběr dat: ${sbO} ${sbO === 1 ? 'položka' : sbO < 5 ? 'položky' : 'položek'}</h4><div class="m"><span>${online ? 'odesílá se na pozadí' : 'odejde samo, až bude signál'}</span>${sbW.some(x => x.err) ? `<span style="color:var(--red)">${esc(sbW.find(x => x.err).err)}</span>` : ''}</div></div><span class="pill p-wait">Zatím neodesláno</span></div></div>` : '')
+      + (sbH ? `<div class="card task" data-go="sber"><div class="t1">${sbSvg('foto').replace('sb-ico', 'sb-ic')}<div class="tx"><h4>Sběr dat: ${sbH} v telefonu</h4><div class="m"><span>odešle se po „Ukončit a poslat mně“</span></div></div><span class="pill p-wait">Ve sběru</span></div></div>` : '');
     if (!w.length && !sbHtml && !(lastErr && lastErr !== 'OFFLINE')) return '';
     if (!w.length && !(lastErr && lastErr !== 'OFFLINE')) return sbHtml;
     if (!w.length && !(lastErr && lastErr !== 'OFFLINE')) return '';
@@ -870,28 +879,41 @@ html input[type=checkbox]:focus-visible{outline:2px solid #1b1b1b;outline-offset
   const sbDrzim = () => sbMoje().filter(x => x.hold).sort((a, b) => a.at.localeCompare(b.at));
   const sbCeka = () => sbMoje().filter(x => !x.hold && x.state !== 'sent');
   const sbCas = () => { const s = Math.floor((Date.now() - SB.t0) / 1000); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
-  const sbIco = t => t === 'audio' ? '🎤' : t === 'video' ? '🎥' : '📷';
+  function sbSvg(k) { const SBI = {
+    foto: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+    video: '<rect x="3" y="7" width="13" height="10" rx="2"/><path d="M16 10.5l5-2.5v8l-5-2.5"/>',
+    audio: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+    stop: '<rect x="6" y="6" width="12" height="12" rx="2"/>',
+    gal: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 17l-5-5-9 8"/>',
+    misto: '<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+    pozn: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',
+    ok: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+    send: '<path d="M4 12l16-8-6 16-2.5-6.5z"/>'};
+    return `<svg class="sb-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SBI[k] || SBI.foto}</svg>`; }
+  const sbIco = t => sbSvg(t === 'audio' || t === 'video' || t === 'misto' ? t : 'foto');
   function vSber() {
     if (ro) return `${headSmall('Sběr dat')}<main><div class="card empty"><b>Jen prohlížení</b>Sbírat data mohou jen kolegové, kteří zapisují.</div></main>`;
     const drz = sbDrzim(), ceka = sbCeka(), posl = drz[drz.length - 1], dnes = sbMoje().filter(x => x.state === 'sent' && String(x.sentAt || '').slice(0, 10) === todayS()).length;
     const vel = x => x.vel >= 104858 ? Math.round(x.vel / 1048576 * 10) / 10 + ' MB' : '';
+    const misto = x => x.mista && x.mista[0] ? [x.mista[0].room ? 'místnost ' + x.mista[0].room : '', x.mista[0].fname || ''].filter(Boolean).join(' · ') : '';
     return `${headSmall('Sběr dat')}<main class="sber">
-      <p class="hint" style="margin:0">Foťte, natáčejte a nahrávejte. Všechno se hned uloží v telefonu – i bez signálu. Na konci klepněte <b>Ukončit a poslat mně</b> a v klidu to roztřídíte na počítači.</p>
+      <button type="button" class="sb-foto" data-sb="foto">${sbSvg('foto')}Fotka</button>
       <div class="sb-btns">
-        <button type="button" class="sb-b sb-foto" data-sb="foto"><span>📷</span><b>Fotka</b></button>
-        <button type="button" class="sb-b" data-sb="video"><span>🎥</span><b>Video</b></button>
-        <button type="button" class="sb-b${SB.rec ? ' rec' : ''}" data-sb="audio"><span>${SB.rec ? '⏹' : '🎤'}</span><b>${SB.rec ? 'Zastavit ' + sbCas() : 'Nahrát hlas'}</b></button>
-        <button type="button" class="sb-b" data-sb="gal"><span>🖼</span><b>Z galerie</b></button>
+        <button type="button" class="sb-b" data-sb="video">${sbSvg('video')}Video</button>
+        <button type="button" class="sb-b${SB.rec ? ' rec' : ''}" data-sb="audio">${SB.rec ? sbSvg('stop') + `<span><span class="sb-dot"></span>${sbCas()}</span>` : sbSvg('audio') + 'Hlas'}</button>
+        <button type="button" class="sb-b" data-sb="gal">${sbSvg('gal')}Galerie</button>
+        <button type="button" class="sb-b" data-sb="misto">${sbSvg('misto')}Špendlík</button>
       </div>
       ${SB.bezi ? `<div class="sb-uklad">Ukládám do telefonu… (${SB.bezi})</div>` : ''}
-      ${drz.length ? `<div class="sb-h">Nasbíráno <b>${drz.length}</b> · v telefonu, zatím neodesláno</div>
-        <div class="sb-grid">${drz.slice().reverse().map(x => `<div class="sb-it">${x.thumb ? `<img src="${x.thumb}" alt="">` : `<span class="sb-ic">${sbIco(x.typ)}</span>`}${x.typ !== 'foto' ? `<em>${sbIco(x.typ)}${vel(x) ? ' ' + vel(x) : ''}</em>` : ''}${x.text ? '<i>✎</i>' : ''}<button type="button" data-sbx="${esc(x.cid)}" aria-label="Smazat">×</button></div>`).join('')}</div>` : ''}
-      ${posl ? `<label class="sb-l" for="sb-text">Poznámka k poslední položce <small>(nepovinné)</small></label>
-        <div class="txt"><textarea id="sb-text" lang="cs" spellcheck="true" autocapitalize="sentences" placeholder="Napište nebo klepněte na mikrofon" data-cid="${esc(posl.cid)}">${esc(posl.text || '')}</textarea><button type="button" class="mic" id="sb-mic" aria-label="Nadiktovat">${IMIC}</button></div>` : ''}
-      <button type="button" class="big pri sb-konec" data-sb="konec"${drz.length && !SB.rec ? '' : ' disabled'}>✓ Ukončit a poslat mně${drz.length ? ' (' + drz.length + ')' : ''}</button>
-      ${ceka.length ? `<div class="banner sb-neod"><span><b>⏳ Zatím neodesláno: ${ceka.length}</b><small>${online ? 'Odesílá se na pozadí – můžete dál pracovat.' : 'Bez signálu. Odejde samo, až bude signál.'}${ceka.some(x => x.err) ? ' Chyba: ' + esc(ceka.find(x => x.err).err) : ''}</small>${ceka.filter(x => x.up && x.vel).map(x => `<small>${sbIco(x.typ)} ${Math.round((x.hotovo || 0) / x.vel * 100)} % z ${vel(x)}</small>`).join('')}</span><button type="button" data-act="pump">Odeslat</button></div>
+      ${drz.length ? `<div class="sb-h"><span>Nasbíráno <b>${drz.length}</b></span><span>uloženo v telefonu</span></div>
+        <div class="sb-grid">${drz.slice().reverse().map(x => `<div class="sb-it">${x.thumb ? `<img src="${x.thumb}" alt="">` : sbIco(x.typ)}${x.typ !== 'foto' && x.typ !== 'misto' ? `<em>${sbIco(x.typ)}${vel(x) ? vel(x) : ''}</em>` : ''}${x.text || (x.mista && x.mista.length && x.typ !== 'misto') ? `<i>${x.text ? `<span>${sbSvg('pozn')}</span>` : ''}${x.mista && x.mista.length && x.typ !== 'misto' ? `<span class="pin">${sbSvg('misto')}</span>` : ''}</i>` : ''}<button type="button" data-sbx="${esc(x.cid)}" aria-label="Smazat">×</button></div>`).join('')}</div>` : `<p class="hint" style="margin:0;text-align:center">Všechno se ukládá v telefonu, i bez signálu. Roztřídíte to v klidu na počítači.</p>`}
+      ${posl ? `<label class="sb-l" for="sb-text">Text k poslední položce <small>(nepovinné)</small></label>
+        <div class="txt"><textarea id="sb-text" lang="cs" spellcheck="true" autocapitalize="sentences" placeholder="Poznámka – napište nebo nadiktujte" data-cid="${esc(posl.cid)}">${esc(posl.text || '')}</textarea><button type="button" class="mic" id="sb-mic" aria-label="Nadiktovat">${IMIC}</button></div>
+        ${posl.typ !== 'misto' ? `<div class="sb-k"><button type="button" class="big" data-sb="pin">${sbSvg('misto')}${posl.mista && posl.mista.length ? 'Změnit špendlík' : 'Přidat špendlík do půdorysu'}</button></div>${misto(posl) ? `<div class="sb-mi">Místo na půdorysu: <b>${esc(misto(posl))}</b></div>` : ''}` : ''}` : ''}
+      <button type="button" class="big pri sb-konec" data-sb="konec"${drz.length && !SB.rec ? '' : ' disabled'}>${sbSvg('send')}Ukončit a poslat mně${drz.length ? ' (' + drz.length + ')' : ''}</button>
+      ${ceka.length ? `<div class="banner sb-neod"><span><b>Zatím neodesláno: ${ceka.length}</b><small>${online ? 'Odesílá se na pozadí – můžete dál pracovat.' : 'Bez signálu. Odejde samo, až bude signál.'}${ceka.some(x => x.err) ? ' Chyba: ' + esc(ceka.find(x => x.err).err) : ''}</small>${ceka.filter(x => x.up && x.vel).map(x => `<small>${x.typ === 'audio' ? 'Nahrávka' : 'Video'} ${Math.round((x.hotovo || 0) / x.vel * 100)} % z ${vel(x)}</small>`).join('')}</span><button type="button" data-act="pump">Odeslat</button></div>
         <p class="hint" style="margin:0">Nechte aplikaci otevřenou, dokud se neodešle. Když ji zavřete, nic se neztratí – odešle se, až ji příště otevřete.</p>` : ''}
-      ${dnes ? `<div class="sb-ok">✓ Dnes odesláno do počítače: <b>${dnes}</b> – najdete to v Managementu nahoře: <b>Administrace z mobilního zařízení</b>.</div>` : ''}
+      ${dnes ? `<div class="sb-ok">${sbSvg('ok')}<span>Dnes odesláno do počítače: <b>${dnes}</b>. V Managementu nahoře: <b>Administrace z mobilního zařízení</b>.</span></div>` : ''}
     </main>`;
   }
   function bindSber() {
@@ -900,6 +922,7 @@ html input[type=checkbox]:focus-visible{outline:2px solid #1b1b1b;outline-offset
       const a = b.dataset.sb;
       if (a === 'foto') $('#in-sfoto').click(); else if (a === 'video') $('#in-svideo').click(); else if (a === 'gal') $('#in-sgal').click();
       else if (a === 'audio') sbNahravat(); else if (a === 'konec') sbKonec();
+      else if (a === 'misto') sbMisto(false); else if (a === 'pin') sbMisto(true);
     });
     v.querySelectorAll('[data-sbx]').forEach(b => b.onclick = async () => {
       if (!b.dataset.arm) { b.dataset.arm = 1; b.textContent = 'Smazat?'; b.classList.add('arm'); setTimeout(() => { if (b.isConnected) { delete b.dataset.arm; b.textContent = '×'; b.classList.remove('arm'); } }, 3000); return; }
@@ -974,7 +997,18 @@ html input[type=checkbox]:focus-visible{outline:2px solid #1b1b1b;outline-offset
       if (blob.size) { SB.bezi++; SB.fronta = SB.fronta.then(async () => { await sbUloz({typ: 'audio', blob, mime, vel: blob.size, name: 'nahravka.' + (/webm/.test(mime) ? 'webm' : 'm4a'), thumb: ''}); SB.bezi--; await loadQ(); if (view === 'sber') renderBg(); }); }
       if (view === 'sber') render(); };
     mr.start(1000); SB.rec = mr; SB.t0 = Date.now();
-    SB.tm = setInterval(() => { const b = document.querySelector('[data-sb="audio"] b'); if (b) b.textContent = 'Zastavit ' + sbCas(); }, 500);
+    SB.tm = setInterval(() => { const b = document.querySelector('[data-sb="audio"] span'); if (b) b.lastChild.textContent = sbCas(); }, 500);
+    render();
+  }
+  // 1.48: špendlík na půdorysu – k poslední položce, nebo samostatné „Místo“ (výřez půdorysu jako fotka)
+  async function sbMisto(kPosl) {
+    await SB.fronta;
+    const posl = kPosl ? sbDrzim().slice(-1)[0] : null;
+    const r = await planViewer(false, posl && posl.mista && posl.mista[0] ? posl.mista[0] : true); if (!r) return;
+    const m = {floor: r.pin.floor, x: r.pin.x, y: r.pin.y, room: r.room || '', fname: r.fname || '', img: r.img || '', w: r.w || 0, h: r.h || 0};   // stejný tvar jako místo v Managementu
+    if (posl) { posl.mista = [m]; try { await CXQ.put(posl); } catch (e) {} await loadQ(); render(); toast('Špendlík přidán k poslední položce.'); return; }
+    let blob = null; try { blob = r.crop && r.crop.blob; } catch (e) {}
+    SB.bezi++; SB.fronta = SB.fronta.then(async () => { await sbUloz({typ: 'misto', blob, mime: 'image/jpeg', name: 'misto.jpg', thumb: r.thumb || '', mista: [m]}); SB.bezi--; await loadQ(); if (view === 'sber') renderBg(); });
     render();
   }
   async function sbKonec() {
@@ -1589,12 +1623,17 @@ html input[type=checkbox]:focus-visible{outline:2px solid #1b1b1b;outline-offset
   }
   let zCam = false;
   // půdorys přes celou obrazovku: posun jedním prstem, přiblížení dvěma prsty (nebo +/−), klepnutí = špendlík
-  async function planViewer(dalsi) {
+  async function planViewer(dalsi, sbr) {   // 1.48: sbr = Sběr dat (vrátí místo, Z zůstane beze změny)
+    if (sbr) return new Promise(res => planViewer0(false, sbr, res));
+    return planViewer0(dalsi);
+  }
+  async function planViewer0(dalsi, sbr, hotovo) {
     let pl; try { pl = await plany(); } catch (e) { toast('Půdorysy se nenačetly. Zkontrolujte signál.'); return; }
-    let p = planOf((Z.pin && Z.pin.floor) || Z.floor) || pl[0], pin = Z.pin && !dalsi ? Object.assign({}, Z.pin) : null, names = [];
+    const sb0 = sbr && sbr !== true ? sbr : null;
+    let p = planOf(sb0 ? sb0.floor : sbr ? ls.get('cx-patro') || Z.floor : (Z.pin && Z.pin.floor) || Z.floor) || pl[0], pin = sb0 ? {floor: sb0.floor, x: sb0.x, y: sb0.y} : sbr ? null : Z.pin && !dalsi ? Object.assign({}, Z.pin) : null, names = [];
     let s = 1, tx = 0, ty = 0;
     const o = document.createElement('div'); o.className = 'pv'; document.body.appendChild(o);
-    o.innerHTML = `<div class="pv-top"><div class="pv-r"><b>${F.mode === 'zavada' ? 'Klepněte na místo závady' : 'Klepněte na místo'}</b><button type="button" data-pv="x">Zrušit</button></div>
+    o.innerHTML = `<div class="pv-top"><div class="pv-r"><b>${F.mode === 'zavada' && !sbr ? 'Klepněte na místo závady' : 'Klepněte na místo'}</b><button type="button" data-pv="x">Zrušit</button></div>
         <div class="pv-floors">${pl.map(f => `<button type="button" data-f="${esc(f.id)}">${esc(f.name)}</button>`).join('')}</div></div>
       <div class="pv-stage"><div class="pv-in"><img alt="Půdorys patra"></div>
         <div class="pv-pin" hidden><svg viewBox="0 0 38 48"><path d="M19 47C17 38 2 30 2 18a17 17 0 0 1 34 0c0 12-15 20-17 29z" fill="#d63b24" stroke="#fff" stroke-width="2"/><circle cx="19" cy="18" r="6.5" fill="#fff"/></svg></div>
@@ -1602,7 +1641,7 @@ html input[type=checkbox]:focus-visible{outline:2px solid #1b1b1b;outline-offset
         <div class="pv-load">Načítám půdorys…</div></div>
       <div class="pv-bot"><div class="pv-room"></div><button type="button" class="send" data-pv="ok"><i>✓</i>Hotovo</button></div>`;
     const st = o.querySelector('.pv-stage'), inn = o.querySelector('.pv-in'), img = inn.querySelector('img'), pinEl = o.querySelector('.pv-pin'), roomEl = o.querySelector('.pv-room'), okB = o.querySelector('[data-pv="ok"]'), load = o.querySelector('.pv-load');
-    const close = () => { o.remove(); };
+    const close = () => { o.remove(); if (hotovo) { const h = hotovo; hotovo = null; h(null); } };
     const fit = () => Math.min(st.clientWidth / p.w, st.clientHeight / p.h);
     const clampS = v => Math.max(fit() * .9, Math.min(6, v));   // 4.68: víc přiblížit, ostré dlaždice z PDF
       // 4.68: ostrý půdorys – při přiblížení se přes základní obrázek dokreslí dlaždice 4× podrobnější (z PDF výkresu)
@@ -1629,7 +1668,7 @@ html input[type=checkbox]:focus-visible{outline:2px solid #1b1b1b;outline-offset
     }
     function zoomAt(ns, cx, cy) { ns = clampS(ns); const ix = (cx - tx) / s, iy = (cy - ty) / s; s = ns; tx = cx - ix * s; ty = cy - iy * s; apply(); }
     async function info() {
-      if (!pin) { roomEl.innerHTML = 'Přibližte dvěma prsty nebo tlačítkem +, pak klepněte přesně na místo závady.'; okB.disabled = true; return; }
+      if (!pin) { roomEl.innerHTML = `Přibližte dvěma prsty nebo tlačítkem +, pak klepněte přesně na místo${F.mode === 'zavada' && !sbr ? ' závady' : ''}.`; okB.disabled = true; return; }
       const my = pin, near = nearRooms(p, pin.x * p.w, pin.y * p.h);
       let inRoom = null; try { inRoom = roomsByFill(p, await planImg(p), pin.x * p.w, pin.y * p.h); } catch (e) {}
       if (my !== pin) return;
@@ -1686,6 +1725,14 @@ html input[type=checkbox]:focus-visible{outline:2px solid #1b1b1b;outline-offset
     okB.onclick = async () => {
       if (!pin) return;
       okB.disabled = true; okB.lastChild.textContent = 'Připravuji výřez…';
+      if (sbr) {   // 1.48 Sběr dat: výřez se udělá v kopii, rozepsané hlášení (Z) se nezmění
+        const z0 = {pin: Z.pin, alts: Z.alts, room: Z.room, crop: Z.crop, thumb: Z.thumb}, pp = planOf(pin.floor);
+        Z.pin = pin; Z.room = names[0] || ''; Z.crop = null; Z.thumb = '';
+        try { await makeCrop(); } catch (e) {}
+        const out = {pin, room: Z.room, fname: pp ? pp.name : '', img: pp ? pp.img : '', w: pp ? pp.w : 0, h: pp ? pp.h : 0, crop: Z.crop, thumb: Z.thumb};
+        if (Z.crop) URL.revokeObjectURL(Z.crop.url);
+        Object.assign(Z, z0); const h = hotovo; hotovo = null; o.remove(); if (h) h(out); return;
+      }
       if (dalsi) {   // 1.35: další místo – hlavní místo zůstane, nové se uloží jako výřez mezi fotky
         const z0 = {pin: Z.pin, alts: Z.alts, room: Z.room, crop: Z.crop, thumb: Z.thumb};
         Z.pin = pin; Z.room = names[0] || ''; Z.crop = null;

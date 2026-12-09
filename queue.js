@@ -242,12 +242,13 @@ ${pdf ? '' : `<tr><td style="padding:12px 30px 26px;${F}"><a href="${e(o.web)}" 
   const blobOf = (x, mime) => x instanceof Blob ? x : x ? new Blob([x], {type: mime || 'application/octet-stream'}) : null;
   async function sberOdeslat(conn, it) {
     const den = it.day || it.at.slice(0, 10), ok = r => { if (!r || r.error) throw new Error(errTxt((r && r.error) || 'Google neodpověděl.')); return r; };
-    if (!it.foto && (it.typ === 'foto' ? it.blob : it.poster)) {
-      const r = ok(await post(conn, {key: conn.key, akce: 'foto', name: it.cid + '.jpg', mime: 'image/jpeg', den, data: await b64(blobOf(it.typ === 'foto' ? it.blob : it.poster, 'image/jpeg'))}, 180000));
+    const jeFoto = it.typ === 'foto' || it.typ === 'misto';   // 1.48: špendlík = výřez půdorysu jako fotka
+    if (!it.foto && (jeFoto ? it.blob : it.poster)) {
+      const r = ok(await post(conn, {key: conn.key, akce: 'foto', name: it.cid + '.jpg', mime: 'image/jpeg', den, data: await b64(blobOf(jeFoto ? it.blob : it.poster, 'image/jpeg'))}, 180000));
       if (!r.id) throw new Error('Skript na Googlu je potřeba aktualizovat.');
-      it.foto = {id: r.id, url: r.url, thumb: r.thumb || ''}; it.poster = null; if (it.typ === 'foto') it.blob = null; await put(it);
+      it.foto = {id: r.id, url: r.url, thumb: r.thumb || ''}; it.poster = null; if (jeFoto) it.blob = null; await put(it);
     }
-    if (it.typ !== 'foto' && !it.file) {
+    if (!jeFoto && !it.file) {
       const b = blobOf(it.blob, it.mime), vel = b ? b.size : 0, cesta = ['Sběr dat z mobilu', den], nazev = it.cid + '-' + (it.name || (it.typ === 'audio' ? 'nahravka' : 'video'));
       if (!b) throw new Error('Soubor v telefonu chybí.');
       if (vel <= KUS) {
@@ -267,6 +268,7 @@ ${pdf ? '' : `<tr><td style="padding:12px 30px 26px;${F}"><a href="${e(o.web)}" 
     }
     const rec = {id: it.cid, stav: 'sber', sber: it.typ, typ: 'Sběr dat', at: it.at, by: it.by || '', z: 'mobil', davka: it.davka || '', popis: String(it.text || '').trim(), firma: '', _ts: Date.now()};
     if (it.foto) rec.foto = it.foto;
+    if (it.mista && it.mista.length) { rec.mista = it.mista; rec.patro = it.mista[0].fname || ''; rec.room = it.mista[0].room || ''; }
     if (it.file) rec.media = [{typ: it.typ, id: it.file.id, url: it.file.url, mime: it.mime || '', name: it.name || ''}];
     await postS(conn, sidOf(it), {zavady: [rec]});
     it.state = 'sent'; it.sentAt = new Date().toISOString(); it.err = ''; it.blob = null; it.poster = null; await put(it);
