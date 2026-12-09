@@ -2,7 +2,7 @@
 <html lang="cs">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-hashes' 'sha256-lqC7sWlxUpPfgot2s3UqdGOD95SV7zEUR06KBkxl0kc=' 'sha256-OAYfTMPoCsm99uhN/eyaOd1VD7eyOQ3d50sXcv2wnw8='; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-hashes' 'sha256-lqC7sWlxUpPfgot2s3UqdGOD95SV7zEUR06KBkxl0kc=' 'sha256-OEj75+kB26C2GMpDv4qNSvf2s7buf/cRXeLH8qQD0DY='; object-src 'none'; base-uri 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Constructo</title>
 <meta name="theme-color" content="#131518">
@@ -346,7 +346,7 @@ html input[type=checkbox]:focus-visible{outline:2px solid #1b1b1b;outline-offset
 <script src="pc/firmy.js"></script>
 <script>
 (() => {
-  const VERSION = '1.47';
+  const VERSION = '1.48';
   const WEB_SCRIPT = "https://script.google.com/macros/s/AKfycbwJCT7cNtZyKrk21RItnIu4qu2SsSPhNyYdsbIJ5d8Q91esVBEVe82724ufLctboJb4/exec";  // adresa skriptu stavby; vyplní se při sestavení webové verze (zvací kódy)
   const $ = s => document.querySelector(s);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
@@ -797,10 +797,13 @@ html input[type=checkbox]:focus-visible{outline:2px solid #1b1b1b;outline-offset
   const ZSTAV = {vedomi: 'Firma bere na vědomí', opraveno: 'Opraveno', nesouhlas: 'Firma nesouhlasí', vraceno: 'Vráceno k opravě', uzavreno: 'Uzavřeno'};
   function archiv() {
     const out = [], tomb = (D && D.tomb && D.tomb.tasks) || {}, ztomb = (D && D.tomb && D.tomb.zavady) || {};
-    ((D && D.zavady) || []).forEach(z => { if (!z || !z.id || ztomb[z.id] >= (z._ts || 0) || ['sber', 'slouceno', 'vyrazeno', 'roztrideno'].includes(z.stav)) return;
+    // 1.48: jedna zpráva = jeden řádek – kopie kolegům ke zprávě pro firmu a opakované odeslání téže zprávy se neukazují zvlášť
+    const kopieT = t => t && (t.zKopie || (t.info && /^Závada poslaná firmě /.test(String(t.title || ''))));
+    const kopGrp = new Set(tasks().filter(kopieT).map(t => t.grp).filter(Boolean));
+    ((D && D.zavady) || []).forEach(z => { if (!z || !z.id || ztomb[z.id] >= (z._ts || 0) || ['sber', 'slouceno', 'vyrazeno', 'roztrideno'].includes(z.stav) || (z.puvodKol && kopGrp.has(z.puvodKol))) return;
       out.push({k: 'z', id: z.id, at: z.at || '', by: z.by || '', firma: z.firma || 'Bez firmy', title: (z.typ || 'Zpráva pro firmu') + (z.room ? ' · ' + z.room : ''), sub: z.popis || z.predmet || '', thumb: z.foto && z.foto.thumb || '', stav: ZSTAV[z.stav] || 'Posláno'}); });
     const g = new Map();
-    tasks().filter(t => t.from === 'mobil' && !(tomb[t.id] >= (t._ts || 0))).forEach(t => { const k = t.grp || t.id; if (!g.has(k)) g.set(k, []); g.get(k).push(t); });
+    tasks().filter(t => t.from === 'mobil' && !kopieT(t) && !(tomb[t.id] >= (t._ts || 0))).forEach(t => { const k = t.grp || t.id; if (!g.has(k)) g.set(k, []); g.get(k).push(t); });
     g.forEach(ts => { const t = ts[0], who = [...new Set(ts.flatMap(people))];
       out.push({k: 't', id: t.id, at: t.createdAt || '', by: t.createdBy || '', firma: PRO_TYM, title: t.title, sub: (t.info ? 'Na vědomí' : 'Úkol') + ' · ' + (who.join(', ') || 'bez osoby'), thumb: thumbOf((t.att || [])[0]), stav: t.info ? 'Na vědomí' : ts.every(x => eff(x) === 'done') ? 'Splněno' : ts.some(x => eff(x) === 'late') ? 'Po termínu' : 'Otevřený'}); });
     return out;

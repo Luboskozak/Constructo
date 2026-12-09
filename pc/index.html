@@ -2,7 +2,7 @@
 <html lang="cs">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-hashes' 'sha256-9f8ZK5epjuMsYtXFjPqrgJI0L4QOAUYmJdHtT+RSH/c=' 'sha256-JJLKsMgBwKOK0NkeL2peZrQtNkc3RrsNxQJvZ9lDIew=' 'sha256-MguIPR6qNR8D3B+eAlK+bIRTZe8t3wkOY4B/56Me9FU=' 'sha256-MwGYjWzacjktbHnMlk4U1Qs778Ic+k42mJ73AoEZTx4=' 'sha256-rL0wmTiVOalf80jjHKJRkCqodIQ+tJkD/9DCrHxb5Ak=' 'sha256-RBNvo1WzZ4oRRq0W9+hknpT7T8If536DEMBg9hyq/4o=' 'sha256-yNz6wjsWn9w8ZacIAfIZQb1y4lH6CgXBR4r3CX3Hd1Y=' 'sha256-Jw5QU60J4WaHTVQJfCsFpSKDKI9T8enyNCwSeAdCDis=' 'sha256-2bwHlA4kdsycra4mxYjirJY36vJ0m0qUwY9RWKfLKLU=' 'sha256-QOBNJLiisF+ZLtMQ0I6fToYoKibvWUtsa2M/A8Nd+do='; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-hashes' 'sha256-9f8ZK5epjuMsYtXFjPqrgJI0L4QOAUYmJdHtT+RSH/c=' 'sha256-JJLKsMgBwKOK0NkeL2peZrQtNkc3RrsNxQJvZ9lDIew=' 'sha256-MguIPR6qNR8D3B+eAlK+bIRTZe8t3wkOY4B/56Me9FU=' 'sha256-MwGYjWzacjktbHnMlk4U1Qs778Ic+k42mJ73AoEZTx4=' 'sha256-rL0wmTiVOalf80jjHKJRkCqodIQ+tJkD/9DCrHxb5Ak=' 'sha256-RBNvo1WzZ4oRRq0W9+hknpT7T8If536DEMBg9hyq/4o=' 'sha256-yNz6wjsWn9w8ZacIAfIZQb1y4lH6CgXBR4r3CX3Hd1Y=' 'sha256-Jw5QU60J4WaHTVQJfCsFpSKDKI9T8enyNCwSeAdCDis=' 'sha256-2bwHlA4kdsycra4mxYjirJY36vJ0m0qUwY9RWKfLKLU=' 'sha256-aTJaXcwe+Q0nFRfGBabfnPwNF3x/DMV52gT2LQ7DCMk='; object-src 'none'; base-uri 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Constructo · Hybernská</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http%3A//www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23131518%22/%3E%3Csvg x=%226%22 y=%2214%22 width=%2252%22 height=%2236%22 viewBox=%22190 130 516 310%22%3E%3Cpath fill=%22%23FAD805%22 d=%22M498.35 265.33A154.8 154.8 0 1 0 498.35 304.67L430.02 304.67A87.46 87.46 0 1 1 430.02 265.33ZM445.2 172.19A151.02 151.02 0 0 1 484.72 228.17A87.46 87.46 0 1 1 484.72 341.83A151.02 151.02 0 0 1 445.2 397.81A154.8 154.8 0 1 0 445.2 172.19Z%22/%3E%3C/svg%3E%3C/svg%3E">
@@ -952,7 +952,7 @@ a.btn{text-decoration:none;color:var(--ink);display:inline-flex;align-items:cent
 .fm-k input:not([type=checkbox]){min-width:0;width:100%;font-size:13px;padding:7px 8px}
 .fm-pos{display:flex;gap:4px;align-items:center;font-size:12px;white-space:nowrap;color:var(--muted)}
 .fm-k .btn{padding:5px 9px}
-.zv-komu{color:var(--ink)!important;font-weight:500}
+.zv-komu{color:var(--ink)!important;font-weight:500}.zv-nv{color:var(--muted)!important;font-style:italic}
 @media (max-width:1320px){.fm-hd,.fm-row{grid-template-columns:minmax(0,1.1fr) minmax(0,1.5fr) 100px}}
 @media (max-width:760px){.fm-k{grid-template-columns:1fr 1fr}.fm-2{grid-template-columns:1fr}}
 #zv-tisk::before{content:"⎙";margin-right:6px}
@@ -1518,7 +1518,7 @@ body.ig-on .scrim{z-index:70}body.ig-on .modal{z-index:71}.qp.hq.dock{z-index:60
 <script>
 (() => {
   const SOURCE = '<!doctype html>\n' + document.documentElement.outerHTML;
-  const APP_VERSION = '5.50';
+  const APP_VERSION = '5.51';
   const WEB_SCRIPT = "https://script.google.com/macros/s/AKfycbwJCT7cNtZyKrk21RItnIu4qu2SsSPhNyYdsbIJ5d8Q91esVBEVe82724ufLctboJb4/exec";  // adresa skriptu Google, vyplní se jen ve webové verzi (Netlify /pc)
   const WEB_HOME = 'https://lovely-gumption-be0f29.netlify.app';
   const KEY_BASE = 'hybernska-rizeni-data-v1';
@@ -5331,7 +5331,50 @@ body.ig-on .scrim{z-index:70}body.ig-on .modal{z-index:71}.qp.hq.dock{z-index:60
   let zavadyGo = () => {}, firmyGo = () => {};
   const firmyList = () => (Array.isArray(D.project.firmy) ? D.project.firmy : []).slice().sort((a, b) => String(a.firma).localeCompare(String(b.firma), 'cs'));
   const ZAV_SKRYT = {sber: 1, slouceno: 1, vyrazeno: 1, roztrideno: 1};   // 5.49: Sběr dat z mobilu (k roztřídění) není mezi zprávami
-  const ZAV = () => (D.zavady || []).filter(z => z && z.id && !ZAV_SKRYT[z.stav]);
+  const ZAV = () => { const d = zDupl(); return (D.zavady || []).filter(z => z && z.id && !ZAV_SKRYT[z.stav] && !d.znovu.has(z.id)); };
+  const ZAV_VSE = () => (D.zavady || []).filter(z => z && z.id && !ZAV_SKRYT[z.stav]);
+  /* 5.50: jedna zpráva = jeden řádek (Luboš 9. 12.: „stejná zpráva se zobrazila 4×“).
+     - kopie kolegům „Na vědomí“ ke zprávě pro firmu (skupina úkolů s t.zKopie, u starších podle textu „Závada poslaná firmě X:“, autora a času)
+       se už neukazuje jako zvláštní řádek – kolegové jsou u zprávy firmě v „Na vědomí“;
+     - zpráva poslaná firmě znovu z takové kopie (Administrace → Odeslat firmě) je „posláno znovu“ u původní zprávy.
+     Nic se nemaže – data zůstávají, jen se nezobrazují dvakrát. */
+  let zDuplC = null, zDuplK = '';
+  function zDupl() {
+    const zs = (D.zavady || []).filter(z => z && z.id && !ZAV_SKRYT[z.stav]), ts = D.tasks || [];
+    const k = zs.length + ':' + ts.length + ':' + (D._rev || '') + ':' + zs.reduce((a, z) => a + (z._ts || 0), 0) + ':' + ts.reduce((a, t) => a + (t.grp ? t._ts || 0 : 0), 0);
+    if (zDuplC && zDuplK === k) return zDuplC;
+    const byId = new Map(zs.map(z => [z.id, z])), grp = new Map();
+    ts.forEach(t => { if (t && t.grp && (t.from === 'mobil' || t.from === 'web')) { const a = grp.get(t.grp) || []; a.push(t); grp.set(t.grp, a); } });
+    const kopie = new Map();   // grp → id zprávy pro firmu, ke které je skupina kopií
+    const ms = x => Date.parse(x || '') || 0;
+    grp.forEach((a, g) => {
+      const t = a[0], zk = a.map(x => x.zKopie).find(Boolean);
+      if (zk && byId.has(zk)) { kopie.set(g, zk); return; }
+      const m = /^Závada poslaná firmě (.+?): /.exec(String(t.title || ''));
+      if (!m || !t.info) return;
+      const fk = zFirmaKey(m[1]), at = ms(t.createdAt), by = foldName(t.createdBy || '');
+      let best = null, bd = 20 * 60000;
+      zs.forEach(z => { if (zFirmaKey(z.firma) !== fk || foldName(z.by || '') !== by) return; const d = Math.abs(ms(z.at) - at); if (d <= bd) { bd = d; best = z; } });
+      if (best) kopie.set(g, best.id);
+    });
+    const znovu = new Map();   // id opakované zprávy → id původní
+    zs.forEach(z => {   // stejná zpráva poslaná téže firmě znovu (z kopie v kolektivu nebo z Administrace) = „posláno znovu“
+      const o = z.puvodKol && kopie.has(z.puvodKol) ? byId.get(kopie.get(z.puvodKol)) : z.puvod ? byId.get(z.puvod) : null;
+      if (!o || o.id === z.id || zFirmaKey(o.firma) !== zFirmaKey(z.firma)) return;
+      if ((z.odpovedi || []).some(x => !x.nase)) return;   // firma už na opakovanou zprávu odpověděla – nechat zvlášť
+      znovu.set(z.id, o.id);
+    });
+    const koren = id => { let i = id, n = 0; while (znovu.has(i) && n++ < 9) i = znovu.get(i); return i; };
+    znovu.forEach((o, id) => znovu.set(id, koren(o)));
+    kopie.forEach((id, g) => kopie.set(g, koren(id)));
+    const naVedomi = new Map(), opak = new Map();   // id → jména kolegů s kopií / opakovaná odeslání
+    kopie.forEach((id, g) => { const a = grp.get(g) || [], z = a.map(x => x.zprava).find(Boolean), lide = z && Array.isArray(z.komu) && z.komu.length ? z.komu : [...new Set(a.flatMap(x => [x.owner, ...(x.team || [])]).filter(Boolean))];
+      naVedomi.set(id, [...new Set([...(naVedomi.get(id) || []), ...lide])]); });
+    znovu.forEach((o, id) => { const z = byId.get(id); (opak.get(o) || opak.set(o, []).get(o)).push(z); });
+    zDuplK = k; zDuplC = {kopie, znovu, naVedomi, opak};
+    return zDuplC;
+  }
+  const zKopieLide = z => [...new Set([...(z.kopie || []), ...(zDupl().naVedomi.get(z.id) || [])])].filter(n => n && n !== z.by).sort((a, b) => a.localeCompare(b, 'cs'));
   const SBER = () => (D.zavady || []).filter(z => z && z.id && z.stav === 'sber');
   const zFirmaKey = n => foldName(n || '');
   // osoby ve firmě; starší firma bez osob má jen jeden e-mail, telefon a kontakt
@@ -5444,9 +5487,9 @@ body.ig-on .scrim{z-index:70}body.ig-on .modal{z-index:71}.qp.hq.dock{z-index:60
   const zvNova = z => zvSeen0 !== null && String(z.at || '') > zvSeen0 && foldName(z.by || '') !== foldName(me() || '');
   /* 4.36: zprávy v kolektivu = úkoly a Na vědomí poslané z mobilu (úkoly se stejnou skupinou grp). Každá dostane PDF a e-mail; výsledek je v t.zprava. */
   const KOL = 'V kolektivu';
-  function kolZpravy() {
-    const m = new Map();
-    D.tasks.forEach(t => { if (!t || (t.from !== 'mobil' && t.from !== 'web') || !t.grp) return; const a = m.get(t.grp) || []; a.push(t); m.set(t.grp, a); });
+  function kolZpravy(vse) {
+    const m = new Map(), kp = vse ? null : zDupl().kopie;
+    D.tasks.forEach(t => { if (!t || (t.from !== 'mobil' && t.from !== 'web') || !t.grp || (kp && kp.has(t.grp))) return; const a = m.get(t.grp) || []; a.push(t); m.set(t.grp, a); });
     return [...m.entries()].map(([grp, ts]) => {
       const t = ts[0], z = ts.map(x => x.zprava).find(Boolean) || null;
       const komu = z && Array.isArray(z.komu) && z.komu.length ? z.komu : [...new Set(ts.flatMap(x => t.info ? [x.owner, ...(x.team || [])] : [x.owner]).filter(Boolean))];
@@ -5465,7 +5508,7 @@ body.ig-on .scrim{z-index:70}body.ig-on .modal{z-index:71}.qp.hq.dock{z-index:60
   const kolPdfUrl = z => z.zprava && z.zprava.pdf && (z.zprava.pdf.url || (z.zprava.pdf.id ? `https://drive.google.com/file/d/${z.zprava.pdf.id}/view` : ''));
   // 4.39: Poslat znovu = stejný formulář PDF a e-mail jako zprávy pro firmy (fotky z Disku přes lh3, PDF na Disk, e-mail s fotkami a PDF v příloze)
   async function kolPoslat(grp, btn) {
-    const z = kolZpravy().find(x => x.grp === grp); if (!z) return;
+    const z = kolZpravy(true).find(x => x.grp === grp); if (!z) return;
     if (!SY) { toast('E-mail jde poslat jen s připojením ke Googlu (Data → Automatická synchronizace).'); return; }
     if (!window.CXZprava) { toast('Chybí část programu pro PDF. Obnovte stránku (F5).'); return; }
     const lide = z.komu.filter(n => n && n !== 'Bez přiřazení');
@@ -5681,6 +5724,7 @@ body.ig-on .scrim{z-index:70}body.ig-on .modal{z-index:71}.qp.hq.dock{z-index:60
     const att = [], P = D.project || {}, stavba = P.name || 'Stavba', obr = {logo: fm.logo}; fm.fotky.forEach((b, i) => { if (b) obr['f' + i] = b; });
     if (it.att) att.push(...it.att); else { let h = 0; krok(`Ukládám fotky 0/${fotky.length}…`); att.push(...await poolMap(fotky, 6, async (f, i) => { if (typeof f !== 'string') return {id: f.id, url: f.url, thumb: f.thumb || '', name: f.name || ''}; const r = await nahraj(it.cid + '-' + (i + 1) + '.jpg', 'image/jpeg', f.split(',')[1]); krok(`Ukládám fotky ${++h}/${fotky.length}…`); return {id: r.id, url: r.url, thumb: r.thumb, name: it.cid + '-' + (i + 1) + '.jpg'}; })); }
     const base = {kind: 'simple', title: it.text, start: today, note: '', obj: it.obj, supplier: it.supplier || supZText(it.text), hmg: [], createdAt: it.at, createdBy: it.by, updatedAt: it.at, updatedBy: it.by, from: 'web', grp: it.cid, att};
+    if (it.zKopie) base.zKopie = it.zKopie;   // 5.50: kopie kolegům patří ke zprávě pro firmu (jeden řádek)
     const extE = new Map((it.ext || []).map(x => [x.jmeno, x.email])), lidi = it.to.filter(n => !extE.has(n));   // 4.66: firmy a TDS dostanou e-mail, ale úkol se zakládá jen kolegům
     const nove = it.info ? [Object.assign({}, base, {id: 'm' + it.cid + '-0', owner: lidi[0] || it.by, team: lidi.slice(1), end: '', done: 100, status: 'done', info: true, doneAt: it.at, doneBy: ''})]
       : lidi.map((n, i) => Object.assign({}, base, {id: 'm' + it.cid + '-' + i, owner: n, team: [], end: it.end || '', done: 0, status: 'todo'}));
@@ -5749,7 +5793,7 @@ body.ig-on .scrim{z-index:70}body.ig-on .modal{z-index:71}.qp.hq.dock{z-index:60
         let kp = '';
         if (kopie.length) {
           const it = {cid: 'w' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), at: new Date().toISOString(), day: today, by: me() || 'Constructo', to: kopie, info: true, end: '', obj: '', supplier: x.f.firma,
-            text: `Závada poslaná firmě ${x.f.firma}: ${x.o.predmet}\n\n${x.o.text}`};
+            text: `Závada poslaná firmě ${x.f.firma}: ${x.o.predmet}\n\n${x.o.text}`, zKopie: x.id};
           try { const z = await nzKolegum(it, Object.assign({}, x.o, {odkaz: ''}), NZ.fotky, fm, pdfB, pdf, nahraj, krok);
             kp = ` Na vědomí: ${z.poslano.join(', ') || 'nikomu'}.${z.missing.length ? ' Chybí e-mail u: ' + z.missing.join(', ') + '.' : ''}${z.chyby.length ? ' Kopie neodešla: ' + z.chyby.join('; ') : ''}`;
           } catch (e) { kp = ' Kopie kolegům neodešla: ' + ((e && e.message) || 'neznámá chyba'); }
@@ -5845,7 +5889,7 @@ body.ig-on .scrim{z-index:70}body.ig-on .modal{z-index:71}.qp.hq.dock{z-index:60
           ${(n => n > 1 ? zvTh(z.foto).replace('<div class="zv-th', `<div title="${n} fotek – všechny v Detailu" class="zv-pocet-${n} zv-th`).replace(/<\/div>$/, `<span class="zv-n">${n}</span></div>`) : zvTh(z.foto))((z.fotky || []).length)}
           <div><div class="zv-t"><span class="pill zv-typ ${zTypCls(z.typ)}">${esc(z.typ || 'Závada')}</span><span class="pill zv-st zv-${zStav(z)}">${ZSTAV[zStav(z)]}</span>${zvNova(z) ? '<span class="pill zv-new">NOVÉ</span>' : ''} ${esc(zPopis(z) || 'bez popisu')}</div>
             <div class="sm"><span>${esc(zDatum(z))} ${esc(zCas(z))}</span>${zMisto(z) ? `<span>${esc(zMisto(z))}</span>` : ''}${z.cislo ? `<span class="zv-c">${esc(z.cislo)}</span>` : ''}${zVia(z) ? `<span>poslané ${esc(zVia(z))}</span>` : ''}</div>${(o => o ? `<div class="zv-odp"><b>${esc(ZCO[o.stav] || o.stav)}</b> · ${esc(o.jmeno || '')} · ${esc(zKdy(o.at))}${o.text ? ': ' + esc(o.text.length > 140 ? o.text.slice(0, 140) + '…' : o.text) : ''}${(o.fotky || []).length ? ` · ${o.fotky.length} ${o.fotky.length === 1 ? 'fotka' : o.fotky.length < 5 ? 'fotky' : 'fotek'}` : ''}</div>` : '')(zFirmaOdp(z))}</div>
-          <div><b>${esc(z.firma || '–')}</b>${zKomu(z) ? `<small class="zv-komu">${esc(zKomu(z))}</small>` : ''}${z.email ? `<small>${esc(z.email)}</small>` : ''}</div>
+          <div><b>${esc(z.firma || '–')}</b>${zKomu(z) ? `<small class="zv-komu">${esc(zKomu(z))}</small>` : ''}${z.email ? `<small>${esc(z.email)}</small>` : ''}${zKopieLide(z).length ? `<small class="zv-nv">Na vědomí: ${esc(zKopieLide(z).join(', '))}</small>` : ''}${(zDupl().opak.get(z.id) || []).length ? `<small class="zv-nv">Posláno znovu ${(zDupl().opak.get(z.id) || []).length}× (naposledy ${esc(zDatum(zDupl().opak.get(z.id).slice(-1)[0]))})</small>` : ''}</div>
           <div>${esc(z.by || '–')}</div>
           <div class="zv-a no-print">${pdf ? `<a class="btn" href="${esc(pdf)}" target="_blank" rel="noopener">Formulář PDF</a>` : ''}<button type="button" class="btn" data-zd="${esc(z.id)}">Administrace</button>${admin ? `<button type="button" class="btn" data-zx="${esc(z.id)}">Smazat</button>` : ''}</div></div>`;
       });
@@ -6104,10 +6148,11 @@ body.ig-on .scrim{z-index:70}body.ig-on .modal{z-index:71}.qp.hq.dock{z-index:60
   }
   // 5.49: Administrace zprávy v kolektivu (úkol / Na vědomí z mobilu) – stejné okno; hlavně „Odeslat firmě“, když ji kolega poslal jen kolegům
   function admKol(grp) {
-    let z = kolZpravy().find(x => x.grp === grp); if (!z) return;
+    const zk = zDupl().kopie.get(grp); if (zk) { zavadaDetail(zk); return; }   // 5.50: kopie zprávy pro firmu → otevřít tu zprávu
+    let z = kolZpravy(true).find(x => x.grp === grp); if (!z) return;
     const A = admStav(z, true), ro = RO();
     const html = () => {
-      z = kolZpravy().find(x => x.grp === grp) || z;
+      z = kolZpravy(true).find(x => x.grp === grp) || z;
       const km = kolMail(z), kp = kolPdfUrl(z), zf = z.tasks.map(t => t.zFirma).find(Boolean), zr = zf && ZAV().find(x => x.id === zf.id);
       return `<div class="zv-det adm">
         <p style="margin:0" class="adm-hl"><span class="pill zv-typ ${zTypCls(z.typ)}">${esc(z.typ)}</span><span class="pill zv-st zv-kol">${KOL}</span>${zr ? `<span class="pill zv-st zv-${zStav(zr)}">Firma ${esc(zr.firma)}: ${esc(ZSTAV[zStav(zr)])}</span>` : ''}</p>
@@ -6198,6 +6243,7 @@ body.ig-on .scrim{z-index:70}body.ig-on .modal{z-index:71}.qp.hq.dock{z-index:60
   }
   // 5.49: okno zprávy = Administrace (zprávy, reklamace, dotazu, sběru dat…): odeslat firmě, kopie kolegům, špendlík, text i s AI
   function zavadaDetail(id) {
+    id = zDupl().znovu.get(id) || id;
     let z = (D.zavady || []).find(x => x && x.id === id); if (!z) return;
     const A = admStav(z), ro = RO(), sber = z.stav === 'sber';
     const html = () => {
@@ -6208,7 +6254,7 @@ body.ig-on .scrim{z-index:70}body.ig-on .modal{z-index:71}.qp.hq.dock{z-index:60
     return `<div class="zv-det adm">
       <p style="margin:0" class="adm-hl"><span class="pill zv-typ ${zTypCls(z.typ)}">${esc(sber ? 'Sběr dat z mobilu' : z.typ || 'Zpráva')}</span><span class="pill zv-st zv-${st}">${sber ? 'K roztřídění' : ZSTAV[st]}</span>${z.cislo && !sber ? `<span class="zv-c">${esc(z.cislo)}</span>` : ''}</p>
       <p class="hcap" style="margin:0">${esc(zDatum(z))} ${esc(zCas(z))} · ${sber ? 'nasbíral' : poslano ? 'poslal' : 'zapsal'} ${esc(z.by || '–')}${z.z === 'mobil' || z.sber ? ' (z mobilu)' : ''}${zVia(z) ? ' · poslané ' + esc(zVia(z)) : ''}${z.puvodBy && z.puvodBy !== z.by ? ' · původně zapsal ' + esc(z.puvodBy) : ''}</p>
-      ${poslano ? `<p style="margin:0"><b>${esc(z.firma || 'Bez firmy')}</b>${zKomu(z) ? ' · ' + esc(zKomu(z)) : ''}${z.email ? '<br>' + esc(z.email) : ''}${zMisto(z) ? '<br>' + esc(zMisto(z)) : ''}${(z.kopie || []).length ? '<br>Na vědomí: ' + esc(z.kopie.join(', ')) : ''}</p>` : ''}
+      ${poslano ? `<p style="margin:0"><b>${esc(z.firma || 'Bez firmy')}</b>${zKomu(z) ? ' · ' + esc(zKomu(z)) : ''}${z.email ? '<br>' + esc(z.email) : ''}${zMisto(z) ? '<br>' + esc(zMisto(z)) : ''}${zKopieLide(z).length ? '<br>Na vědomí: ' + esc(zKopieLide(z).join(', ')) : ''}${(zDupl().opak.get(z.id) || []).map(r => '<br>Posláno firmě znovu: ' + esc(zDatum(r) + ' ' + zCas(r)) + ' · ' + esc(r.by || '') + (r.cislo ? ' · ' + esc(r.cislo) : '')).join('')}</p>` : ''}
       ${poslano && z.text ? `<details class="adm-sent"><summary>Text, který firma dostala</summary><div class="zv-txt" style="white-space:normal">${CXZprava.richHtml(z.text)}</div></details>` : ''}
       ${z.pdf && z.pdf.id && (z.fotky || []).length < 2 ? '<div id="zv-pdff"><button type="button" class="btn" id="zv-pdfb">🖼 Ukázat všechny fotky ze zprávy (z formuláře PDF)</button></div>' : ''}
       ${admBlok(A, {poslano: poslano ? `Firma ${z.firma || ''} už zprávu dostala${z.odeslanoAt || z.at ? ' (' + zKdy(z.odeslanoAt || z.at) + ')' : ''}. Tady ji můžete poslat znovu nebo jiné firmě – odejde jako nová zpráva.` : '', jenUlozit: !poslano, ulozit: true})}
