@@ -2,7 +2,7 @@
 <html lang="cs">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-hashes' 'sha256-9f8ZK5epjuMsYtXFjPqrgJI0L4QOAUYmJdHtT+RSH/c=' 'sha256-JJLKsMgBwKOK0NkeL2peZrQtNkc3RrsNxQJvZ9lDIew=' 'sha256-MguIPR6qNR8D3B+eAlK+bIRTZe8t3wkOY4B/56Me9FU=' 'sha256-MwGYjWzacjktbHnMlk4U1Qs778Ic+k42mJ73AoEZTx4=' 'sha256-rL0wmTiVOalf80jjHKJRkCqodIQ+tJkD/9DCrHxb5Ak=' 'sha256-RBNvo1WzZ4oRRq0W9+hknpT7T8If536DEMBg9hyq/4o=' 'sha256-yNz6wjsWn9w8ZacIAfIZQb1y4lH6CgXBR4r3CX3Hd1Y=' 'sha256-Jw5QU60J4WaHTVQJfCsFpSKDKI9T8enyNCwSeAdCDis=' 'sha256-k5xpW2aWi6Z0FxeE6c36H9XMNK9dx2d2rpOIHGqCvfg='; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-hashes' 'sha256-9f8ZK5epjuMsYtXFjPqrgJI0L4QOAUYmJdHtT+RSH/c=' 'sha256-JJLKsMgBwKOK0NkeL2peZrQtNkc3RrsNxQJvZ9lDIew=' 'sha256-MguIPR6qNR8D3B+eAlK+bIRTZe8t3wkOY4B/56Me9FU=' 'sha256-MwGYjWzacjktbHnMlk4U1Qs778Ic+k42mJ73AoEZTx4=' 'sha256-rL0wmTiVOalf80jjHKJRkCqodIQ+tJkD/9DCrHxb5Ak=' 'sha256-RBNvo1WzZ4oRRq0W9+hknpT7T8If536DEMBg9hyq/4o=' 'sha256-yNz6wjsWn9w8ZacIAfIZQb1y4lH6CgXBR4r3CX3Hd1Y=' 'sha256-Jw5QU60J4WaHTVQJfCsFpSKDKI9T8enyNCwSeAdCDis=' 'sha256-2bwHlA4kdsycra4mxYjirJY36vJ0m0qUwY9RWKfLKLU=' 'sha256-QOBNJLiisF+ZLtMQ0I6fToYoKibvWUtsa2M/A8Nd+do='; object-src 'none'; base-uri 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Constructo · Hybernská</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http%3A//www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23131518%22/%3E%3Csvg x=%226%22 y=%2214%22 width=%2252%22 height=%2236%22 viewBox=%22190 130 516 310%22%3E%3Cpath fill=%22%23FAD805%22 d=%22M498.35 265.33A154.8 154.8 0 1 0 498.35 304.67L430.02 304.67A87.46 87.46 0 1 1 430.02 265.33ZM445.2 172.19A151.02 151.02 0 0 1 484.72 228.17A87.46 87.46 0 1 1 484.72 341.83A151.02 151.02 0 0 1 445.2 397.81A154.8 154.8 0 1 0 445.2 172.19Z%22/%3E%3C/svg%3E%3C/svg%3E">
@@ -1245,6 +1245,26 @@ body.ig-on .scrim{z-index:70}body.ig-on .modal{z-index:71}.qp.hq.dock{z-index:60
 .ppk.inline .ppk-btn{display:none}.ppk.inline .ppk-del{display:none}.ppk.inline .ppk-pan{position:static;box-shadow:none;min-width:0;padding:8px;border-radius:8px}.ppk.inline .ppk-foot .btn{display:none}.ppk.inline .ppk-list{flex-direction:row;flex-wrap:wrap;gap:2px 6px;max-height:none}.ppk.inline .ppk-r{padding:2px 6px;border:1px solid var(--line);border-radius:8px}
 .qp.hq{width:min(470px,calc(100vw - 24px))}.hq-l{display:flex;flex-direction:column;gap:4px;font:500 10.5px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}.hq-l input:not([type=hidden]){font:400 14px var(--f-body);letter-spacing:0;text-transform:none;color:var(--ink);border:1px solid var(--line);border-radius:var(--r);padding:6px 8px;background:var(--bg)}.hq2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.hq .ppk{text-transform:none;letter-spacing:0;font-family:var(--f-body)}.hq .epp-r{grid-template-columns:92px 1fr auto 70px}
 .hpp{display:flex;flex-wrap:wrap;gap:6px 18px;margin:4px 0}.hpp-r{display:inline-grid;grid-template-columns:auto 110px auto;gap:6px;align-items:center;font-size:12.5px}.hpp-r em{font-style:normal;font-family:var(--f-mono)}
+/* 5.49: Administrace zpráv + Administrace z mobilního zařízení */
+.btn.adm-mob{background:#16191c;color:#F4D23C;border-color:#16191c;font-weight:800}.btn.adm-mob[aria-pressed=true]{outline:3px solid #F4D23C;outline-offset:1px}.btn.adm-mob .cnt{background:#F4D23C;color:#16191c;margin-left:6px}
+.adm .adm-hl{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.adm-sec{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line);padding-top:10px}.adm-sec h4{margin:0;font-size:15px}.adm-sec h4 small{color:var(--muted);font-weight:500}
+.adm-gal{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start}.adm-f,.adm-m{position:relative;display:inline-flex;flex-direction:column;gap:3px}.adm-f img{width:150px;height:112px;object-fit:cover;border-radius:8px;border:1px solid var(--line);background:#f1f1ee;max-height:none!important}
+.adm-f.ph img{visibility:hidden}.adm-m iframe{width:240px;height:150px;border:1px solid var(--line);border-radius:8px;background:#000}.adm-m.aud iframe{height:70px;background:#f4f4f1}.adm-m small{font-size:12px;color:var(--muted)}
+.adm-f button,.adm-m button,.adm-pin button{position:absolute;top:-7px;right:-7px;width:24px;height:24px;border-radius:50%;border:1px solid var(--line);background:#fff;font-weight:800;cursor:pointer;line-height:1;padding:0}
+.adm-add{align-self:center}.adm-mista{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.adm-pin{position:relative;display:inline-flex;flex-direction:column;gap:2px;cursor:pointer;border:1px solid var(--line);border-radius:10px;padding:6px;background:#fff}.adm-pin b{font-size:15px}.adm-pin small{color:var(--muted);font-size:12px}
+.adm-pinb{background:#fff4c2;border-color:#e6c84a;font-weight:700}
+#adm-text{width:100%;min-height:140px;font:inherit;font-size:15px;line-height:1.5;padding:10px 12px;border:1px solid var(--line);border-radius:10px;box-sizing:border-box}
+.adm-a{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.btn.adm-ai{background:#16191c;color:#F4D23C;border-color:#16191c;font-weight:800}
+.adm-firma{background:#fffbea;border:1px solid #f0dc8a;border-radius:12px;padding:12px 14px}.adm-g{display:flex;flex-wrap:wrap;gap:10px 16px}.adm-g label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--muted)}.adm-g select,.adm-g input{font-size:14px;min-width:200px;padding:6px 8px}
+.adm-warn{margin:0;padding:8px 12px;border-radius:8px;background:#fdeeee;color:#9b1c1c;font-weight:700}.adm-ok{margin:0;padding:8px 12px;border-radius:8px;background:#eaf7ee;color:#1d6b35}
+.adm-sent summary{cursor:pointer;font-weight:700;font-size:13.5px}
+.sb .sb-nav{margin:6px 0 2px;padding:0 14px}.sb .sb-grid{padding:0 14px}.sb-h{display:flex;justify-content:space-between;align-items:center;gap:10px}.sb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;margin:8px 0 16px}
+.sb-t{position:relative;border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:8px;display:flex;flex-direction:column;gap:6px;cursor:pointer}.sb-t.on{outline:3px solid #F4D23C;background:#fffbea}.sb-t p{margin:0;font-size:13px;line-height:1.35}
+.sb-c{position:absolute;top:12px;left:12px;z-index:2;background:#fff;border-radius:6px;padding:2px}.sb-img{position:relative;height:130px;border-radius:8px;background:#f1f1ee;overflow:hidden;display:flex;align-items:center;justify-content:center}.sb-img img{width:100%;height:100%;object-fit:cover}
+.sb-ico{width:40px;height:40px;color:#fff;opacity:.85}.sb-img:not(:has(img)){background:#1d2024}
+.ic-s{width:15px;height:15px;vertical-align:-2px;flex:none}.sb-i small{display:inline-flex;align-items:center;gap:3px}.sb-play{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.65);color:#fff;border-radius:50%;width:30px;height:30px;display:flex;align-items:center;justify-content:center;font-size:13px}
+.sb-i{display:flex;gap:6px;flex-wrap:wrap;align-items:baseline}.sb-i small{font-size:12px;color:var(--muted)}.sb-adm{align-self:flex-start}.sb-grid.vyr .sb-t{cursor:default;opacity:.8}
 </style>
 </head>
 <body>
@@ -1287,6 +1307,7 @@ body.ig-on .scrim{z-index:70}body.ig-on .modal{z-index:71}.qp.hq.dock{z-index:60
       <div class="sub" id="today-line">Úkoly, odpovědné osoby a rozpracovanost</div>
     </div>
     <div class="top-actions">
+      <button class="btn adm-mob" type="button" id="v-sber" aria-pressed="false" title="Fotky, videa, hlas a špendlíky ze Sběru dat v mobilu – roztřídit a poslat firmám"><svg class="ic-s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18h2"/></svg> Administrace z mobilního zařízení</button>
       <button class="btn" type="button" id="btn-person" title="Přidat kolegu do Lidí a rovnou mu poslat pozvánku do Constructa">+ Přidat a pozvat kolegu</button>
       <label class="me" title="Ukládá se k záznamům a změnám">Zapisuje <input id="me" placeholder="Vaše jméno"></label>
       <button type="button" class="sync-st" id="sync-st" hidden></button>
@@ -1497,7 +1518,7 @@ body.ig-on .scrim{z-index:70}body.ig-on .modal{z-index:71}.qp.hq.dock{z-index:60
 <script>
 (() => {
   const SOURCE = '<!doctype html>\n' + document.documentElement.outerHTML;
-  const APP_VERSION = '5.48';
+  const APP_VERSION = '5.50';
   const WEB_SCRIPT = "https://script.google.com/macros/s/AKfycbwJCT7cNtZyKrk21RItnIu4qu2SsSPhNyYdsbIJ5d8Q91esVBEVe82724ufLctboJb4/exec";  // adresa skriptu Google, vyplní se jen ve webové verzi (Netlify /pc)
   const WEB_HOME = 'https://lovely-gumption-be0f29.netlify.app';
   const KEY_BASE = 'hybernska-rizeni-data-v1';
@@ -1680,7 +1701,7 @@ body.ig-on .scrim{z-index:70}body.ig-on .modal{z-index:71}.qp.hq.dock{z-index:60
   const commit = () => { if (roBlock()) return; syncTeam(); D.diary.forEach(e => { if (e.kind === 'porada') zPull(e, true); }); stampChanges(); persist(); render(); markDirty(); if (document.body.classList.contains('ig-on') && $('#ig')) hmgInvestor(); };
 
   const S = { hstat: '', hmgHideDone: false, hmgRange: 'month', hmgFrom: null, hmgOpen: new Set(), hmgEdit: null, editHmg: [], owner: '', fstat: '', q: '', obj: '', view: 'list', gStart: null, editing: null };
-  const v0 = ''; if (['list','diary','hmg','zavady','odeslane','pred','firmy','kal','dok','rozp','doch','detail','lide'].includes(v0)) S.view = v0; else if (v0 === 'gantt') S.view = 'hmg'; else if (v0 === 'simple') S.view = 'list';
+  const v0 = ''; if (['list','diary','hmg','zavady','odeslane','pred','firmy','kal','dok','rozp','doch','detail','lide','sber'].includes(v0)) S.view = v0; else if (v0 === 'gantt') S.view = 'hmg'; else if (v0 === 'simple') S.view = 'list';
   // 4.24: jedna záložka Úkoly, nahoře přepínač Úkoly z porady / Všechny úkoly
   // 4.42: Úkoly vždy začínají na Všech úkolech (vidět totéž co v Harmonogramu); „Úkoly z porady“ je jen zúžení výběru
   S.ukSrc = 'all';
@@ -4204,12 +4225,12 @@ body.ig-on .scrim{z-index:70}body.ig-on .modal{z-index:71}.qp.hq.dock{z-index:60
     if (smi('doch')) dochPripoj();   // tlačítko „Docházka“ u pracovníků ve Firmy / osoby na projektu
     document.body.classList.toggle('rz-full', S.view === 'rozp');
     renderHeader(); renderBanners(); renderSummary(); renderPeople(); renderObjFilter();
-    ['list','diary','hmg','zavady','odeslane','pred','firmy','kal','dok','rozp','doch','detail','lide'].forEach(k => $('#v-' + k).setAttribute('aria-pressed', S.view === k));
+    ['list','diary','hmg','zavady','odeslane','pred','firmy','kal','dok','rozp','doch','detail','lide','sber'].forEach(k => $('#v-' + k).setAttribute('aria-pressed', S.view === k));
     { const o = ['detail', 'lide'].includes(S.view) || store.get('hyb-nav-sprava') === '1'; $('#nav-sprava').setAttribute('aria-expanded', o); $('#v-detail').hidden = $('#v-lide').hidden = !o; }
-    $('.toolbar').hidden = ['diary', 'zavady', 'odeslane', 'pred', 'firmy', 'kal', 'dok', 'rozp', 'doch', 'detail', 'lide'].includes(S.view);
-    $('#summary').style.display = $('.section-people').style.display = DN || ['dok', 'rozp', 'doch', 'detail', 'firmy', 'lide', 'pred'].includes(S.view) ? 'none' : '';
+    $('.toolbar').hidden = ['sber', 'diary', 'zavady', 'odeslane', 'pred', 'firmy', 'kal', 'dok', 'rozp', 'doch', 'detail', 'lide'].includes(S.view);
+    $('#summary').style.display = $('.section-people').style.display = DN || ['sber', 'dok', 'rozp', 'doch', 'detail', 'firmy', 'lide', 'pred'].includes(S.view) ? 'none' : '';
     if (S.view === 'hmg') $('.section-people').style.display = 'none';   // 5.29 (Luboš 28. 11.): karty osob do Harmonogramu nepatří   // 4.52: Dokumentace potřebuje místo, souhrn a Lidé se schovají
-    $('#view-title').textContent = {list:'Úkoly', gantt:'Harmonogram úkolů', diary: DN ? 'Deník' : 'Denní záznamy', hmg:'Harmonogram', zavady: DN ? 'Zprávy' : 'Zprávy, záznamy', odeslane:'Odeslané zprávy', pred:'Předání díla', firmy:'Firmy / osoby na projektu', detail:'Správa stavby – Detail', lide:'Správa stavby – Role a lidé', kal:'Kalendář úkolů', dok:'Dokumentace', doch:'Docházka'}[S.view];
+    $('#view-title').textContent = {sber:'Administrace z mobilního zařízení', list:'Úkoly', gantt:'Harmonogram úkolů', diary: DN ? 'Deník' : 'Denní záznamy', hmg:'Harmonogram', zavady: DN ? 'Zprávy' : 'Zprávy, záznamy', odeslane:'Odeslané zprávy', pred:'Předání díla', firmy:'Firmy / osoby na projektu', detail:'Správa stavby – Detail', lide:'Správa stavby – Role a lidé', kal:'Kalendář úkolů', dok:'Dokumentace', doch:'Docházka'}[S.view];
     const sOpen = UKOLY().filter(t => eff(t) !== 'done').length;
     $('#v-list').innerHTML = 'Úkoly' + (sOpen ? `<span class="cnt">${sOpen}</span>` : '');
     { const sk = store.get(dSeenKey()); if (!sk && me()) store.set(dSeenKey(), new Date().toISOString()); const n = (S.view === 'zavady' && ZF.co === 'zapisy') || !sk ? 0 : D.diary.filter(e => isZapis(e) && dIsNew(e, sk)).length; $('#v-diary').textContent = DN ? 'Deník' : 'Denní záznamy'; $('#v-zavady').innerHTML = (DN ? 'Zprávy' : 'Zprávy, záznamy') + (n ? `<span class="cnt" title="Nové denní záznamy od minula">${n}</span>` : ''); }
@@ -4228,7 +4249,8 @@ body.ig-on .scrim{z-index:70}body.ig-on .modal{z-index:71}.qp.hq.dock{z-index:60
     { const t = hledejInfo(S.q), el = $('#q-hint'); if (el) { el.textContent = t ? 'Hledám i: ' + t : ''; el.hidden = !t || hv; } }
     if (S.view !== 'diary' && $('#j-text')) dGrab();
     if (S.view !== 'diary') document.body.classList.remove('dfull-on');
-    S.view === 'zavady' ? renderZavady() : S.view === 'odeslane' ? renderOdeslane() : S.view === 'pred' ? renderPred() : ['firmy', 'detail', 'lide'].includes(S.view) ? renderSprava() : S.view === 'kal' ? renderKal() : S.view === 'dok' ? renderDok() : S.view === 'rozp' ? renderRozp() : S.view === 'doch' ? renderDoch() : S.view === 'diary' ? renderDiary() : S.view === 'hmg' ? renderHmg() : renderList();
+    { const n = sberPocet(), b = $('#v-sber'); b.hidden = DN;  b.innerHTML = sbSvg('mobil', 'ic-s') + ' Administrace z mobilního zařízení' + (n ? `<span class="cnt">${n}</span>` : ''); }
+    S.view === 'sber' ? renderSber() : S.view === 'zavady' ? renderZavady() : S.view === 'odeslane' ? renderOdeslane() : S.view === 'pred' ? renderPred() : ['firmy', 'detail', 'lide'].includes(S.view) ? renderSprava() : S.view === 'kal' ? renderKal() : S.view === 'dok' ? renderDok() : S.view === 'rozp' ? renderRozp() : S.view === 'doch' ? renderDoch() : S.view === 'diary' ? renderDiary() : S.view === 'hmg' ? renderHmg() : renderList();
   }
   // rámeček drobných úkolů vybrané osoby se kreslí po každém překreslení seznamu i harmonogramu
   renderList = (f => function () { f(); personSimpleBox(); })(renderList);
@@ -5308,7 +5330,9 @@ body.ig-on .scrim{z-index:70}body.ig-on .modal{z-index:71}.qp.hq.dock{z-index:60
   /* ---------- záložka Firmy: subdodavatelé, kterým se z mobilu posílají zprávy (D.project.firmy) ---------- */
   let zavadyGo = () => {}, firmyGo = () => {};
   const firmyList = () => (Array.isArray(D.project.firmy) ? D.project.firmy : []).slice().sort((a, b) => String(a.firma).localeCompare(String(b.firma), 'cs'));
-  const ZAV = () => (D.zavady || []).filter(z => z && z.id);
+  const ZAV_SKRYT = {sber: 1, slouceno: 1, vyrazeno: 1, roztrideno: 1};   // 5.49: Sběr dat z mobilu (k roztřídění) není mezi zprávami
+  const ZAV = () => (D.zavady || []).filter(z => z && z.id && !ZAV_SKRYT[z.stav]);
+  const SBER = () => (D.zavady || []).filter(z => z && z.id && z.stav === 'sber');
   const zFirmaKey = n => foldName(n || '');
   // osoby ve firmě; starší firma bez osob má jen jeden e-mail, telefon a kontakt
   const kontaktyOf = f => Array.isArray(f.kontakty) && f.kontakty.length ? f.kontakty
@@ -5504,7 +5528,7 @@ body.ig-on .scrim{z-index:70}body.ig-on .modal{z-index:71}.qp.hq.dock{z-index:60
         <div class="nz-lide">${team.filter(n => n !== me()).map(n => `<label class="nz-ch"><input type="checkbox" data-nk="${esc(n)}"${NZ.kopie.has(n) ? ' checked' : ''}> ${esc(n)}</label>`).join('')}</div>`}
       <label for="nz-text">Text zprávy <span class="hcap">(# Nadpis · **tučně** · - odrážka · 1. číslovaný bod)</span></label><textarea id="nz-text" rows="8" placeholder="Co se stalo, co je potřeba…">${esc(NZ.text)}</textarea>
       <label>Fotky, obrázky a výřezy z výkresů (nejvýš 12)</label>
-      <div class="nz-fotky" id="nz-fotky">${NZ.fotky.map((f, i) => `<span class="nz-f"><img src="${f}" alt="Obrázek ${i + 1}"><button type="button" data-nx="${i}" title="Odebrat">×</button></span>`).join('')}
+      <div class="nz-fotky" id="nz-fotky">${NZ.fotky.map((f, i) => `<span class="nz-f"><img src="${typeof f === 'string' ? f : esc(fotoId(f) ? 'https://lh3.googleusercontent.com/d/' + fotoId(f) + '=w240' : f.thumb || '')}" alt="Obrázek ${i + 1}"><button type="button" data-nx="${i}" title="Odebrat">×</button></span>`).join('')}
         ${NZ.fotky.length < 12 ? `<label class="btn nz-add">+ Obrázek ze souboru<input type="file" id="nz-file" accept="image/*,application/pdf,.pdf" multiple hidden></label>
         ${(sch => sch ? `<button type="button" class="btn nz-add nz-sch" id="nz-sch" title="${esc(sch.popis)}"><img src="${sch.dataUrl}" alt="">📋 Vložit zkopírovaný výřez</button>` : '')(window.CXDok && CXDok.schranka && CXDok.schranka())}
         <button type="button" class="btn nz-add" id="nz-vyrez">📐 Výřez z výkresu…</button>` : ''}</div>
@@ -5550,24 +5574,25 @@ body.ig-on .scrim{z-index:70}body.ig-on .modal{z-index:71}.qp.hq.dock{z-index:60
     napoj();
   }
   // údaje pro formulář; null = něco chybí (řekne co)
-  function nzSestav(jen) {
-    const P = D.project || {}, stavba = P.name || 'Stavba', text = NZ.text.trim(), at = new Date().toISOString();
-    if (!text && !NZ.fotky.length) { toast('Napište text zprávy nebo přidejte fotku.'); return null; }
-    if (NZ.druh === 'kol') {
-      const to = [...NZ.to].sort((a, b) => a.localeCompare(b, 'cs'));
+  function nzSestav(jen, Q) {
+    Q = Q || NZ;   // 5.49: Administrace posílá firmě vlastní údaje (stejný formulář)
+    const P = D.project || {}, stavba = P.name || 'Stavba', text = Q.text.trim(), at = new Date().toISOString();
+    if (!text && !Q.fotky.length) { toast('Napište text zprávy nebo přidejte fotku.'); return null; }
+    if (Q.druh === 'kol') {
+      const to = [...Q.to].sort((a, b) => a.localeCompare(b, 'cs'));
       if (!to.length) { toast('Vyberte, komu zpráva patří.'); return null; }
       const cid = 'w' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
-      const it = {cid, at, day: today, by: me() || 'Constructo', to, info: NZ.info, end: NZ.info ? '' : NZ.end, obj: [...NZ.obj].sort().join(''), text: text || 'Foto ze stavby bez popisu', autorKopie: true};
-      const o = CXZprava.udaje(it, stavba, WEB_HOME + '/pc/'); o.fotky = NZ.fotky.slice();
+      const it = {cid, at, day: today, by: me() || 'Constructo', to, info: Q.info, end: Q.info ? '' : Q.end, obj: [...Q.obj].sort().join(''), text: text || 'Foto ze stavby bez popisu', autorKopie: true};
+      const o = CXZprava.udaje(it, stavba, WEB_HOME + '/pc/'); o.fotky = Q.fotky.slice();
       return {kol: true, it, o};
     }
-    const f = firmyList().find(x => x.id === NZ.firma);
+    const f = firmyList().find(x => x.id === Q.firma);
     if (!f) { toast('Vyberte firmu.'); return null; }
     const em = firmaEmaily(f); if (!em.length && !jen) { toast('Firma nemá e-mail. Doplňte ho ve Firmy / osoby na projektu.'); return null; }
-    const typ = NZ_TYPY.find(x => x[0] === NZ.typ) || NZ_TYPY[0], id = 'z' + Date.now().toString(36), tok = nzTok(), d = new Date();
-    const cislo = 'Z-' + today.replace(/-/g, '') + '-' + id.slice(-4).toUpperCase(), predmet = `${typ[2]}${NZ.misto.trim() ? ' – ' + NZ.misto.trim() : ''}`;
+    const typ = NZ_TYPY.find(x => x[0] === Q.typ) || NZ_TYPY[0], id = Q.id || 'z' + Date.now().toString(36), tok = nzTok(), d = new Date();
+    const cislo = Q.cislo || 'Z-' + today.replace(/-/g, '') + '-' + id.slice(-4).toUpperCase(), predmet = `${typ[2]}${Q.misto.trim() ? ' – ' + Q.misto.trim() : ''}`;
     const o = {stavba, firma: true, typL: typ[1], cislo, datum: d.toLocaleDateString('cs-CZ'), predmet, text: text || typ[2], web: WEB_HOME + '/pc/', odkaz: `${WEB_HOME}/odpoved/#${id}.${tok}`,
-      polozky: [['Stavba', stavba], ['Místo', NZ.misto.trim() || '—'], ['Pro firmu', [f.firma, firmaKomu(f), em.join(', ')].filter(Boolean).join('\n')], ['Odstranit nejpozději do', NZ.end ? fmtDY(NZ.end) : '—'], ['Zapsal', me() || '—'], ['Datum zjištění', fmtDY(today)]], fotky: NZ.fotky.slice()};
+      polozky: [['Stavba', stavba], ['Místo', Q.misto.trim() || '—'], ['Pro firmu', [f.firma, firmaKomu(f), em.join(', ')].filter(Boolean).join('\n')], ['Odstranit nejpozději do', Q.end ? fmtDY(Q.end) : '—'], ['Zapsal', me() || '—'], ['Datum zjištění', fmtDY(today)]], fotky: Q.fotky.slice()};
     return {kol: false, f, em, typ, id, tok, cislo, o, jen: !!jen};
   }
   // 4.99: e-maily a fotky se posílají souběžně (6 naráz) a na pozadí – okno se hned zavře, dá se pracovat dál
@@ -5654,7 +5679,7 @@ body.ig-on .scrim{z-index:70}body.ig-on .modal{z-index:71}.qp.hq.dock{z-index:60
   async function nzKolegum(it, o, fotky, fm, pdfB, pdf, nahraj, krok) {
     o = Object.assign({}, o, {reakce: await CXZprava.reakceUrl(WEB_HOME, SY.key, it.cid)});   // 4.49: tlačítko Beru na vědomí / Odpovědět bez kódu
     const att = [], P = D.project || {}, stavba = P.name || 'Stavba', obr = {logo: fm.logo}; fm.fotky.forEach((b, i) => { if (b) obr['f' + i] = b; });
-    if (it.att) att.push(...it.att); else { let h = 0; krok(`Ukládám fotky 0/${fotky.length}…`); att.push(...await poolMap(fotky, 6, async (f, i) => { const r = await nahraj(it.cid + '-' + (i + 1) + '.jpg', 'image/jpeg', f.split(',')[1]); krok(`Ukládám fotky ${++h}/${fotky.length}…`); return {id: r.id, url: r.url, thumb: r.thumb, name: it.cid + '-' + (i + 1) + '.jpg'}; })); }
+    if (it.att) att.push(...it.att); else { let h = 0; krok(`Ukládám fotky 0/${fotky.length}…`); att.push(...await poolMap(fotky, 6, async (f, i) => { if (typeof f !== 'string') return {id: f.id, url: f.url, thumb: f.thumb || '', name: f.name || ''}; const r = await nahraj(it.cid + '-' + (i + 1) + '.jpg', 'image/jpeg', f.split(',')[1]); krok(`Ukládám fotky ${++h}/${fotky.length}…`); return {id: r.id, url: r.url, thumb: r.thumb, name: it.cid + '-' + (i + 1) + '.jpg'}; })); }
     const base = {kind: 'simple', title: it.text, start: today, note: '', obj: it.obj, supplier: it.supplier || supZText(it.text), hmg: [], createdAt: it.at, createdBy: it.by, updatedAt: it.at, updatedBy: it.by, from: 'web', grp: it.cid, att};
     const extE = new Map((it.ext || []).map(x => [x.jmeno, x.email])), lidi = it.to.filter(n => !extE.has(n));   // 4.66: firmy a TDS dostanou e-mail, ale úkol se zakládá jen kolegům
     const nove = it.info ? [Object.assign({}, base, {id: 'm' + it.cid + '-0', owner: lidi[0] || it.by, team: lidi.slice(1), end: '', done: 100, status: 'done', info: true, doneAt: it.at, doneBy: ''})]
@@ -5682,6 +5707,7 @@ body.ig-on .scrim{z-index:70}body.ig-on .modal{z-index:71}.qp.hq.dock{z-index:60
   let nzBezi = false;
   async function nzOdeslat(jen) {
     if (nzBezi) return; const x = nzSestav(jen); if (!x) return;
+    if (NZ.poSber) { const r = (D.zavady || []).find(y => y && y.id === NZ.poSber); if (r && r.stav === 'sber') { r.stav = 'roztrideno'; r.doZpravy = x.kol ? x.it.cid : x.id; } NZ.poSber = ''; }   // 5.49: položka ze Sběru dat je roztříděná
     const zal = {druh: NZ.druh, info: NZ.info, to: new Set(NZ.to), end: NZ.end, obj: new Set(NZ.obj), firma: NZ.firma, typ: NZ.typ, misto: NZ.misto, text: NZ.text, fotky: NZ.fotky.slice(), kopie: new Set(NZ.kopie)};
     const N = {fotky: zal.fotky, misto: zal.misto, text: zal.text, kopie: zal.kopie};
     nzHotovo(x.jen ? 'Ukládám zprávu do Zpráv (nikam se neposílá)…' : 'Odesílám na pozadí – můžete hned pracovat dál. Až e-maily odejdou, ukáže se to tady.');
@@ -5700,17 +5726,19 @@ body.ig-on .scrim{z-index:70}body.ig-on .modal{z-index:71}.qp.hq.dock{z-index:60
       } else {
         // 4.62: na Disk se uloží VŠECHNY fotky a výřezy (dřív jen první – ostatní byly jen v PDF)
         let foto = null, h = 0; krok(`Ukládám fotky 0/${NZ.fotky.length}…`);
-        const fotky = await poolMap(NZ.fotky, 6, async (f, i) => { const r = await nahraj(x.cislo + '-foto' + (i ? '-' + (i + 1) : '') + '.jpg', 'image/jpeg', f.split(',')[1]); krok(`Ukládám fotky ${++h}/${NZ.fotky.length}…`); return {id: r.id, url: r.url, thumb: r.thumb || ''}; });
+        const fotky = await poolMap(NZ.fotky, 6, async (f, i) => { if (typeof f !== 'string') { krok(`Ukládám fotky ${++h}/${NZ.fotky.length}…`); return {id: f.id, url: f.url, thumb: f.thumb || ''}; } const r = await nahraj(x.cislo + '-foto' + (i ? '-' + (i + 1) : '') + '.jpg', 'image/jpeg', f.split(',')[1]); krok(`Ukládám fotky ${++h}/${NZ.fotky.length}…`); return {id: r.id, url: r.url, thumb: r.thumb || ''}; });
         if (fotky[0]) foto = fotky[0];
         const rec = {id: x.id, cislo: x.cislo, at: new Date().toISOString(), by: me() || '', typ: x.typ[1], firma: x.f.firma, email: x.em.join(', '), patro: '', room: NZ.misto.trim(), komu: firmaKomu(x.f),
           predmet: x.o.predmet, popis: NZ.text.trim(), text: x.o.text, via: ['mail'], server: true, tok: x.tok, odEmail: mujEm, stav: 'odeslano', pdf, foto, z: 'web'}; if (fotky.length > 1) rec.fotky = fotky;
+        if (x.extra) Object.keys(x.extra).forEach(k => { if (x.extra[k] !== undefined && x.extra[k] !== null) rec[k] = x.extra[k]; });   // 5.49: Administrace (místa, video, původ)
+        const zUloz = r => { const a = D.zavady || [], i = a.findIndex(y => y && y.id === r.id); if (i >= 0) { a[i] = r; D.zavady = a; } else D.zavady = a.concat([r]); };
         if (x.jen) {   // 5.45: jen uložit do Zpráv, nic neposílat; údaje formuláře zůstanou pro pozdější odeslání
           const zo = Object.assign({}, x.o); delete zo.fotky;
-          const kc = [...NZ.kopie].filter(n => n !== me()); Object.assign(rec, {stav: 'ulozeno', via: [], zo}); if (kc.length) rec.kopieCeka = kc; D.zavady = (D.zavady || []).concat([rec]); commit();
+          const kc = [...NZ.kopie].filter(n => n !== me()); Object.assign(rec, {stav: 'ulozeno', via: [], zo}); if (kc.length) rec.kopieCeka = kc; zUloz(rec); commit();
           return `Zpráva pro ${x.f.firma} je uložená ve Zprávách. Nikam neodešla.`;
         }
         const kopie = [...NZ.kopie].filter(n => n !== me()).sort((a, b) => a.localeCompare(b, 'cs')); if (kopie.length) rec.kopie = kopie;
-        D.zavady = (D.zavady || []).concat([rec]); commit();   // uložit dřív než e-mail: firma odpovídá přes odkaz, který hledá tuto zprávu
+        zUloz(rec); commit();   // uložit dřív než e-mail: firma odpovídá přes odkaz, který hledá tuto zprávu
         krok('Posílám firmě…');
         const fB = {key: SY.key, akce: 'zavada', cid: x.id, komu: x.em.join(','), predmet: `Constructo · ${stavba} – ${x.o.predmet}`, html: CXZprava.html(x.o, fm.fotky), text: x.o.text + '\n\nOdpovědět: ' + x.o.odkaz,
           pdf: pdfB, pdfJmeno: x.cislo + '.pdf', obr, od: me() || 'Constructo', odpovedet: mujEm};
@@ -5805,11 +5833,11 @@ body.ig-on .scrim{z-index:70}body.ig-on .modal{z-index:71}.qp.hq.dock{z-index:60
           const kt = (z.att[0] && attThumb(z.att[0])) || '', kp = kolPdfUrl(z), km = kolMail(z);
           html += `<div class="zv-row" data-zv="${esc(z.id)}">
           ${zvTh(z.att[0])}
-          <div><div class="zv-t"><span class="pill zv-typ ${zTypCls(z.typ)}">${esc(z.typ)}</span><span class="pill zv-st zv-kol">${KOL}</span>${zvNova(z) ? '<span class="pill zv-new">NOVÉ</span>' : ''} ${esc(z.popis.length > 220 ? z.popis.slice(0, 220) + '…' : z.popis || 'bez popisu')}</div>
+          <div><div class="zv-t"><span class="pill zv-typ ${zTypCls(z.typ)}">${esc(z.typ)}</span><span class="pill zv-st zv-kol">${KOL}</span>${z.tasks.some(t => t.zFirma) ? `<span class="pill zv-st zv-odeslano">poslané firmě ${esc(z.tasks.map(t => t.zFirma).find(Boolean).firma)}</span>` : ''}${zvNova(z) ? '<span class="pill zv-new">NOVÉ</span>' : ''} ${esc(z.popis.length > 220 ? z.popis.slice(0, 220) + '…' : z.popis || 'bez popisu')}</div>
             <div class="sm"><span>${esc(zDatum(z))} ${esc(zCas(z))}</span>${z.obj ? `<span>objekt ${esc(z.obj)}</span>` : ''}${z.att.length ? `<span>${z.att.length} ${z.att.length === 1 ? 'fotka' : z.att.length < 5 ? 'fotky' : 'fotek'}</span>` : ''}<span${km.bad ? ' style="color:var(--red)"' : ''}>${esc(km.t)}</span></div>${kolReakce(z)}</div>
           <div><b>${KOL}</b><small class="zv-komu">${esc(z.komu.join(', ') || '–')}</small></div>
           <div>${esc(z.by || '–')}</div>
-          <div class="zv-a no-print">${kp ? `<a class="btn" href="${esc(kp)}" target="_blank" rel="noopener">PDF</a>` : ''}<button type="button" class="btn" data-zkd="${esc(z.tasks[0].id)}">Detail</button>${RO() ? '' : `<button type="button" class="btn" data-zkm="${esc(z.grp)}">${z.zprava && z.zprava.sent ? 'Poslat znovu' : 'Poslat e-mailem s PDF'}</button>`}</div></div>`;
+          <div class="zv-a no-print">${kp ? `<a class="btn" href="${esc(kp)}" target="_blank" rel="noopener">PDF</a>` : ''}<button type="button" class="btn" data-zkd="${esc(z.grp)}">Administrace</button>${RO() ? '' : `<button type="button" class="btn" data-zkm="${esc(z.grp)}">${z.zprava && z.zprava.sent ? 'Poslat znovu' : 'Poslat e-mailem s PDF'}</button>`}</div></div>`;
           return;
         }
         const th = zThumb(z), pdf = zPdfUrl(z);
@@ -5819,7 +5847,7 @@ body.ig-on .scrim{z-index:70}body.ig-on .modal{z-index:71}.qp.hq.dock{z-index:60
             <div class="sm"><span>${esc(zDatum(z))} ${esc(zCas(z))}</span>${zMisto(z) ? `<span>${esc(zMisto(z))}</span>` : ''}${z.cislo ? `<span class="zv-c">${esc(z.cislo)}</span>` : ''}${zVia(z) ? `<span>poslané ${esc(zVia(z))}</span>` : ''}</div>${(o => o ? `<div class="zv-odp"><b>${esc(ZCO[o.stav] || o.stav)}</b> · ${esc(o.jmeno || '')} · ${esc(zKdy(o.at))}${o.text ? ': ' + esc(o.text.length > 140 ? o.text.slice(0, 140) + '…' : o.text) : ''}${(o.fotky || []).length ? ` · ${o.fotky.length} ${o.fotky.length === 1 ? 'fotka' : o.fotky.length < 5 ? 'fotky' : 'fotek'}` : ''}</div>` : '')(zFirmaOdp(z))}</div>
           <div><b>${esc(z.firma || '–')}</b>${zKomu(z) ? `<small class="zv-komu">${esc(zKomu(z))}</small>` : ''}${z.email ? `<small>${esc(z.email)}</small>` : ''}</div>
           <div>${esc(z.by || '–')}</div>
-          <div class="zv-a no-print">${pdf ? `<a class="btn" href="${esc(pdf)}" target="_blank" rel="noopener">Formulář PDF</a>` : ''}<button type="button" class="btn" data-zd="${esc(z.id)}">Detail</button>${admin ? `<button type="button" class="btn" data-zx="${esc(z.id)}">Smazat</button>` : ''}</div></div>`;
+          <div class="zv-a no-print">${pdf ? `<a class="btn" href="${esc(pdf)}" target="_blank" rel="noopener">Formulář PDF</a>` : ''}<button type="button" class="btn" data-zd="${esc(z.id)}">Administrace</button>${admin ? `<button type="button" class="btn" data-zx="${esc(z.id)}">Smazat</button>` : ''}</div></div>`;
       });
     }
     v.innerHTML = html + '</div>';
@@ -5832,7 +5860,7 @@ body.ig-on .scrim{z-index:70}body.ig-on .modal{z-index:71}.qp.hq.dock{z-index:60
     $('#zv-q').oninput = e => { ZF.q = e.target.value; const p = e.target.selectionStart; renderZavady(); const i = $('#zv-q'); i.focus(); try { i.setSelectionRange(p, p); } catch (x) {} };
     v.querySelectorAll('[data-zs]').forEach(b => b.onclick = () => { ZF.sort = b.dataset.zs; store.set('hyb-zsort4', ZF.sort); renderZavady(); });
     v.querySelectorAll('[data-zd]').forEach(b => b.onclick = () => zavadaDetail(b.dataset.zd));
-    v.querySelectorAll('[data-zkd]').forEach(b => b.onclick = () => openEditor(b.dataset.zkd));
+    v.querySelectorAll('[data-zkd]').forEach(b => b.onclick = () => admKol(b.dataset.zkd));   // 5.49: Administrace místo okna úkolu
     v.querySelectorAll('[data-zkm]').forEach(b => b.onclick = () => kolPoslat(b.dataset.zkm, b));
     // 4.93: klepnutí kamkoli na řádek zprávu otevře (jako tlačítko Detail)
     v.querySelectorAll('.zv-row[data-zv]').forEach(r => { r.classList.add('zv-klik'); r.onclick = e => { if (e.target.closest('a,button,input,select,textarea,label')) return; const b = r.querySelector('[data-zd],[data-zkd]'); if (b) b.click(); }; });
@@ -5902,27 +5930,304 @@ body.ig-on .scrim{z-index:70}body.ig-on .modal{z-index:71}.qp.hq.dock{z-index:60
       } catch (e) { b.disabled = false; b.textContent = '🖼 Ukázat všechny fotky ze zprávy (z formuláře PDF)'; toast('Formulář se nepodařilo načíst: ' + (e.message || e)); }
     };
   }
+  /* ---------- 5.49: Administrace (Luboš 9. 12.): každá zpráva, úkol z mobilu i položka ze Sběru dat se spravuje v jednom okně –
+     odeslat firmě (výběr firmy, kopie kolegům), špendlík do půdorysu, úprava textu i pomocí AI. Mobil jen sbírá data. ---------- */
+  const ADM_GEN = t => { const f = foldName(t || ''); return /sber/.test(f) ? 'sběru dat' : /vedomi/.test(f) ? 'zprávy na vědomí' : /^ukol/.test(f) ? 'úkolu' : /reklam/.test(f) ? 'reklamace' : /nedodel/.test(f) ? 'nedodělku'
+    : /dotaz/.test(f) ? 'dotazu' : /poskoz/.test(f) ? 'zprávy – poškození' : /kvalit/.test(f) ? 'zprávy – nekvalitní práce' : /neukliz|uklid/.test(f) ? 'zprávy – neuklizeno' : /bozp/.test(f) ? 'zprávy – BOZP' : 'zprávy'; };
+  const admTypKey = t => { const f = foldName(t || ''); if (!f) return 'jine'; const x = NZ_TYPY.find(y => foldName(y[1]) === f || foldName(y[2]) === f) || NZ_TYPY.find(y => f.includes(foldName(y[1]).split(' ')[0])); return x ? x[0] : 'jine'; };
+  const admFotkaUrl = (a, w) => typeof a === 'string' ? a : fotoId(a) ? 'https://lh3.googleusercontent.com/d/' + fotoId(a) + '=w' + (w || 400) : (a && a.thumb) || '';
+  // 5.49: stejné ikony jako v mobilu (Sběr dat) – bez emoji
+  function sbSvg(k, c) { const SBI = {
+    foto: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+    video: '<rect x="3" y="7" width="13" height="10" rx="2"/><path d="M16 10.5l5-2.5v8l-5-2.5"/>',
+    audio: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+    misto: '<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+    mobil: '<rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18h2"/>',
+    mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/>'};
+    return `<svg class="${c || 'ic'}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SBI[k] || SBI.foto}</svg>`; }
+  const SB_NAZEV = {foto: 'Fotka', video: 'Video', audio: 'Hlas', misto: 'Špendlík'};
+  let ADM = null;   // otevřené okno Administrace (stav formuláře)
+  function admStav(z, kol) {
+    const fot = kol ? (z.att || []).filter(a => a && !a.video) : (z.fotky && z.fotky.length ? z.fotky : z.foto ? [z.foto] : []);
+    const med = kol ? (z.att || []).filter(a => a && a.video).map(a => ({typ: 'video', id: a.id, url: a.url, name: a.name || ''})) : (z.media || []);
+    const t0 = kol ? z.tasks[0] : z, fk = zFirmaKey(kol ? (t0.supplier || '') : z.firma || ''), f = fk ? firmyList().find(x => zFirmaKey(x.firma) === fk) : null;
+    ADM = {typ: kol ? 'jine' : admTypKey(z.typ), text: kol ? (z.popis || '') : String(z.stav === 'sber' || z.stav === 'ulozeno' ? z.popis || z.text || '' : z.text || z.popis || ''), firma: f ? f.id : '',
+      end: addD(today, 7), mista: (Array.isArray(t0.mista) ? t0.mista : []).filter(Boolean).slice(), fotky: fot.filter(Boolean).slice(), media: med.filter(Boolean).slice(),
+      kopie: new Set(!kol && z.stav === 'ulozeno' ? z.kopieCeka || [] : []), ai: null, zmena: false, grab: () => {}};
+    return ADM;
+  }
+  function admBlok(A, o) {
+    const ro = RO(), firmy = firmyList(), f = firmy.find(x => x.id === A.firma), team = (D.project.team || []).filter(n => n && n !== me());
+    const velka = a => typeof a === 'string' ? '' : a.url || (fotoId(a) ? 'https://drive.google.com/file/d/' + fotoId(a) + '/view' : '');
+    return `<section class="adm-sec"><h4>Fotky a videa <small>${A.fotky.length + A.media.length || ''}</small></h4>
+      <div class="adm-gal">${A.fotky.map((a, i) => `<span class="adm-f">${velka(a) ? `<a href="${esc(velka(a))}" target="_blank" rel="noopener" title="Otevřít velkou">` : ''}<img src="${esc(admFotkaUrl(a, 400))}" alt="Fotka ${i + 1}" loading="lazy" class="adm-img" data-alt="${esc(typeof a === 'string' ? '' : a.thumb || '')}">${velka(a) ? '</a>' : ''}${ro ? '' : `<button type="button" data-afx="${i}" title="Odebrat ze zprávy">×</button>`}</span>`).join('')}
+        ${A.media.map((m, i) => `<span class="adm-m${m.typ === 'audio' ? ' aud' : ''}">${m.id ? `<iframe src="https://drive.google.com/file/d/${esc(m.id)}/preview" allow="autoplay" title="${m.typ === 'audio' ? 'Hlas' : 'Video'}"></iframe>` : ''}<small>${sbSvg(m.typ === 'audio' ? 'audio' : 'video', 'ic-s')} ${m.typ === 'audio' ? 'Hlas' : 'Video'}${m.url ? ` · <a href="${esc(m.url)}" target="_blank" rel="noopener">otevřít</a>` : ''}</small>${ro ? '' : `<button type="button" data-amx="${i}" title="Odebrat ze zprávy">×</button>`}</span>`).join('')}
+        ${ro ? '' : '<label class="btn adm-add">+ Fotka ze souboru<input type="file" id="adm-file" accept="image/*,application/pdf,.pdf" multiple hidden></label>'}</div></section>
+      <section class="adm-sec"><h4>Místo na půdorysu</h4>
+      <div class="adm-mista">${A.mista.map((m, i) => `<span class="adm-pin" data-ampv="${i}" title="Ukázat na půdorysu">${mistoMini(m, 220, 110, .14)}<b>${sbSvg('misto', 'ic-s')} ${esc(m.room || '?')}</b><small>${esc(m.fname || '')}</small>${ro ? '' : `<button type="button" data-amix="${i}" title="Odebrat místo">×</button>`}</span>`).join('')}
+        ${ro ? (A.mista.length ? '' : '<span class="hcap">Bez místa.</span>') : `<button type="button" class="btn adm-pinb" id="adm-pin">${sbSvg('misto', 'ic-s')} ${A.mista.length ? 'Přidat další špendlík' : 'Přidat špendlík do půdorysu'}</button>`}</div></section>
+      <section class="adm-sec"><h4>Text</h4>
+      <textarea id="adm-text" rows="7"${ro ? ' readonly' : ''} placeholder="Co se stalo, co je potřeba…">${esc(A.text)}</textarea>
+      ${ro ? '' : `<div class="adm-a"><button type="button" class="btn adm-ai" id="adm-ai" title="Claude text opraví a napíše odborně (i z ukrajinštiny)">✨ Přepsat odborně (AI)</button>${o.ulozit ? '<button type="button" class="btn" id="adm-uloz">Uložit změny</button>' : ''}<span class="hcap"># Nadpis · **tučně** · - odrážka</span></div>`}
+      ${A.ai ? `<div class="dai"><b>✨ Návrh od Clauda</b><div class="t${A.ai.ph ? ' ph' : ''}">${esc(A.ai.t)}</div>${A.ai.ph ? '' : '<div class="a"><button type="button" class="btn primary" id="adm-ai-ok">Použít návrh</button><button type="button" class="btn" id="adm-ai-x">Nechat můj text</button></div>'}</div>` : ''}</section>
+      ${ro ? '' : `<section class="adm-sec adm-firma"><h4>${sbSvg('mail', 'ic-s')} ${o.poslano ? 'Poslat firmě znovu nebo jiné firmě' : 'Odeslat firmě'}</h4>
+      ${o.poslano ? `<p class="hcap" style="margin:0">${esc(o.poslano)}</p>` : ''}
+      <div class="adm-g"><label>Firma<select id="adm-firma"><option value="">— vyberte firmu —</option>${firmy.map(x => `<option value="${esc(x.id)}"${A.firma === x.id ? ' selected' : ''}>${esc(x.firma)}${firmaEmaily(x).length ? '' : ' (bez e-mailu)'}</option>`).join('')}</select></label>
+        <label>Druh<select id="adm-typ">${NZ_TYPY.map(([k, l]) => `<option value="${k}"${A.typ === k ? ' selected' : ''}>${l}</option>`).join('')}</select></label>
+        <label>Odstranit nejpozději do<input type="date" id="adm-end" value="${esc(A.end)}"></label></div>
+      <div class="hcap">${f ? esc(firmaEmaily(f).length ? 'E-mail dostane: ' + firmaEmaily(f).join(', ') : 'Firma nemá e-mail – doplňte ho ve Firmy / osoby na projektu.') : 'Vyberte firmu ze seznamu. Novou firmu přidáte ve Firmy / osoby na projektu.'}</div>
+      <div class="hcap" style="margin-top:4px"><b>Kopie kolegům</b> (na vědomí, dostanou stejné PDF)</div>
+      <div class="nz-lide">${team.map(n => `<label class="nz-ch"><input type="checkbox" data-akk="${esc(n)}"${A.kopie.has(n) ? ' checked' : ''}> ${esc(n)}</label>`).join('')}</div>
+      <div class="adm-a"><button type="button" class="btn primary" id="adm-poslat">Odeslat firmě</button><button type="button" class="btn" id="adm-nahled">Náhled PDF</button>${o.jenUlozit ? '<button type="button" class="btn" id="adm-jen">Uložit bez odeslání</button>' : ''}</div>
+      <p class="hcap" style="margin:0">Firma dostane e-mail s formulářem PDF (text, fotky, výřez půdorysu se špendlíkem${A.media.length ? ', odkaz na video' : ''}) a odkaz, kterým odpoví. Zpráva se uloží do Zpráv.</p></section>`}`;
+  }
+  function admPrekresli(titul, html, napoj) {
+    const m = document.querySelector('#overlay .modal'); if (!m || !ADM) return;
+    ADM.grab(); const sc = m.scrollTop, b = m.querySelector(':scope > div'), h = m.querySelector(':scope > h3');
+    if (h) h.textContent = titul(); if (b) b.innerHTML = html(); napoj(); m.scrollTop = sc;
+  }
+  // půdorys nad oknem: Esc zavře jen půdorys, ne celé okno
+  async function admPlan(m, ro) {
+    const k = e => { if (e.key === 'Escape' && document.querySelector('.pv')) { e.stopImmediatePropagation(); e.preventDefault(); const x = document.querySelector('.pv [data-pv="x"]'); if (x) x.click(); } };
+    window.addEventListener('keydown', k, true);
+    try { return await planViewer(m, ro); } finally { window.removeEventListener('keydown', k, true); }
+  }
+  function admNapoj(A, prekresli, o) {
+    const ov = $('#overlay'), modal = ov.querySelector('.modal'); if (!modal) return;
+    modal.classList.add('adm-modal');
+    A.grab = () => { const t = $('#adm-text'); if (t) A.text = t.value; const e = $('#adm-end'); if (e && e.value) A.end = e.value; };
+    $('#scrim').onclick = null;   // kliknutím vedle se rozdělaná práce neztratí
+    // zavření (Zavřít i Esc) rozepsané změny uloží
+    const cb = $('#m-cancel'); if (cb && !cb.dataset.adm) { const zav = cb.onclick; cb.dataset.adm = 1; cb.onclick = async () => { A.grab(); if (A.zmena && o.uloz && !RO()) { try { await o.uloz(true); } catch (e) {} } zav(); }; }
+    if (!window.ADM_ESC) { window.ADM_ESC = true; window.addEventListener('keydown', e => { if (e.key !== 'Escape' || document.querySelector('.pv') || !document.querySelector('#overlay .adm-modal')) return; e.stopImmediatePropagation(); const c = $('#m-cancel'); if (c) c.click(); }, true); }
+    ov.querySelectorAll('img.adm-img').forEach(i => { const chyba = () => { if (i.dataset.alt && i.src !== i.dataset.alt) { i.src = i.dataset.alt; i.dataset.alt = ''; } else i.closest('.adm-f').classList.add('ph'); }; i.addEventListener('error', chyba); });
+    const zm = () => { A.zmena = true; };
+    ov.querySelectorAll('[data-afx]').forEach(b => b.onclick = e => { e.preventDefault(); A.grab(); A.fotky.splice(+b.dataset.afx, 1); zm(); prekresli(); });
+    ov.querySelectorAll('[data-amx]').forEach(b => b.onclick = () => { A.grab(); A.media.splice(+b.dataset.amx, 1); zm(); prekresli(); });
+    ov.querySelectorAll('[data-amix]').forEach(b => b.onclick = e => { e.stopPropagation(); A.grab(); A.mista.splice(+b.dataset.amix, 1); zm(); prekresli(); });
+    ov.querySelectorAll('[data-ampv]').forEach(b => b.onclick = async e => { if (e.target.closest('[data-amix]')) return; const i = +b.dataset.ampv, m = A.mista[i]; if (!m) return; A.grab();
+      const r = await admPlan(m, RO()); if (r && !RO()) { A.mista[i] = r; zm(); prekresli(); } });
+    const pin = $('#adm-pin'); if (pin) pin.onclick = async () => { A.grab(); const last = A.mista[A.mista.length - 1]; const r = await admPlan(last ? Object.assign({}, last, {x: -1, y: -1, room: ''}) : null, false); if (r) { A.mista.push(r); zm(); prekresli(); toast('Špendlík je v půdorysu. Výřez s ním dostane i firma v PDF.'); } };
+    const pridej = async files => { A.grab(); for (const f of files.slice(0, Math.max(0, 12 - A.fotky.length))) { try { if (/pdf/i.test(f.type) || /\.pdf$/i.test(f.name)) { if (!window.CXDok || !CXDok.pdfNaObrazek) throw 0; A.fotky.push(await CXDok.pdfNaObrazek(f, 1800)); } else if (/^image\//.test(f.type) || /\.(jpe?g|png|gif|webp|heic|bmp)$/i.test(f.name)) A.fotky.push(await nzShrink(f)); else continue; zm(); } catch (e) { toast('Soubor ' + f.name + ' se nepodařilo načíst.'); } } prekresli(); };
+    const fi = $('#adm-file'); if (fi) fi.onchange = () => pridej([...fi.files]);
+    ov.onpaste = e => { if (RO()) return; const fs = [...((e.clipboardData && e.clipboardData.files) || [])].filter(f => /^image\/|pdf/.test(f.type)); if (!fs.length) return; e.preventDefault(); pridej(fs); };
+    const tx = $('#adm-text'); if (tx) tx.oninput = () => { A.text = tx.value; zm(); };
+    const fs = $('#adm-firma'); if (fs) fs.onchange = () => { A.grab(); A.firma = fs.value; prekresli(); };
+    const ts = $('#adm-typ'); if (ts) ts.onchange = () => { A.grab(); A.typ = ts.value; A.typVybran = true; if (!o.pevnyTitul) prekresli(); };
+    ov.querySelectorAll('[data-akk]').forEach(c => c.onchange = () => { c.checked ? A.kopie.add(c.dataset.akk) : A.kopie.delete(c.dataset.akk); });
+    const ai = $('#adm-ai'); if (ai) ai.onclick = async () => {
+      A.grab(); const t = A.text.trim();
+      if (t.split(/\s+/).length < 3) { toast('Napište aspoň pár slov, pak text upravím.'); if (tx) tx.focus(); return; }
+      if (!SY) { toast('Úprava textu jde jen se zapnutou synchronizací (Data → Automatická synchronizace).'); return; }
+      A.ai = {t: 'Claude upravuje text…', ph: true}; prekresli();
+      zNvOff = false; delete ZNV[t.split('\n').map(l => l.replace(/[ \t]+/g, ' ').trim()).filter(Boolean).join('\n')];
+      const n = await zNavrhGet(t); if (ADM !== A) return;
+      A.ai = n ? {t: n} : {t: zNvOff ? 'Úprava teď nejde: na Googlu chybí klíč pro Clauda (CLAUDE_KLIC).' : 'Text už je v pořádku, nebo se úprava nepodařila. Zkuste to znovu.', ph: true}; prekresli();
+      if (A.ai.ph && !zNvOff) setTimeout(() => { if (ADM === A && A.ai && A.ai.ph) { A.ai = null; prekresli(); } }, 5000);
+    };
+    const aok = $('#adm-ai-ok'); if (aok) aok.onclick = () => { A.text = A.ai.t; A.ai = null; zm(); const t = $('#adm-text'); if (t) t.value = A.text; prekresli(); toast('Text je upravený. Můžete ho ještě opravit.'); };
+    const ax = $('#adm-ai-x'); if (ax) ax.onclick = () => { A.grab(); A.ai = null; prekresli(); };
+    const ul = $('#adm-uloz'); if (ul) ul.onclick = async () => { A.grab(); ul.disabled = true; try { await o.uloz(); A.zmena = false; } finally { ul.disabled = false; } };
+    const ps = $('#adm-poslat'); if (ps) ps.onclick = () => { A.grab(); o.poslat(false); };
+    const jn = $('#adm-jen'); if (jn) jn.onclick = () => { A.grab(); o.poslat(true); };
+    const nh = $('#adm-nahled'); if (nh) nh.onclick = async () => { A.grab(); nh.disabled = true; try { const x = await admSestav(A, {jen: true}); if (!x) return; const fm = await CXZprava.formular(x.o), u = URL.createObjectURL(fm.pdf); if (!window.open(u, '_blank')) download(x.o.cislo + '.pdf', fm.pdf, 'application/pdf'); } catch (e) { toast('Náhled se nepodařilo připravit.'); } finally { nh.disabled = false; } };
+    const vy = $('#adm-vyrad'); if (vy) vy.onclick = () => o.vyrad && o.vyrad();
+  }
+  // výřez půdorysu se špendlíkem jako obrázek pro PDF a e-mail firmě (stejně jako z mobilu)
+  async function admVyrez(m) {
+    try {
+      const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = PLAN_ROOT + m.img; });
+      const W = img.naturalWidth, H = img.naturalHeight, px = m.x * W, py = m.y * H, cw = Math.min(W, Math.round(W * .32)), ch = Math.min(H, Math.round(cw * .62));
+      const sx = Math.max(0, Math.min(W - cw, px - cw / 2)), sy = Math.max(0, Math.min(H - ch, py - ch / 2)), k = Math.min(1600 / cw, 3);
+      const c = document.createElement('canvas'); c.width = Math.round(cw * k); c.height = Math.round(ch * k); const g = c.getContext('2d');
+      g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, sx, sy, cw, ch, 0, 0, c.width, c.height);
+      const x = (px - sx) * k, y = (py - sy) * k, r = Math.max(14, c.width / 60);
+      g.fillStyle = '#e02424'; g.strokeStyle = '#fff'; g.lineWidth = r / 3.5; g.beginPath(); g.moveTo(x, y); g.arc(x, y - r * 1.9, r, Math.PI * .78, Math.PI * .22); g.closePath(); g.fill(); g.stroke();
+      g.fillStyle = '#fff'; g.beginPath(); g.arc(x, y - r * 1.9, r * .38, 0, 7); g.fill();
+      const t = [m.room ? 'místnost ' + m.room : '', m.fname || ''].filter(Boolean).join(' · ');
+      if (t) { g.font = `700 ${Math.round(r * 1.5)}px Arial`; const tw = g.measureText(t).width + r * 1.4; g.fillStyle = 'rgba(19,21,24,.88)'; g.fillRect(r * .6, r * .6, tw, r * 2.4); g.fillStyle = '#F4D23C'; g.fillText(t, r * 1.3, r * 2.35); }
+      return c.toDataURL('image/jpeg', .84);
+    } catch (e) { return ''; }
+  }
+  // údaje pro formulář firmě (stejný formulář jako Nová zpráva); null = něco chybí
+  async function admSestav(A, o) {
+    const media = A.media.filter(m => m && m.url), misto = A.mista.map(mistoTxt).join('; ');
+    const text = (A.text.trim() + (media.length ? '\n\n' + media.map(m => (m.typ === 'audio' ? 'Nahrávka' : 'Video') + ' ze stavby: ' + m.url).join('\n') : '')).trim();
+    if (!A.firma) { toast('Vyberte firmu, které zprávu poslat.'); const s = $('#adm-firma'); if (s) s.focus(); return null; }
+    const vyrezy = (await Promise.all(A.mista.map(admVyrez))).filter(Boolean);
+    const Q = {druh: 'firma', text, fotky: A.fotky.concat(vyrezy).slice(0, 12), firma: A.firma, typ: A.typ, misto, end: A.end, id: o.id || '', cislo: o.cislo || ''};
+    const x = nzSestav(o.jen, Q); if (!x) return null;
+    const m0 = A.mista[0];
+    x.extra = {mista: A.mista.length ? A.mista.slice() : null, patro: m0 ? m0.fname || '' : null, room: m0 ? m0.room || '' : null, media: A.media.length ? A.media.slice() : null, puvod: o.puvod || null, puvodBy: o.puvodBy || null, puvodKol: o.puvodKol || null};
+    x.Q = Q; return x;
+  }
+  let admBezi = false;
+  async function admOdeslat(A, o) {
+    if (RO()) { toast('Jen prohlížení: zprávy posílat nejde.'); return; }
+    if (!SY) { toast('Zprávu jde poslat jen s připojením ke Googlu (Data → Automatická synchronizace).'); return; }
+    if (!window.CXZprava) { toast('Chybí část programu pro PDF. Obnovte stránku (F5).'); return; }
+    if (admBezi) return; admBezi = true;
+    try {
+      const x = await admSestav(A, o); if (!x) return;
+      if (o.jen && o.kopieCeka) A.kopie = new Set([...A.kopie, ...o.kopieCeka]);
+      const N = {fotky: x.Q.fotky, misto: x.Q.misto, text: x.Q.text, kopie: new Set(A.kopie)};
+      if (o.po) o.po(x);
+      A.zmena = false; const c = $('#m-cancel'); if (c) c.click();
+      toast(o.jen ? 'Ukládám zprávu do Zpráv (nikam se neposílá)…' : 'Odesílám firmě na pozadí – můžete hned pracovat dál.', 6000);
+      bgOdeslat((o.jen ? 'Uložení zprávy pro ' : 'Zpráva pro ') + x.f.firma, krok => nzOdeslatBg(x, N, krok));
+    } finally { admBezi = false; }
+  }
+  // fotky přidané v okně (z počítače) se před uložením nahrají na Disk Google
+  async function admNahraj(fotky, pref) {
+    const den = today, out = [];
+    for (let i = 0; i < fotky.length; i++) {
+      const f = fotky[i]; if (typeof f !== 'string') { out.push(f); continue; }
+      if (!SY) throw new Error('Nové fotky jde uložit jen s připojením ke Googlu.');
+      const r = await call('POST', {key: SY.key, akce: 'foto', name: pref + '-' + Date.now().toString(36) + '-' + (i + 1) + '.jpg', mime: 'image/jpeg', den, data: f.split(',')[1]});
+      if (!r || !r.id) throw new Error((r && r.error) || 'Fotku se nepodařilo uložit na Disk.');
+      out.push({id: r.id, url: r.url, thumb: r.thumb || ''});
+    }
+    return out;
+  }
+  async function admUlozZ(id, A, tiche) {
+    if (RO()) return;
+    const r = (D.zavady || []).find(x => x && x.id === id); if (!r) return;
+    let fotky; try { fotky = await admNahraj(A.fotky, r.cislo || r.id); } catch (e) { toast(e.message || 'Fotky se nepodařilo uložit.'); return; }
+    A.fotky = fotky.slice();
+    const neposlano = r.stav === 'sber' || r.stav === 'ulozeno';
+    r.fotky = fotky; r.foto = fotky[0] || null; if (fotky.length < 2) delete r.fotky;
+    r.media = A.media.length ? A.media.slice() : undefined; if (!r.media) delete r.media;
+    if (A.mista.length) { r.mista = A.mista.slice(); r.patro = A.mista[0].fname || ''; r.room = A.mista[0].room || ''; } else { delete r.mista; if (neposlano) { r.patro = ''; r.room = r.room && !r.mista ? r.room : ''; } }
+    if (neposlano) { r.popis = A.text.trim(); if (r.stav === 'ulozeno') r.text = A.text.trim(); } else r.text = A.text.trim();
+    r.upravil = {at: new Date().toISOString(), by: me() || ''};
+    commit(); A.zmena = false; toast(tiche ? 'Změny jsou uložené.' : 'Uloženo.');
+  }
+  // 5.49: Administrace zprávy v kolektivu (úkol / Na vědomí z mobilu) – stejné okno; hlavně „Odeslat firmě“, když ji kolega poslal jen kolegům
+  function admKol(grp) {
+    let z = kolZpravy().find(x => x.grp === grp); if (!z) return;
+    const A = admStav(z, true), ro = RO();
+    const html = () => {
+      z = kolZpravy().find(x => x.grp === grp) || z;
+      const km = kolMail(z), kp = kolPdfUrl(z), zf = z.tasks.map(t => t.zFirma).find(Boolean), zr = zf && ZAV().find(x => x.id === zf.id);
+      return `<div class="zv-det adm">
+        <p style="margin:0" class="adm-hl"><span class="pill zv-typ ${zTypCls(z.typ)}">${esc(z.typ)}</span><span class="pill zv-st zv-kol">${KOL}</span>${zr ? `<span class="pill zv-st zv-${zStav(zr)}">Firma ${esc(zr.firma)}: ${esc(ZSTAV[zStav(zr)])}</span>` : ''}</p>
+        <p class="hcap" style="margin:0">${esc(zDatum(z))} ${esc(zCas(z))} · zapsal ${esc(z.by || '–')}${z.tasks[0].from === 'mobil' ? ' (z mobilu)' : ''} · komu: ${esc(z.komu.join(', ') || '–')}${z.end ? ' · splnit do ' + esc(fmtDY(z.end)) : ''}</p>
+        <p class="hcap" style="margin:0${km.bad ? ';color:var(--red)' : ''}">${esc(km.t)}</p>${kolReakce(z)}
+        ${zf ? `<p class="adm-ok">✓ Odesláno firmě <b>${esc(zf.firma)}</b> ${esc(zKdy(zf.at))}${zf.by ? ' (' + esc(zf.by) + ')' : ''}${zr ? ` – <a href="#" data-admz="${esc(zr.id)}">otevřít zprávu ${esc(zr.cislo || '')}</a>` : ''}</p>` : `<p class="adm-warn">Tahle zpráva šla jen kolegům, firmě neodešla. Níže v „Odeslat firmě“ ji firmě pošlete.</p>`}
+        ${admBlok(A, {poslano: zf ? 'Firmě už odešla – můžete ji poslat znovu nebo jiné firmě.' : '', ulozit: true})}
+        <div class="zv-a" style="justify-content:flex-start">${kp ? `<a class="btn" href="${esc(kp)}" target="_blank" rel="noopener">PDF</a>` : ''}<button type="button" class="btn" id="adm-ukol">Otevřít ${z.info ? 'záznam' : 'úkol'}</button>${ro ? '' : `<button type="button" class="btn" id="adm-kolznovu">${z.zprava && z.zprava.sent ? 'Poslat kolegům znovu' : 'Poslat kolegům e-mailem s PDF'}</button>`}</div></div>`;
+    };
+    const titul = () => `Administrace ${ADM_GEN(z.typ)}`;
+    confirmModal(titul(), html(), '');
+    document.querySelector('#overlay .modal').classList.add('wide');
+    const prekresli = () => admPrekresli(titul, html, napoj);
+    function napoj() {
+      admNapoj(A, prekresli, {
+        pevnyTitul: true,
+        uloz: async () => {
+          let fotky; try { fotky = await admNahraj(A.fotky, 'kol-' + grp); } catch (e) { toast(e.message || 'Fotky se nepodařilo uložit.'); return; }
+          A.fotky = fotky.slice(); const att = fotky.concat(A.media.map(m => ({video: true, id: m.id, url: m.url, name: m.name || ''}))), now = new Date().toISOString(), txt = A.text.trim();
+          D.tasks.forEach(t => { if (t.grp !== grp) return; if (txt) t.title = txt; t.att = att; if (A.mista.length) t.mista = A.mista.slice(); else delete t.mista; t.updatedAt = now; t.updatedBy = me(); });
+          commit(); A.zmena = false; toast('Uloženo.');
+        },
+        poslat: jen => admOdeslat(A, {jen, puvodKol: grp, puvodBy: z.by || '',
+          po: x => { if (jen) return; const at = new Date().toISOString(); D.tasks.forEach(t => { if (t.grp === grp) t.zFirma = {id: x.id, firma: x.f.firma, at, by: me() || ''}; }); commit(); }})
+      });
+      const uk = $('#adm-ukol'); if (uk) uk.onclick = () => { const c = $('#m-cancel'); if (c) c.click(); setTimeout(() => openEditor(z.tasks[0].id), 60); };
+      const kz = $('#adm-kolznovu'); if (kz) kz.onclick = () => kolPoslat(grp, kz);
+      const oz = document.querySelector('#overlay [data-admz]'); if (oz) oz.onclick = e => { e.preventDefault(); const id = oz.dataset.admz, c = $('#m-cancel'); if (c) c.click(); setTimeout(() => zavadaDetail(id), 60); };
+    }
+    napoj();
+  }
+  /* ---------- 5.49: Administrace z mobilního zařízení – položky ze Sběru dat v mobilu (fotky, videa, nahrávky) k roztřídění ---------- */
+  const SB = {kdo: store.get('hyb-sb-kdo') || 'moje', vyb: new Set(), vyrazene: false};
+  const sberMoje = () => { const m = foldName(me() || ''); return SBER().filter(z => m && foldName(z.by || '') === m); };
+  const sberPocet = () => (sberMoje().length || SBER().length);
+  function renderSber() {
+    const v = $('#view'), m = foldName(me() || ''), vse = SBER(), moje = vse.filter(z => m && foldName(z.by || '') === m);
+    const kdo = SB.kdo === 'moje' && moje.length ? 'moje' : SB.kdo === 'moje' && !moje.length ? 'vse' : SB.kdo;
+    const rows = (kdo === 'moje' ? moje : vse).slice().sort((a, b) => String(b.at || '').localeCompare(String(a.at || '')));
+    const vyr = (D.zavady || []).filter(z => z && z.stav === 'vyrazeno' && z.sber);
+    SB.vyb = new Set([...SB.vyb].filter(id => rows.some(z => z.id === id)));
+    const ro = RO(), n = SB.vyb.size;
+    const dlazdice = z => { const f = z.foto || (z.fotky || [])[0], md = z.media || [], nf = (z.fotky || (z.foto ? [z.foto] : [])).length;
+      return `<div class="sb-t${SB.vyb.has(z.id) ? ' on' : ''}" data-sb="${esc(z.id)}">
+        ${ro ? '' : `<label class="sb-c" title="Vybrat"><input type="checkbox" data-sbc="${esc(z.id)}"${SB.vyb.has(z.id) ? ' checked' : ''}></label>`}
+        <div class="sb-img">${f ? `<img src="${esc(admFotkaUrl(f, 400))}" alt="" loading="lazy" data-alt="${esc(f.thumb || '')}" onerror="if(this.dataset.alt&&this.src!==this.dataset.alt){this.src=this.dataset.alt;this.dataset.alt=''}else{this.remove()}">` : ''}${md.length && !f ? sbSvg(md[0].typ === 'audio' ? 'audio' : 'video', 'sb-ico') : !f ? sbSvg(z.sber === 'misto' ? 'misto' : 'foto', 'sb-ico') : ''}${md.some(x => x.typ !== 'audio') && f ? '<span class="sb-play">▶</span>' : ''}</div>
+        <div class="sb-i"><b>${esc(zCas(z))}</b>${[[z.sber || 'foto', nf > 1 ? nf + ' fotek' : SB_NAZEV[z.sber] || 'Fotka'], md.length && z.sber !== 'video' && z.sber !== 'audio' ? [md[0].typ === 'audio' ? 'audio' : 'video', SB_NAZEV[md[0].typ === 'audio' ? 'audio' : 'video']] : null, z.mista && z.mista.length && z.sber !== 'misto' ? ['misto', z.mista[0].room || 'Špendlík'] : z.sber === 'misto' && z.mista && z.mista[0] ? ['misto', z.mista[0].room || ''] : null].filter(x => x && x[1]).map(t => `<small>${sbSvg(t[0], 'ic-s')} ${esc(t[1])}</small>`).join('')}</div>
+        ${z.popis ? `<p>${esc(z.popis.length > 120 ? z.popis.slice(0, 120) + '…' : z.popis)}</p>` : ''}
+        <button type="button" class="btn sb-adm" data-sbo="${esc(z.id)}">Administrace</button></div>`; };
+    let html = `<div class="sl sb"><div class="sl-top">
+      <div class="seg" role="group" aria-label="Čí data"><button type="button" data-sbk="moje" aria-pressed="${kdo === 'moje'}"${moje.length ? '' : ' disabled'}>Moje<span class="cnt">${moje.length}</span></button><button type="button" data-sbk="vse" aria-pressed="${kdo === 'vse'}">Všech<span class="cnt">${vse.length}</span></button></div>
+      <span class="sp"></span>
+      ${ro ? '' : `<button type="button" class="btn" id="sb-all">${rows.length && n === rows.length ? 'Zrušit výběr' : 'Vybrat vše'}</button><button type="button" class="btn primary" id="sb-merge"${n > 1 ? '' : ' disabled'} title="Víc fotek jednoho problému spojí do jedné zprávy">Sloučit vybrané (${n}) do jedné zprávy</button><button type="button" class="btn" id="sb-vyrad"${n ? '' : ' disabled'}>Vyřadit vybrané</button>`}</div>
+      <p class="hcap sb-nav">Tady jsou fotky, videa, hlas a špendlíky ze <b>Sběru dat</b> v mobilu. Klikněte na položku – v okně Administrace z ní uděláte zprávu pro firmu (špendlík, text i s AI, kopie kolegům), úkol nebo ji vyřadíte. Víc fotek jednoho problému nejdřív zaškrtněte a dejte <b>Sloučit</b>.</p>`;
+    if (!rows.length) html += `<div class="empty"><strong>Nic k roztřídění.</strong>V mobilu dole klepněte na <b>Sběr dat</b>, foťte, natáčejte a nahrávejte. Na konci klepněte <b>Ukončit a poslat mně</b> – všechno se objeví tady.</div>`;
+    else {
+      const davky = new Map(); rows.forEach(z => { const k = (z.davka || String(z.at || '').slice(0, 10)) + '|' + (z.by || ''); if (!davky.has(k)) davky.set(k, []); davky.get(k).push(z); });
+      davky.forEach((a, k) => { const d = zDt(a[a.length - 1]), d2 = zDt(a[0]);
+        html += `<div class="sl-h sb-h"><span>${d ? esc(d.toLocaleDateString('cs-CZ', {weekday: 'short', day: 'numeric', month: 'numeric'})) : ''} · ${esc(zCas(a[a.length - 1]))}${d2 && a.length > 1 ? '–' + esc(zCas(a[0])) : ''} · ${esc(a[0].by || '–')} · ${a.length} ${a.length === 1 ? 'položka' : a.length < 5 ? 'položky' : 'položek'}</span>${ro ? '' : `<button type="button" class="btn" data-sbd="${esc(k)}">Vybrat celou dávku</button>`}</div>
+          <div class="sb-grid">${a.map(dlazdice).join('')}</div>`; });
+    }
+    if (vyr.length) {
+      html += `<div class="sl-h sb-h"><button type="button" class="btn" id="sb-vyrt">${SB.vyrazene ? '▾' : '▸'} Vyřazené (${vyr.length})</button></div>`;
+      if (SB.vyrazene) html += `<div class="sb-grid vyr">${vyr.slice(0, 120).map(z => `<div class="sb-t"><div class="sb-img">${z.foto ? `<img src="${esc(admFotkaUrl(z.foto, 300))}" alt="" loading="lazy" onerror="this.remove()">` : sbSvg((z.media || [])[0] && z.media[0].typ === 'audio' ? 'audio' : 'video', 'sb-ico')}</div><div class="sb-i"><b>${esc(zDatum(z))} ${esc(zCas(z))}</b><small>${esc(z.by || '')}</small></div>${ro ? '' : `<button type="button" class="btn" data-sbv="${esc(z.id)}">Vrátit k roztřídění</button>`}</div>`).join('')}</div>`;
+    }
+    v.innerHTML = html + '</div>';
+    v.querySelectorAll('[data-sbk]').forEach(b => b.onclick = () => { SB.kdo = b.dataset.sbk; store.set('hyb-sb-kdo', SB.kdo); SB.vyb.clear(); renderSber(); });
+    v.querySelectorAll('[data-sbc]').forEach(c => c.onchange = () => { c.checked ? SB.vyb.add(c.dataset.sbc) : SB.vyb.delete(c.dataset.sbc); renderSber(); });
+    v.querySelectorAll('[data-sbo]').forEach(b => b.onclick = () => zavadaDetail(b.dataset.sbo));
+    v.querySelectorAll('.sb-t[data-sb]').forEach(t => t.onclick = e => { if (e.target.closest('a,button,input,label')) return; zavadaDetail(t.dataset.sb); });
+    v.querySelectorAll('[data-sbd]').forEach(b => b.onclick = () => { rows.filter(z => (z.davka || String(z.at || '').slice(0, 10)) + '|' + (z.by || '') === b.dataset.sbd).forEach(z => SB.vyb.add(z.id)); renderSber(); });
+    v.querySelectorAll('[data-sbv]').forEach(b => b.onclick = () => { const r = (D.zavady || []).find(x => x.id === b.dataset.sbv); if (r) { r.stav = 'sber'; delete r.vyrazeno; commit(); toast('Vráceno k roztřídění.'); } });
+    const vt = $('#sb-vyrt'); if (vt) vt.onclick = () => { SB.vyrazene = !SB.vyrazene; renderSber(); };
+    const al = $('#sb-all'); if (al) al.onclick = () => { SB.vyb = n === rows.length ? new Set() : new Set(rows.map(z => z.id)); renderSber(); };
+    const vy = $('#sb-vyrad'); if (vy) vy.onclick = () => {
+      if (!vy.dataset.arm) { vy.dataset.arm = 1; vy.textContent = `Opravdu vyřadit ${n}?`; vy.classList.add('danger'); return; }
+      const at = new Date().toISOString(); (D.zavady || []).forEach(z => { if (SB.vyb.has(z.id) && z.stav === 'sber') { z.stav = 'vyrazeno'; z.vyrazeno = {at, by: me() || ''}; } });
+      SB.vyb.clear(); commit(); toast('Vyřazeno. Najdete to dole ve Vyřazených, kdyby bylo potřeba vrátit.');
+    };
+    const mg = $('#sb-merge'); if (mg) mg.onclick = () => {
+      const a = rows.filter(z => SB.vyb.has(z.id)).sort((x, y) => String(x.at || '').localeCompare(String(y.at || ''))); if (a.length < 2) return;
+      const h = a[0], fot = [], med = [], txt = [], mista = [];
+      a.forEach(z => { fot.push(...(z.fotky && z.fotky.length ? z.fotky : z.foto ? [z.foto] : [])); med.push(...(z.media || [])); if (z.popis) txt.push(z.popis); mista.push(...(z.mista || [])); });
+      h.fotky = fot.filter(Boolean); h.foto = h.fotky[0] || null; if (h.fotky.length < 2) delete h.fotky; if (med.length) h.media = med; h.popis = txt.join('\n'); if (mista.length) h.mista = mista;
+      a.slice(1).forEach(z => { z.stav = 'slouceno'; z.doZpravy = h.id; });
+      SB.vyb.clear(); commit(); toast(`Sloučeno do jedné položky (${a.length}). Otevírám Administraci.`); setTimeout(() => zavadaDetail(h.id), 80);
+    };
+  }
+  // 5.49: okno zprávy = Administrace (zprávy, reklamace, dotazu, sběru dat…): odeslat firmě, kopie kolegům, špendlík, text i s AI
   function zavadaDetail(id) {
-    const z = ZAV().find(x => x.id === id); if (!z) return;
-    const th = zThumb(z), pdf = zPdfUrl(z), st = zStav(z), ro = RO(), odk = zOdkaz(z);
+    let z = (D.zavady || []).find(x => x && x.id === id); if (!z) return;
+    const A = admStav(z), ro = RO(), sber = z.stav === 'sber';
+    const html = () => {
+    z = (D.zavady || []).find(x => x && x.id === id) || z;
+    const th = zThumb(z), pdf = zPdfUrl(z), st = sber ? 'sber' : zStav(z), odk = zOdkaz(z), poslano = !sber && st !== 'ulozeno';
     const hist = (z.odpovedi || []).map(o => `<div class="zv-o ${o.nase ? 'n' : 'f'}"><div><b>${esc(ZCO[o.stav] || o.stav)}</b> · ${esc(o.jmeno || '')}${o.nase ? ' (stavba)' : ' (firma)'} · ${esc(zKdy(o.at))}${o.termin ? ' · oprava do ' + esc(fmtDY(o.termin)) : ''}</div>
       ${o.text ? `<p>${esc(o.text)}</p>` : ''}${(o.fotky || []).length ? `<div class="zv-of">${o.fotky.map(f => `<a href="${esc(f.url)}" target="_blank" rel="noopener"><img src="${esc(f.thumb || f.url)}" alt="Fotka od firmy" onerror="this.remove()"></a>`).join('')}</div>` : ''}</div>`).join('');
-    confirmModal(`${z.typ || 'Zpráva'}${z.cislo ? ' · ' + z.cislo : ''}`, `<div class="zv-det">
-      <p style="margin:0"><span class="pill zv-st zv-${st}">${ZSTAV[st]}</span></p>
-      ${zFotkyHtml(z, th)}
-      <p class="hcap" style="margin:0">${esc(zDatum(z))} ${esc(zCas(z))} · poslal ${esc(z.by || '–')}${zVia(z) ? ' · poslané ' + esc(zVia(z)) : ''}</p>
-      <p style="margin:0"><b>${esc(z.firma || 'Bez firmy')}</b>${zKomu(z) ? ' · ' + esc(zKomu(z)) : ''}${z.email ? '<br>' + esc(z.email) : ''}${zMisto(z) ? '<br>' + esc(zMisto(z)) : ''}${(z.kopie || []).length ? '<br>Na vědomí: ' + esc(z.kopie.join(', ')) : ''}</p>
-      ${z.text ? `<div class="zv-txt" style="white-space:normal">${CXZprava.richHtml(z.text)}</div>` : ''}
-      ${st === 'ulozeno' && !ro ? `<div class="zv-a" style="justify-content:flex-start"><button type="button" class="btn primary" id="zv-poslat">✉ Odeslat firmě</button><span class="hcap">Zpráva je zatím jen uložená. Firma ji dostane e-mailem i s PDF až po kliknutí. Kolegům zaškrtnutým níže v „Poslat kopii kolegům“ odejde zároveň kopie.</span></div>` : ''}
-      <div class="zv-a" style="justify-content:flex-start">${pdf ? `<a class="btn" href="${esc(pdf)}" target="_blank" rel="noopener">Formulář PDF</a>` : ''}${odk ? '<button type="button" class="btn" id="zv-odkaz">Kopírovat odkaz pro firmu</button>' : ''}${ro ? '' : '<button type="button" class="btn" id="zv-fwd">↪ Přeposlat dál</button><button type="button" class="btn" id="zv-ukol">✚ Udělat z toho úkol</button>'}</div>
-      ${ro || !z.firma ? '' : `<h4 class="zv-h4">Poslat kopii kolegům (na vědomí)</h4>
-      <div class="nz-lide">${(D.project.team || []).filter(n => n && n !== me()).map(n => `<label class="nz-ch"><input type="checkbox" data-zkk="${esc(n)}"${st === 'ulozeno' && (z.kopieCeka || []).includes(n) ? ' checked' : ''}> ${esc(n)}${(z.kopie || []).includes(n) ? ' ✓' : ''}</label>`).join('')}</div>
+    return `<div class="zv-det adm">
+      <p style="margin:0" class="adm-hl"><span class="pill zv-typ ${zTypCls(z.typ)}">${esc(sber ? 'Sběr dat z mobilu' : z.typ || 'Zpráva')}</span><span class="pill zv-st zv-${st}">${sber ? 'K roztřídění' : ZSTAV[st]}</span>${z.cislo && !sber ? `<span class="zv-c">${esc(z.cislo)}</span>` : ''}</p>
+      <p class="hcap" style="margin:0">${esc(zDatum(z))} ${esc(zCas(z))} · ${sber ? 'nasbíral' : poslano ? 'poslal' : 'zapsal'} ${esc(z.by || '–')}${z.z === 'mobil' || z.sber ? ' (z mobilu)' : ''}${zVia(z) ? ' · poslané ' + esc(zVia(z)) : ''}${z.puvodBy && z.puvodBy !== z.by ? ' · původně zapsal ' + esc(z.puvodBy) : ''}</p>
+      ${poslano ? `<p style="margin:0"><b>${esc(z.firma || 'Bez firmy')}</b>${zKomu(z) ? ' · ' + esc(zKomu(z)) : ''}${z.email ? '<br>' + esc(z.email) : ''}${zMisto(z) ? '<br>' + esc(zMisto(z)) : ''}${(z.kopie || []).length ? '<br>Na vědomí: ' + esc(z.kopie.join(', ')) : ''}</p>` : ''}
+      ${poslano && z.text ? `<details class="adm-sent"><summary>Text, který firma dostala</summary><div class="zv-txt" style="white-space:normal">${CXZprava.richHtml(z.text)}</div></details>` : ''}
+      ${z.pdf && z.pdf.id && (z.fotky || []).length < 2 ? '<div id="zv-pdff"><button type="button" class="btn" id="zv-pdfb">🖼 Ukázat všechny fotky ze zprávy (z formuláře PDF)</button></div>' : ''}
+      ${admBlok(A, {poslano: poslano ? `Firma ${z.firma || ''} už zprávu dostala${z.odeslanoAt || z.at ? ' (' + zKdy(z.odeslanoAt || z.at) + ')' : ''}. Tady ji můžete poslat znovu nebo jiné firmě – odejde jako nová zpráva.` : '', jenUlozit: !poslano, ulozit: true})}
+      <div class="zv-a" style="justify-content:flex-start">${pdf ? `<a class="btn" href="${esc(pdf)}" target="_blank" rel="noopener">Formulář PDF</a>` : ''}${odk ? '<button type="button" class="btn" id="zv-odkaz">Kopírovat odkaz pro firmu</button>' : ''}${ro || sber ? '' : '<button type="button" class="btn" id="zv-fwd">↪ Přeposlat kolegům</button><button type="button" class="btn" id="zv-ukol">✚ Udělat z toho úkol</button>'}</div>
+      ${sber && !ro ? '<div class="zv-a" style="justify-content:flex-start"><button type="button" class="btn" id="zv-fwd">↪ Poslat kolegům (v kolektivu)</button><button type="button" class="btn" id="zv-ukol">✚ Udělat z toho úkol</button><button type="button" class="btn" id="adm-vyrad">Vyřadit (nepotřebuji)</button></div>' : ''}
+      ${ro || !z.firma || !poslano ? '' : `<h4 class="zv-h4">Poslat kopii kolegům (na vědomí)</h4>
+      <div class="nz-lide">${(D.project.team || []).filter(n => n && n !== me()).map(n => `<label class="nz-ch"><input type="checkbox" data-zkk="${esc(n)}"> ${esc(n)}${(z.kopie || []).includes(n) ? ' ✓' : ''}</label>`).join('')}</div>
       <div class="zv-a" style="justify-content:flex-start"><button type="button" class="btn" id="zv-kopie">Poslat kopii vybraným</button><span class="hcap">Každý dostane zvlášť e-mail od Constructa s textem zprávy a odkazem na PDF, které dostala firma. Firmě se nic neposílá. ✓ = kopii už dostal.</span></div>`}
-      <h4 class="zv-h4">Odpovědi</h4>
+      ${poslano ? `<h4 class="zv-h4">Odpovědi</h4>
       ${hist ? `<div class="zv-hist">${hist}</div>` : `<p class="hcap" style="margin:0">${st === 'ulozeno' ? 'Zpráva zatím nikam neodešla.' : odk ? 'Firma zatím neodpověděla. Odpoví přes odkaz v e-mailu, který dostala.' : 'Tahle zpráva odešla dřív, než šlo odpovídat přes odkaz.'}</p>`}
       ${ro ? '' : `<div class="zv-uz"><label for="zv-pozn">${st === 'uzavreno' ? 'Proč znovu otevřít' : 'Poznámka (u Vrátit firmě povinná, firma ji uvidí)'}</label><textarea id="zv-pozn" placeholder="${st === 'uzavreno' ? 'např. vada se znovu objevila' : 'např. zkontrolováno na stavbě 4. 11., v pořádku / spáry stále nejsou přetmelené'}"></textarea>
-        <div class="zv-a" style="justify-content:flex-start">${st === 'uzavreno' ? '<button type="button" class="btn" id="zv-vrat">Znovu otevřít a vrátit firmě</button>' : '<button type="button" class="btn primary" id="zv-zav">✓ Zkontrolováno – uzavřít</button><button type="button" class="btn" id="zv-vrat">Vrátit firmě k opravě</button>'}</div></div>`}</div>`, '');
+        <div class="zv-a" style="justify-content:flex-start">${st === 'uzavreno' ? '<button type="button" class="btn" id="zv-vrat">Znovu otevřít a vrátit firmě</button>' : '<button type="button" class="btn primary" id="zv-zav">✓ Zkontrolováno – uzavřít</button><button type="button" class="btn" id="zv-vrat">Vrátit firmě k opravě</button>'}</div></div>`}` : ''}</div>`;
+    };
+    const titul = () => `Administrace ${ADM_GEN(sber && !A.typVybran ? 'sber' : (NZ_TYPY.find(x => x[0] === A.typ) || [])[1] || z.typ)}${z.cislo && !sber ? ' · ' + z.cislo : ''}`;
+    confirmModal(titul(), html(), '');
     document.querySelector('#overlay .modal').classList.add('wide');
+    const prekresli = () => admPrekresli(titul, html, napoj);
+    function napoj() {
+    const odk = zOdkaz(z), st = sber ? 'sber' : zStav(z), poslano = !sber && st !== 'ulozeno';
     const zavri = () => { const c = $('#m-cancel'); if (c) c.click(); };
     const zapis = (stav, text) => {
       const r = ZAV().find(x => x.id === id); if (!r) return null;
@@ -5930,6 +6235,12 @@ body.ig-on .scrim{z-index:70}body.ig-on .modal{z-index:71}.qp.hq.dock{z-index:60
       r.odpovedi = (r.odpovedi || []).concat([o]); r.stav = stav; commit(); return r;
     };
     zFotkyNapoj(z);
+    admNapoj(A, prekresli, {
+      uloz: () => admUlozZ(id, A),
+      poslat: jen => admOdeslat(A, {id: poslano ? null : id, cislo: poslano ? '' : z.cislo || '', puvod: poslano ? id : '', puvodBy: z.puvodBy || z.by || '', jen,
+        kopieCeka: st === 'ulozeno' ? z.kopieCeka : null}),
+      vyrad: () => { const r = (D.zavady || []).find(x => x.id === id); if (r) { r.stav = 'vyrazeno'; r.vyrazeno = {at: new Date().toISOString(), by: me() || ''}; commit(); } zavri(); toast('Vyřazeno. Najdete to dole v Administraci z mobilního zařízení → Vyřazené.'); }
+    });
     const zp = $('#zv-poslat'); if (zp) zp.onclick = () => {   // 5.45: odeslat dříve uloženou zprávu
       const r = ZAV().find(x => x.id === id), f = firmyList().find(x => x.firma === (r && r.firma));
       if (!r || !r.zo) { toast('U této zprávy chybí údaje pro odeslání.'); return; }
@@ -5953,13 +6264,16 @@ body.ig-on .scrim{z-index:70}body.ig-on .modal{z-index:71}.qp.hq.dock{z-index:60
     };
     const fw = $('#zv-fwd'); if (fw) fw.onclick = () => {   // 4.93: otevře Novou zprávu s textem této zprávy a odkazem na PDF
       zavri(); const p = zPdfUrl(z);
+      if (sber) { A.grab(); Object.assign(NZ, {druh: 'kol', info: true, to: new Set(), firma: '', misto: A.mista.map(mistoTxt).join('; '), text: (A.text + (A.media.length ? '\n\n' + A.media.map(m => (m.typ === 'audio' ? 'Nahrávka: ' : 'Video: ') + m.url).join('\n') : '')).trim(), fotky: A.fotky.slice(0, 12), poSber: z.id}); setTimeout(novaZprava, 60); return; }
       Object.assign(NZ, {druh: 'kol', info: true, to: new Set(), firma: '', misto: zMisto(z) || '', text: `Přeposílám zprávu ${z.cislo || ''} (${z.firma || 'bez firmy'}, poslal ${z.by || '–'} ${zDatum(z)}):\n\n${(z.text || zPopis(z) || '').trim()}${p ? '\n\nFormulář PDF: ' + p : ''}`, fotky: []});
       setTimeout(novaZprava, 60);
     };
     const uk = $('#zv-ukol'); if (uk) uk.onclick = () => {   // 4.93: úkol se stejným textem, fotkami a firmou; otevře se hned k doplnění (komu, termín)
       const now = new Date().toISOString(), id = uid(), fotky = (z.fotky && z.fotky.length ? z.fotky : z.foto ? [z.foto] : []).filter(x => x && x.id).map(x => ({id: x.id, url: x.url, thumb: x.thumb}));
-      D.tasks.push({id, kind: 'simple', title: `${z.predmet || z.typ || 'Zpráva'}${z.cislo ? ' (' + z.cislo + ')' : ''}`, owner: me() || 'Bez přiřazení', team: [], start: today, end: addD(today, 7), done: 0, status: 'todo',
-        note: (z.text || zPopis(z) || '').trim(), obj: '', supplier: z.firma || '', hmg: [], att: fotky, zprava0: z.id, createdAt: now, createdBy: me(), updatedAt: now, updatedBy: me()});
+      if (sber) A.grab();
+      D.tasks.push({id, kind: 'simple', title: sber ? (A.text.trim().split('\n')[0].slice(0, 120) || 'Ze sběru dat') : `${z.predmet || z.typ || 'Zpráva'}${z.cislo ? ' (' + z.cislo + ')' : ''}`, owner: me() || 'Bez přiřazení', team: [], start: today, end: addD(today, 7), done: 0, status: 'todo',
+        note: sber ? (A.text + (A.media.length ? '\n\n' + A.media.map(m => (m.typ === 'audio' ? 'Nahrávka: ' : 'Video: ') + m.url).join('\n') : '')).trim() : (z.text || zPopis(z) || '').trim(), mista: sber && A.mista.length ? A.mista : undefined, obj: '', supplier: z.firma || '', hmg: [], att: fotky, zprava0: z.id, createdAt: now, createdBy: me(), updatedAt: now, updatedBy: me()});
+      if (sber) { const r = (D.zavady || []).find(x => x.id === z.id); if (r) { r.stav = 'roztrideno'; r.doUkolu = id; } }
       commit(); zavri(); setTimeout(() => { openEditor(id); toast('Úkol je založený. Doplňte, kdo ho udělá a do kdy.'); }, 60);
     };
     const ob = $('#zv-odkaz'); if (ob) ob.onclick = async () => { try { await navigator.clipboard.writeText(odk); toast('Odkaz je zkopírovaný. Můžete ho firmě poslat třeba WhatsAppem.'); } catch (e) { prompt('Odkaz pro firmu:', odk); } };
@@ -5981,6 +6295,8 @@ body.ig-on .scrim{z-index:70}body.ig-on .modal{z-index:71}.qp.hq.dock{z-index:60
         toast(res && res.ok ? `Vráceno a odesláno firmě ${r.firma} na ${r.email}.` : 'Vráceno, ale e-mail firmě se nepodařilo odeslat: ' + ((res && res.error) || 'neznámá chyba'), 6000);
       } catch (e) { toast('Vráceno, ale e-mail firmě se nepodařilo odeslat.'); }
     };
+    }
+    napoj();
   }
   /* ---------- 4.23 záložka Odeslané zprávy: archiv formulářů PDF, které odešly firmám (stejná data jako Zprávy pro firmy, D.zavady) ---------- */
   const OD = {firma: '', osoba: '', q: '', stare: false};
@@ -9876,7 +10192,7 @@ ${[cxVystup, cxSekce, ranniData, ranniTelo, ranniPdfHtml, ranniMail].map(f => f.
   const setView = v => { if (v === 'odeslane') { v = 'zavady'; ZF.co = 'odeslane'; store.set('hyb-zco', 'odeslane'); } if (v === 'list' && S.view !== 'list') S.ukSrc = 'all'; S.view = v; store.set('hyb-view', v); render();
     const sec = $('#view-title').closest('section'), r = sec.getBoundingClientRect();
     if (r.top > innerHeight * .55 || r.top < 0) window.scrollTo({top: scrollY + r.top - (innerWidth > 900 ? 0 : $('.side').offsetHeight) - 8, behavior: 'smooth'}); };
-  ['list','diary','hmg','zavady','odeslane','pred','firmy','kal','dok','rozp','doch','detail','lide'].forEach(k => $('#v-' + k).onclick = () => setView(k));
+  ['list','diary','hmg','zavady','odeslane','pred','firmy','kal','dok','rozp','doch','detail','lide','sber'].forEach(k => $('#v-' + k).onclick = () => setView(k));
   $('#nav-sprava').onclick = () => { const o = $('#nav-sprava').getAttribute('aria-expanded') !== 'true'; store.set('hyb-nav-sprava', o ? '1' : '0'); if (o && !['detail', 'lide'].includes(S.view)) setView('detail'); else render(); };
   zavadyGo = (o) => { Object.assign(ZF, o || {}); setView('zavady'); };
   firmyGo = () => setView('firmy');
