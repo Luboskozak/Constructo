@@ -231,13 +231,54 @@ ${pdf ? '' : `<tr><td style="padding:12px 30px 26px;${F}"><a href="${e(o.web)}" 
     await postS(conn, sidOf(it), {tasks: tk});
   }
 
+  // mobil 1.47: Sběr dat – fotky, videa a nahrávky leží v telefonu (IndexedDB jako soubory, ne v paměti) a odcházejí po jednom na pozadí.
+  // Velké video jde po dílech (5 MB) přes Dokumentaci skriptu; po výpadku signálu se pokračuje od posledního dílu. Pak záznam „k roztřídění“ do Zpráv (stav sber).
+  const KUS = 5 * 1024 * 1024;
+  async function b64(blob) {
+    const u8 = new Uint8Array(await blob.arrayBuffer()); let s = '';
+    for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000));
+    return btoa(s);
+  }
+  const blobOf = (x, mime) => x instanceof Blob ? x : x ? new Blob([x], {type: mime || 'application/octet-stream'}) : null;
+  async function sberOdeslat(conn, it) {
+    const den = it.day || it.at.slice(0, 10), ok = r => { if (!r || r.error) throw new Error(errTxt((r && r.error) || 'Google neodpověděl.')); return r; };
+    if (!it.foto && (it.typ === 'foto' ? it.blob : it.poster)) {
+      const r = ok(await post(conn, {key: conn.key, akce: 'foto', name: it.cid + '.jpg', mime: 'image/jpeg', den, data: await b64(blobOf(it.typ === 'foto' ? it.blob : it.poster, 'image/jpeg'))}, 180000));
+      if (!r.id) throw new Error('Skript na Googlu je potřeba aktualizovat.');
+      it.foto = {id: r.id, url: r.url, thumb: r.thumb || ''}; it.poster = null; if (it.typ === 'foto') it.blob = null; await put(it);
+    }
+    if (it.typ !== 'foto' && !it.file) {
+      const b = blobOf(it.blob, it.mime), vel = b ? b.size : 0, cesta = ['Sběr dat z mobilu', den], nazev = it.cid + '-' + (it.name || (it.typ === 'audio' ? 'nahravka' : 'video'));
+      if (!b) throw new Error('Soubor v telefonu chybí.');
+      if (vel <= KUS) {
+        const r = ok(await post(conn, {key: conn.key, akce: 'dok_maly', nazev, mime: it.mime || b.type, cesta, data: await b64(b)}, 180000));
+        it.file = {id: r.id, url: r.url};
+      } else {
+        if (!it.up) { const r = ok(await post(conn, {key: conn.key, akce: 'dok_start', nazev, mime: it.mime || b.type, vel, cesta}, 120000)); it.up = r.up; it.hotovo = 0; await put(it); }
+        while (!it.file) {
+          const kus = b.slice(it.hotovo || 0, Math.min(vel, (it.hotovo || 0) + KUS));
+          const r = ok(await post(conn, {key: conn.key, akce: 'dok_cast', up: it.up, od: it.hotovo || 0, celkem: vel, data: await b64(kus)}, 240000));
+          if (r.restart) { it.up = ''; it.hotovo = 0; await put(it); throw new Error('Nahrávání videa vypršelo, začínám znovu.'); }
+          if (r.id) it.file = {id: r.id, url: r.url}; else it.hotovo = r.dalsi != null ? Number(r.dalsi) : (it.hotovo || 0) + kus.size;
+          await put(it);
+        }
+      }
+      it.blob = null; await put(it);
+    }
+    const rec = {id: it.cid, stav: 'sber', sber: it.typ, typ: 'Sběr dat', at: it.at, by: it.by || '', z: 'mobil', davka: it.davka || '', popis: String(it.text || '').trim(), firma: '', _ts: Date.now()};
+    if (it.foto) rec.foto = it.foto;
+    if (it.file) rec.media = [{typ: it.typ, id: it.file.id, url: it.file.url, mime: it.mime || '', name: it.name || ''}];
+    await postS(conn, sidOf(it), {zavady: [rec]});
+    it.state = 'sent'; it.sentAt = new Date().toISOString(); it.err = ''; it.blob = null; it.poster = null; await put(it);
+  }
+
   let running = null;
   function process() { return running || (running = run().finally(() => { running = null; })); }
   async function run() {
     const conn = await kvGet('conn'); if (!conn) return {sent: 0};
     // hlášení, kterému telefon ještě kreslí formulář PDF, počká (nejvýš 3 minuty, pak odejde i bez něj)
     // 1.24: 'zai' = hlášení pro firmu, kterému telefon ještě připravuje text a formulář (dělá to stránka, ne fronta)
-    const items = (await all()).filter(x => x.state !== 'sent' && x.kind !== 'zai' && !(x.formWait && Date.now() - Date.parse(x.at) < 180000))
+    const items = (await all()).filter(x => x.state !== 'sent' && x.kind !== 'zai' && !x.hold && !(x.formWait && Date.now() - Date.parse(x.at) < 180000))
       .filter(x => sidOf(x) === HYB || SX()).sort((a, b) => a.at.localeCompare(b.at));   // jiné stavby odešle stránka (service worker nemá CXStavby)
     let sent = 0;
     for (const it of items) {
@@ -259,6 +300,7 @@ ${pdf ? '' : `<tr><td style="padding:12px 30px 26px;${F}"><a href="${e(o.web)}" 
           await postS(conn, sidOf(it), {zavady: [Object.assign({}, rec, {_ts: Date.now()})]});
           await del(it.cid); sent++; continue;
         }
+        if (it.kind === 'sber') { await sberOdeslat(conn, it); sent++; continue; }
         if (it.kind === 'zmail') {
           // 1.24: e-mail pro firmu připravený v telefonu. Pevné číslo (cid) → skript na Googlu ho pošle jen jednou, i když se pokus opakuje.
           const r = await post(conn, it.body, 170000);
