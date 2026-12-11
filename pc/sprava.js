@@ -399,7 +399,7 @@ const CXSprava = (() => {
       const pocet = id => L.filter(x => x.role === id).length;
       const radek = (x, i) => `<div class="cxs-lr"><div><b>${esc(x.jmeno || x.firma)}</b>${x.pozice ? `<small style="display:block;font-size:12px;color:#5f676d">${esc(x.pozice)}</small>` : ''}</div><div>${esc(x.jmeno ? x.firma : '')}</div>
         <div style="font-size:13px">${[x.email ? `<a href="mailto:${esc(x.email)}">${esc(x.email)}</a>` : '', x.tel ? esc(x.tel) : ''].filter(Boolean).join(' · ') || '<span class="hint">bez kontaktu</span>'}</div>
-        <div>${roleSel(x, i)}</div><div class="cxs-a">${A ? (x.skup === 'ruc' ? `<button type="button" class="cxs-b" data-red="${i}">Upravit</button><button type="button" class="cxs-b del" data-rod="${i}">Odebrat</button>` : `<button type="button" class="cxs-b" data-kde="firmy" title="Kontakt se upravuje ve Firmy / osoby na projektu">Upravit</button>`) : ''}</div></div>`;
+        <div>${roleSel(x, i)}</div><div class="cxs-a">${A ? (x.skup === 'ruc' ? `<button type="button" class="cxs-b" data-red="${i}">Upravit</button><button type="button" class="cxs-b del" data-rod="${i}">Odebrat</button>` : `<button type="button" class="cxs-b" data-kde="${i}" title="Upravit kontakt (e-mail, telefon) – změna se propíše všude">Upravit</button>`) : ''}</div></div>`;
       const ch = (r, i, k, dis) => `<td class="c"><input type="checkbox" data-k="${k}"${(k === 'mgmt' ? r.mgmt : r.prava[k]) ? ' checked' : ''}${dis ? ' disabled' : ''} aria-label="${esc(r.nazev)}: ${k === 'mgmt' ? 'Management' : PRAVA_KRATCE[k]}"></td>`;
       box.innerHTML = `<section class="cxs-card"><div class="cxs-h"><b>Role – co kdo vidí a kam smí</b><span>zaškrtněte, co role smí; platí pro všechny lidi s touto rolí (kolegy i firmy)</span><span class="sp"></span>${A ? '<button type="button" class="cxs-b add" id="cxs-radd">+ Přidat roli</button>' : ''}</div>
           <div class="cxs-body" style="padding:6px 8px;overflow-x:auto"><table class="cxs-tab-r"><thead><tr><th rowspan="2">Role</th><th class="c" rowspan="2">Lidí</th><th class="c" rowspan="2">Management</th><th class="c cxs-dg" colspan="2">Deník – svůj<small>deník své firmy</small></th><th class="c cxs-dg" colspan="2">Deník – ostatních<small>deníky ostatních firem</small></th>${Object.values(PRAVA_KRATCE).map(l => `<th class="c" rowspan="2">${l}</th>`).join('')}<th rowspan="2"></th></tr><tr>${DEN_SL.map(([, l]) => `<th class="c cxs-ds">${l}</th>`).join('')}</tr></thead><tbody>${roles.map((r, i) => { const z = r.id === 'spravce' || !A; return `<tr data-r="${i}">
@@ -427,7 +427,15 @@ const CXSprava = (() => {
         try { await uloz(p0 => { zapisClenove(p0, L); if (x.skup === 'kolegove') pravaRoleKolegum(p0, L.filter(y => y === x), roles); }); toast('Role uložena: ' + (x.jmeno || x.firma) + ' – ' + (roles.find(r => r.id === x.role) || {}).nazev); render(); }
         catch (e) { toast('Nepodařilo se uložit: ' + (e.message || e)); }
       });
-      box.querySelectorAll('[data-kde]').forEach(b => b.onclick = () => { if (host.prepni) host.prepni('firmy'); else { zal = 'firmy'; render(); } });
+      // 5.53: Upravit u pracovníka firmy / objednatele otevře rovnou okno té firmy (osoby) tady – bez přeskakování do seznamu firem a hledání
+      box.querySelectorAll('[data-kde]').forEach(b => b.onclick = () => {
+        const x = L[+b.dataset.kde], m = /^([fp]):([^:]+)(?::(.+))?$/.exec((x && x.zdroj) || '');
+        if (!m || !window.CXFirmy) { if (host.prepni) host.prepni('firmy'); else { zal = 'firmy'; render(); } return; }
+        const sc = window.scrollY, o = CXFirmy.okna(Object.assign({toast, ares: host.ares, aresHledej: host.aresHledej, data: () => ({firmy: P().firmy || [], prijemci: P().prijemci || []}),
+          uloz: (k, y, ed) => uloz(p => { if (host.firmy && host.firmy.poUprave) host.firmy.poUprave(k, y, ed); p[k] = (Array.isArray(p[k]) ? p[k] : []).filter(z => z && z.id !== y.id).concat(y); }),
+          po: () => requestAnimationFrame(() => window.scrollTo(0, sc))}));
+        if (m[1] === 'f') o.upravFirmu(m[2], m[3]); else o.upravOsobu(m[2]);
+      });
       const rs = box.querySelector('#cxs-rsave');
       const sberRole = () => { box.querySelectorAll('tr[data-r]').forEach(tr => { const r = roles[+tr.dataset.r]; r.nazev = tr.querySelector('[data-k=nazev]').value.trim() || 'Role'; if (r.id !== 'spravce') { r.mgmt = tr.querySelector('[data-k=mgmt]').checked; r.denikPr = Object.fromEntries(DEN_SL.map(([k]) => [k, tr.querySelector(`[data-d=${k}]`).checked])); if (r.denikPr.svZ) r.denikPr.svC = true; if (r.denikPr.ostZ) r.denikPr.ostC = true; r.denik = denKod(r.denikPr); Object.keys(PRAVA_KRATCE).forEach(k => { r.prava[k] = tr.querySelector(`[data-k=${k}]`).checked; }); if (r.prava.fakU) r.prava.fakt = true; if (r.prava.fakt) r.prava.rozp = true; } }); };
       if (rs) rs.onclick = async () => { sberRole(); try { await uloz(p0 => { p0.roleStavby = roles; pravaRoleKolegum(p0, L, roles); }); toast('Role uloženy a propsány lidem'); render(); } catch (e) { toast('Nepodařilo se uložit: ' + (e.message || e)); } };

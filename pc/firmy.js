@@ -15,6 +15,8 @@ const CXFirmy = (() => {
   const fold = s => String(s || '').normalize('NFD').replace(/[̀-ͯˇ´˘˚¨]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
   const EMAIL_RE = /^[^@\s,;]+@[^@\s,;]+\.[^@\s,;]+$/;
   const nid = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+  // 5.53: stav seznamu (hledání, naposledy upravená firma) přežije překreslení po uložení i po synchronizaci – okno neskočí na začátek
+  const STAV = {};
   const ls = {get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} }};
 
   // oblasti – pořadí a názvy jsou všude stejné
@@ -68,6 +70,7 @@ const CXFirmy = (() => {
 .cxf-sub+.cxf-sub{border-top:1px solid var(--cxl)}
 .cxf-row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.6fr) auto;gap:6px 14px;padding:11px 14px;border-bottom:1px solid #eeeee8;align-items:start}
 .cxf-row:last-child{border-bottom:0}
+.cxf-row.hl{animation:cxfhl 3.5s ease-out}@keyframes cxfhl{0%,40%{background:#FFF4BF}100%{background:transparent}}.cxf-pr.hl{border-color:#F4D23C;box-shadow:0 0 0 3px #FFF4BF}
 .cxf-row b.n{display:block;font-size:15px;word-break:break-word}
 .cxf-row small{display:block;font-size:12px;color:var(--cxm);margin-top:2px;word-break:break-word}
 .cxf-ks{display:flex;flex-direction:column;gap:6px}
@@ -207,7 +210,8 @@ const CXFirmy = (() => {
     const toast = t => (host.toast ? host.toast(t) : alertT(t));
     alertT = toast;
     const ro = () => typeof host.ro === 'function' ? !!host.ro() : !!host.ro;
-    const st = {obl: host.obl0 || ls.get('cxf-obl') || 'vse', q: ''};
+    const st = el ? (STAV[host.klic || 'panel'] || (STAV[host.klic || 'panel'] = {obl: host.obl0 || ls.get('cxf-obl') || 'vse', q: '', hl: '', hlAt: 0})) : {obl: 'vse', q: '', hl: '', hlAt: 0};
+    if (el && host.obl0) st.obl = host.obl0;
     const data = () => { const d = host.data() || {}; return {firmy: (Array.isArray(d.firmy) ? d.firmy : []).filter(x => x && x.id), prijemci: (Array.isArray(d.prijemci) ? d.prijemci : []).filter(x => x && x.id)}; };
     const sedi = (x, ...pole) => !st.q || fold(pole.concat(...(x.kontakty || []).map(k => [k.jmeno, k.funkce, k.email, k.tel])).join(' ')).includes(fold(st.q));
 
@@ -228,7 +232,7 @@ const CXFirmy = (() => {
         h += `<section class="cxf-sec" data-sec="dod"><div class="cxf-sh"><b>1. Firmy / pracovníci</b><span>firmy na stavbě a jejich pracovníci (jméno, e-mail, telefon) · použije se pro zprávy i docházku</span><span class="sp"></span>${R ? '' : '<button type="button" class="cxf-b add" data-add="dod">+ Přidat firmu / pracovníky</button>'}</div>`;
         h += xs.length ? xs.map(x => {
           const ks = kontakty(x), maMail = ks.some(k => k.email && k.posilat !== false), n = host.pocetZprav ? host.pocetZprav(x.firma) : 0;
-          return `<div class="cxf-row" data-id="${esc(x.id)}"><div><b class="n">${esc(x.firma)}</b>${x.ico || x.dic ? `<small>${esc([x.ico ? 'IČO ' + x.ico : '', x.dic ? 'DIČ ' + x.dic : ''].filter(Boolean).join(' · '))}</small>` : ''}${x.adresa ? `<small>${esc(x.adresa)}</small>` : ''}${x.zkratky ? `<small>Zkratky: ${esc(x.zkratky)}</small>` : ''}${x.pozn ? `<small><i>${esc(x.pozn)}</i></small>` : ''}${n && host.zpravy ? `<small><button type="button" class="cxf-b lnk" data-zpr="${esc(x.firma)}">${n} ${tvar(n, 'zpráva', 'zprávy', 'zpráv')} →</button></small>` : ''}</div>
+          return `<div class="cxf-row${hlOn(x.id) ? ' hl' : ''}" data-id="${esc(x.id)}"><div><b class="n">${esc(x.firma)}</b>${x.ico || x.dic ? `<small>${esc([x.ico ? 'IČO ' + x.ico : '', x.dic ? 'DIČ ' + x.dic : ''].filter(Boolean).join(' · '))}</small>` : ''}${x.adresa ? `<small>${esc(x.adresa)}</small>` : ''}${x.zkratky ? `<small>Zkratky: ${esc(x.zkratky)}</small>` : ''}${x.pozn ? `<small><i>${esc(x.pozn)}</i></small>` : ''}${n && host.zpravy ? `<small><button type="button" class="cxf-b lnk" data-zpr="${esc(x.firma)}">${n} ${tvar(n, 'zpráva', 'zprávy', 'zpráv')} →</button></small>` : ''}</div>
             <div class="cxf-ks">${ks.length ? ks.map(k => `<div class="k${k.posilat === false ? ' off' : ''}"><b>${esc(k.jmeno || 'e-mail firmy')}</b>${k.funkce ? ` <span>· ${esc(k.funkce)}</span>` : ''}<br><span>${[k.email ? `<a href="mailto:${esc(k.email)}">${esc(k.email)}</a>` : '', k.tel ? `<a href="tel:${esc(String(k.tel).replace(/\s/g, ''))}">${esc(k.tel)}</a>` : ''].filter(Boolean).join(' · ') || 'bez kontaktu'}${k.posilat === false ? ' · zprávy nedostává' : ''}</span>${window.CXDochazka && CXDochazka.tlacitko ? ' ' + CXDochazka.tlacitko(x, k) : ''}</div>`).join('') : '<span class="cxf-chybi">zatím žádní pracovníci</span>'}${ks.length && !maMail ? '<span class="cxf-chybi">chybí e-mail pro zprávy</span>' : ''}</div>
             <div class="cxf-a">${R ? '' : `<button type="button" class="cxf-b" data-ed="firmy" data-i="${esc(x.id)}">Upravit</button><button type="button" class="cxf-b del" data-od="firmy" data-i="${esc(x.id)}">Odebrat</button>`}</div></div>`;
         }).join('') : `<div class="cxf-empty">${st.q ? 'Nic neodpovídá hledání.' : 'Zatím žádná firma. Klikněte na + Přidat, napište IČO a zbytek se doplní z ARES.'}</div>`;
@@ -240,7 +244,7 @@ const CXFirmy = (() => {
         obl.forEach(([k, nm]) => {
           const xs = ps.filter(x => oblast(x) === k && sedi(x, x.jmeno, x.firma, x.email, x.tel, x.kdo));
           h += `<div class="cxf-sub" data-sub="${k}"><div class="cxf-sh"><b>${PIS[k]}) ${nm}</b><span>${xs.length ? xs.length + ' ' + tvar(xs.length, 'osoba', 'osoby', 'osob') : ''}</span><span class="sp"></span>${R ? '' : `<button type="button" class="cxf-b add" data-add="${k}">+ Přidat</button>`}</div>`;
-          h += xs.length ? xs.map(x => `<div class="cxf-row" data-id="${esc(x.id)}"><div><b class="n">${esc(x.jmeno || x.firma || x.kdo || nm)}</b>${k === 'ost' && x.kdo && fold(x.kdo) !== 'ostatni' ? `<small>${esc(x.kdo)}</small>` : ''}${x.firma && x.jmeno ? `<small>${esc(x.firma)}</small>` : ''}</div>
+          h += xs.length ? xs.map(x => `<div class="cxf-row${hlOn(x.id) ? ' hl' : ''}" data-id="${esc(x.id)}"><div><b class="n">${esc(x.jmeno || x.firma || x.kdo || nm)}</b>${k === 'ost' && x.kdo && fold(x.kdo) !== 'ostatni' ? `<small>${esc(x.kdo)}</small>` : ''}${x.firma && x.jmeno ? `<small>${esc(x.firma)}</small>` : ''}</div>
               <div class="cxf-ks"><div class="k"><span>${[x.email ? `<a href="mailto:${esc(x.email)}">${esc(x.email)}</a>` : '<span class="cxf-chybi">bez e-mailu</span>', x.tel ? `<a href="tel:${esc(String(x.tel).replace(/\s/g, ''))}">${esc(x.tel)}</a>` : ''].filter(Boolean).join(' · ')}</span></div></div>
               <div class="cxf-a">${R ? '' : `<button type="button" class="cxf-b" data-ed="prijemci" data-i="${esc(x.id)}">Upravit</button><button type="button" class="cxf-b del" data-od="prijemci" data-i="${esc(x.id)}">Odebrat</button>`}</div></div>`).join('')
             : `<div class="cxf-empty">${st.q ? 'Nic neodpovídá hledání.' : 'Zatím nikdo.'}</div>`;
@@ -250,7 +254,11 @@ const CXFirmy = (() => {
       }
       el.innerHTML = `<div class="cxf">${h}</div>`;
       bind();
+      // 5.53: upravená firma zůstane na očích – když po uložení není vidět, posune se k ní (jinak se nehýbe nic)
+      if (st.hl && Date.now() - st.hlAt < 4000) { const r = el.querySelector(`.cxf-row[data-id="${CSS.escape(st.hl)}"]`); if (r) { const b = r.getBoundingClientRect(); if (b.top < 60 || b.bottom > innerHeight) r.scrollIntoView({block: 'center'}); } }
     }
+    const hlOn = id => st.hl === id && Date.now() - st.hlAt < 4000;
+    const oznac = id => { st.hl = id; st.hlAt = Date.now(); };
 
     function bind() {
       el.querySelectorAll('[data-obl]').forEach(b => b.onclick = () => { st.obl = b.dataset.obl; ls.set('cxf-obl', st.obl); render(); });
@@ -268,7 +276,7 @@ const CXFirmy = (() => {
       });
     }
 
-    function upravFirmu(id) {
+    function upravFirmu(id, kid) {
       const ed = data().firmy.find(x => x.id === id) || null;
       let ks = (ed ? kontakty(ed) : []).map(k => Object.assign({}, k));
       if (!ks.length) ks = [{id: nid('k'), jmeno: '', funkce: '', email: '', tel: '', posilat: true}];
@@ -307,7 +315,7 @@ const CXFirmy = (() => {
           const vse = ks0.concat(nove), hl0 = vse.find(k => k.posilat !== false && k.email) || vse[0] || {};
           const y = Object.assign({}, jina, {ico: ico0 || jina.ico || '', dic: g('dic') || jina.dic || '', adresa: g('adresa') || jina.adresa || '', pozn: jina.pozn || g('pozn'), zkratky: jina.zkratky || g('zkratky'),
             kontakty: vse, email: hl0.email || jina.email || '', tel: hl0.tel || jina.tel || '', _ts: Date.now()});
-          await host.uloz('firmy', y, jina);
+          oznac(y.id); await host.uloz('firmy', y, jina);
           if (host.poNove) try { host.poNove(y.id); } catch (e) {}
           toast(jina.firma + ' už v seznamu byla – doplněno' + (nove.length ? ': ' + nove.map(k => k.jmeno).filter(Boolean).join(', ') : '') + '.'); render();
           return;
@@ -316,7 +324,7 @@ const CXFirmy = (() => {
         const hl = kk.find(k => k.posilat !== false && k.email) || kk.find(k => k.posilat !== false) || kk[0] || {};
         const x = Object.assign({}, ed || {}, {id: ed ? ed.id : nid('f'), firma: n, ico: g('ico').replace(/\s/g, ''), dic: g('dic'), adresa: g('adresa'), pozn: g('pozn'), zkratky: g('zkratky'),
           kontakty: kk, email: hl.email || '', tel: hl.tel || '', kontakt: [hl.jmeno, hl.funkce].filter(Boolean).join(', '), _ts: Date.now()});
-        await host.uloz('firmy', x, ed);
+        oznac(x.id); await host.uloz('firmy', x, ed);
         if (!ed && host.poNove) try { host.poNove(x.id); } catch (e) {}
         toast(ed ? 'Uloženo' : 'Firma přidána: ' + n); render();
       });
@@ -333,7 +341,7 @@ const CXFirmy = (() => {
         b.disabled = false;
       };
       ['#cxf-ico', '#cxf-firma'].forEach(q => { const i = ov.querySelector(q); if (i) i.addEventListener('keydown', e => { if (e.key === 'Enter' && !(ed && q === '#cxf-firma')) { e.preventDefault(); ov.querySelector('#cxf-ares').click(); } }); });
-      setTimeout(() => { const i = ov.querySelector(ed ? '#cxf-firma' : '#cxf-ico'); if (i) i.focus(); }, 30);
+      setTimeout(() => { const ki = kid ? ks.findIndex(k => k.id === kid) : -1, i = ki >= 0 ? ov.querySelector(`.cxf-pr[data-ki="${ki}"] [data-kf=email]`) : ov.querySelector(ed ? '#cxf-firma' : '#cxf-ico'); if (i) { i.focus(); if (ki >= 0) { i.closest('.cxf-pr').classList.add('hl'); i.scrollIntoView({block: 'center'}); } } }, 30);
     }
 
     function upravOsobu(id, obl0) {
@@ -353,7 +361,7 @@ const CXFirmy = (() => {
         if (email && !EMAIL_RE.test(email)) { toast('E-mail nevypadá správně.'); return 'keep'; }
         const kdo = o === 'ost' ? (g('kdo') || 'Ostatní') : o === 'bozp' ? 'Koordinátor BOZP' : oblNazev(o);
         const x = Object.assign({}, ed || {}, {id: ed ? ed.id : nid('p'), obl: o, kdo, jmeno, firma, email, tel, _ts: Date.now()});
-        await host.uloz('prijemci', x, ed);
+        oznac(x.id); await host.uloz('prijemci', x, ed);
         toast('Uloženo: ' + (jmeno || firma)); render();
       });
       const sel = ov.querySelector('#cxf-obl'), w = ov.querySelector('#cxf-kdo-w');
