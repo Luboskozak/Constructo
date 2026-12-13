@@ -103,6 +103,7 @@
     const val = id => { const x = $('#' + id, v); return x ? x.value : undefined; };
     const ch = id => { const x = $('#' + id, v); return x ? x.checked : undefined; };
     let zm = false; const set = (k, x) => { if (x !== undefined && l[k] !== x) { l[k] = x; zm = true; } };
+    const er = ch('dz-elrev'); if (er !== undefined && er !== !!(l.elRevize && l.elRevize.ano)) { l.elRevize = er ? {ano: true, kdo: H.kdo(), at: new Date().toISOString()} : null; zm = true; }
     set('stavSt', val('dz-stavst')); set('prace', val('dz-prace')); set('dodavky', val('dz-dod')); set('stroje', val('dz-stroje'));
     if (ch('dz-pras') !== undefined) { const o = {ano: ch('dz-pras'), text: val('dz-prast') || ''}; if (kanon(o) !== kanon(l.prasnost)) { l.prasnost = o; zm = true; } }
     if (ch('dz-pris') !== undefined) { const o = {ano: ch('dz-pris'), text: val('dz-prist') || ''}; if (kanon(o) !== kanon(l.pristupnost)) { l.pristupnost = o; zm = true; } }
@@ -195,6 +196,34 @@
     });
     const sz = document.getElementById('dz-pvz'); if (sz) sz.onchange = () => prevezmi(d, sz.value);
   }
+  // 5.56: mechanizace – přednastavené stroje podle činnosti (klepnutím přidat/odebrat řádek) + prohlášení o revizích el. zařízení
+  const STROJE = [
+    ['zemni', 'Zemní práce', /výkop|zemn|rýh|zásyp|hutn|terén/i, ['rypadlo-nakladač', 'minibagr', 'kolový nakladač', 'dumper', 'nákladní auto – sklápěč', 'vibrační deska', 'válec']],
+    ['beton', 'Betonáž', /beton|bedn|výztu|armov|strop|základ/i, ['autočerpadlo betonu', 'autodomíchávač', 'ponorný vibrátor (el.)', 'hladička betonu (el.)', 'míchačka (el.)']],
+    ['zdeni', 'Zdění, omítky, potěry', /zdě|zdiv|omít|štuk|potěr|anhydrit|cemflow/i, ['míchačka (el.)', 'omítací stroj (el.)', 'potěrový stroj / mixokret', 'stavební výtah (el.)']],
+    ['bourani', 'Bourání', /bour|demol|vybour|odstran|sanac/i, ['bourací kladivo (el.)', 'demoliční robot (el.)', 'kompresor', 'kontejner + nosič kontejnerů']],
+    ['zvedani', 'Zvedání, doprava', /jeřáb|zvedá|montáž|ocel|dodávk|vykládk/i, ['autojeřáb', 'věžový jeřáb (el.)', 'stavební výtah (el.)', 'teleskopický manipulátor', 'nůžková plošina (el.)', 'vysokozdvižný vozík']],
+    ['rezani', 'Řezání, vrtání', /řez|vrt|drážk|prostup|jádr|brou/i, ['diamantová stolní pila (el.)', 'úhlová bruska (el.)', 'vrtací kladivo (el.)', 'jádrová vrtačka (el.)', 'drážkovačka (el.)']],
+    ['ostatni', 'Ostatní', /./, ['elektrocentrála', 'průmyslový vysavač (el.)', 'vysoušeč / topidlo (el.)', 'tlakový čistič (el.)', 'staveništní rozvaděč (el.)']]
+  ];
+  const strojeRadky = l => String(l.stroje || '').split('\n').map(x => x.trim()).filter(Boolean);
+  const maStroj = (l, n) => strojeRadky(l).some(x => x.toLowerCase().startsWith(n.toLowerCase()));
+  const maElektro = l => strojeRadky(l).some(x => /\(el\.\)|elektr|vrtačk|bruska|pila|vibrátor|rozvaděč/i.test(x));
+  function strojeHtml(l, d) {
+    const txt = zaznamyListu(d).filter(e => e.date === d).map(e => e.text || '').join(' ') + ' ' + (l.prace || '') + ' ' + (l.stavSt || '');
+    const nav = STROJE.filter(([k, , re]) => k !== 'ostatni' && re.test(txt)).map(([k]) => k);
+    const pred = (() => { const pl = listy().filter(x => x.date < d && x.stroje).sort((a, b) => b.date.localeCompare(a.date))[0]; return pl ? strojeRadky(pl).slice(0, 8) : []; })();
+    const chip = n => `<button type="button" class="chip dz-sch" data-stroj="${esc(n)}" aria-pressed="${maStroj(l, n)}">${esc(n)}</button>`;
+    const sk = ([k, t, , xs]) => `<div class="dz-skup${nav.includes(k) ? ' nav' : ''}"><b>${esc(t)}${nav.includes(k) ? ' <span>podle dnešních prací</span>' : ''}</b><div>${xs.map(chip).join('')}</div></div>`;
+    return `<div class="dz-stroje">${pred.length ? `<div class="dz-skup"><b>Na stavbě minule</b><div>${pred.map(chip).join('')}</div></div>` : ''}${STROJE.filter(x => nav.includes(x[0])).map(sk).join('')}<details class="dz-dal"${nav.length ? '' : ' open'}><summary>${nav.length ? 'Další stroje podle činnosti' : 'Stroje podle činnosti'}</summary>${STROJE.filter(x => !nav.includes(x[0])).map(sk).join('')}</details></div>`;
+  }
+  const EL_PROHL = 'Prohlašuji, že elektrická zařízení, elektrické stroje a ruční elektrické nářadí použité dnes na staveništi mají platnou revizi a kontrolu podle ČSN 33 1600 ed. 2 (elektrická instalace staveniště podle ČSN 33 1500) a jsou provozovány a udržovány v souladu s nařízením vlády č. 378/2001 Sb. a č. 591/2006 Sb.';
+  function elRevHtml(l, ro) {
+    const r = l.elRevize;
+    if (ro) return r && r.ano ? `<div class="dz-ro dz-small">☑ ${esc(EL_PROHL)} <span class="hcap">(${esc(r.kdo || '')})</span></div>` : '';
+    if (!maElektro(l) && !(r && r.ano)) return '';
+    return `<label class="dz-prohl${r && r.ano ? ' on' : ''}"><input type="checkbox" id="dz-elrev"${r && r.ano ? ' checked' : ''}><span><b>Prohlášení o revizích</b>${esc(EL_PROHL)}${r && r.ano ? `<small>potvrdil ${esc(r.kdo || '')} ${esc(kdyCas(r.at))}</small>` : '<small>zaškrtne stavbyvedoucí / mistr, který to ví</small>'}</span></label>`;
+  }
   function listHtml(d) {
     const l0 = listDne(d), uz = l0 && l0.stav === 'uzavren', ro = uz || !lzePsat(), l = l0 || {date: d, lide: [], prasnost: {}, pristupnost: {}, podpisy: []};
     const P = H.projekt(), u = P.denikUvod || {};
@@ -221,7 +250,7 @@
       ${sekce('B.1 c, d)', 'Provedené práce a dodávky', `${b1.length ? b1.map(z => zaznamHtml(z, ro, uz ? l : null)).join('') : '<p class="hcap">Žádný záznam o pracích. Napište ho v „Nový záznam“.</p>'}
         <label class="dz-l">Množství a časový postup (doplnění)</label>${ta('dz-prace', l.prace, 'např. omítky 4. NP 120 m², dokončeno 60 %')}
         <label class="dz-l">Dodávky materiálu, uskladnění, zabudování (č. dodacího listu)</label>${ta('dz-dod', l.dodavky, 'např. sádrokarton Knauf 80 desek, DL 2026-1145, uskladněno 1. PP')}`)}
-      ${sekce('B.1 e–g)', 'Mechanizace, prašnost, přístupnost', `<label class="dz-l">Nasazená mechanizace</label>${ta('dz-stroje', l.stroje, 'např. autojeřáb Liebherr 8–12 h, minibagr', 1)}
+      ${sekce('B.1 e–g)', 'Mechanizace, prašnost, přístupnost', `<label class="dz-l">Nasazená mechanizace</label>${ro ? '' : strojeHtml(l, d)}${ta('dz-stroje', l.stroje, 'např. autojeřáb Liebherr 8–12 h, minibagr – nebo klepněte na stroje výše', 2)}${elRevHtml(l, ro)}
         ${chk('dz-pras', l.prasnost, 'Opatření proti prašnosti', 'jaká: kropení, plachty, čištění vozovky…')}${chk('dz-pris', l.pristupnost, 'Opatření k zajištění přístupnosti', 'jaká: průchod pro chodce, nájezd…')}`)}
       ${sekce('B.2', 'Další záznamy (kontroly, zakrytí, změny, vícepráce, úrazy…)', b2.length ? b2.map(z => zaznamHtml(z, ro, uz ? l : null)).join('') : '<p class="hcap">Žádné.</p>')}
       </div><div>
@@ -329,7 +358,7 @@
       {s: 'B.1 a) Osoby pracující na staveništi'}, {p: (l.lide || []).map(x => x.jmeno + (x.firma ? ' (' + x.firma + ')' : '')).join(', ') || '–'},
       {s: 'B.1 b) Počasí a stav staveniště'}, {p: (l.pocasi ? (l.pocasi.rucne ? l.pocasi.text : pocasiTxt(l.pocasi)) : '–') + (l.stavSt ? '\nStav staveniště: ' + l.stavSt : '')},
       {s: 'B.1 c–d) Provedené práce a dodávky'}, ...zz.filter(z => ['prace', 'dodavka'].includes(z.typ || 'prace')).map(z => ({z})), {p: [l.prace ? 'Množství a postup: ' + l.prace : '', l.dodavky ? 'Dodávky: ' + l.dodavky : ''].filter(Boolean).join('\n') || ''},
-      {s: 'B.1 e–g) Mechanizace, prašnost, přístupnost'}, {p: ['Mechanizace: ' + (l.stroje || '–'), 'Prašnost: ' + (l.prasnost && l.prasnost.ano ? 'ano' : 'ne') + (l.prasnost && l.prasnost.text ? ' – ' + l.prasnost.text : ''), 'Přístupnost: ' + (l.pristupnost && l.pristupnost.ano ? 'ano' : 'ne') + (l.pristupnost && l.pristupnost.text ? ' – ' + l.pristupnost.text : '')].join('\n')},
+      {s: 'B.1 e–g) Mechanizace, prašnost, přístupnost'}, {p: ['Mechanizace: ' + (l.stroje || '–'), 'Prašnost: ' + (l.prasnost && l.prasnost.ano ? 'ano' : 'ne') + (l.prasnost && l.prasnost.text ? ' – ' + l.prasnost.text : ''), 'Přístupnost: ' + (l.pristupnost && l.pristupnost.ano ? 'ano' : 'ne') + (l.pristupnost && l.pristupnost.text ? ' – ' + l.pristupnost.text : ''), l.elRevize && l.elRevize.ano ? '☑ ' + EL_PROHL + ' (' + (l.elRevize.kdo || '') + ')' : ''].join('\n')},
       {s: 'B.2 Další záznamy'}, ...(zz.filter(z => !['prace', 'dodavka'].includes(z.typ || 'prace')).map(z => ({z}))), {p: zz.some(z => !['prace', 'dodavka'].includes(z.typ || 'prace')) ? '' : '–'},
       {s: 'C Uzavření a podpisy'}, {p: l.stav === 'uzavren' ? `Uzavřel ${l.uzavrel || ''} dne ${kdyCas(l.uzavrenAt)}. Po uzavření nelze list měnit; opravy se zapisují novým záznamem.\n` + (l.podpisy || []).filter(p => p.typ !== 'kvalif').map(p => (p.typ === 'vyjadreni' ? 'Vyjádření: ' : 'Podpis v aplikaci: ') + p.kdo + (p.role ? ' (' + p.role + ')' : '') + ' ' + kdyCas(p.at) + (p.text ? ' – ' + p.text : '')).join('\n') : 'List není uzavřený.'},
       {p: l.hash ? `Otisk listu SHA-256: ${l.hash}\nOtisk předchozího listu: ${l.prevHash || '– (první list)'}` : '', small: true}];
@@ -436,6 +465,8 @@
     el.querySelectorAll('[data-dzd]').forEach(r => { const go = () => { S.den = r.dataset.dzd; H.prekresli(); }; r.onclick = go; r.onkeydown = e => { if (e.key === 'Enter') go(); }; });
     const on = (id, f) => { const x = $('#' + id, el); if (x) x.onclick = f; };
     on('dz-prevz', () => prevezmi(S.den));
+    el.querySelectorAll('[data-stroj]').forEach(b => b.onclick = () => { const ta = $('#dz-stroje', el); if (!ta) return; const n = b.dataset.stroj, rs = ta.value.split('\n').map(x => x.trim()).filter(Boolean), i = rs.findIndex(x => x.toLowerCase().startsWith(n.toLowerCase()));
+      if (i >= 0) rs.splice(i, 1); else rs.push(n); ta.value = rs.join('\n'); zalozList(S.den); grab(); H.commitTise(); S.bezGrab = true; H.prekresli(); });
     on('dz-vice', viceDialog);
     const vu = $('#dz-viceup', el); if (vu) vu.onchange = () => { const f = vu.files[0]; if (f) nahrajVice(f); vu.value = ''; };
     on('dz-nepr', () => { grab(); const l = zalozList(S.den); l.nepracovni = !l.nepracovni; S.bezGrab = true; H.commit(); });
@@ -479,7 +510,7 @@
   .dz-pod{padding:7px 10px;border-radius:10px;background:#f3f4f6;margin:5px 0}.dz-pod.kvalif{background:#e3f4ea}.dz-podb{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.dz-big{width:100%;padding:12px;font-size:15px;margin:6px 0}
   .dz-kon{list-style:none;margin:0;padding:0}.dz-kon li{padding:3px 0;font-size:13px}.dz-kon li.ok{color:#1e7a4a}.dz-kon li.no{color:#b3261e}
   .dz-lide>div{margin:3px 0}.dz-f label{display:block;font-size:12px;color:var(--muted,#6b7280)}.dz-r2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.dz-r3{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px}
-  .dz-ol li{margin:5px 0}.dz-prev{display:flex;flex-direction:row;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 14px;margin-bottom:10px}.dz-pv{display:flex;flex-direction:column;gap:6px;margin-top:8px}.dz-pvr{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:1px solid var(--line,#e5e7eb);border-radius:10px;cursor:pointer}.dz-pvr small{display:block;color:var(--muted,#6b7280);font-size:12px;margin-top:2px}.dz-pvr input{margin-top:3px}.dz-poc-t{font-weight:600}.dz-sm{padding:4px 10px;font-size:12px;min-height:0}.ea .dz-lk{font-size:11px;color:#1f4f8f;font-weight:700;white-space:nowrap}`;
+  .dz-ol li{margin:5px 0}.dz-prev{display:flex;flex-direction:row;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 14px;margin-bottom:10px}.dz-pv{display:flex;flex-direction:column;gap:6px;margin-top:8px}.dz-pvr{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:1px solid var(--line,#e5e7eb);border-radius:10px;cursor:pointer}.dz-pvr small{display:block;color:var(--muted,#6b7280);font-size:12px;margin-top:2px}.dz-pvr input{margin-top:3px}.dz-dal summary{cursor:pointer;font-size:12.5px;font-weight:600;padding:3px 0}.dz-dal[open]>.dz-skup{margin-top:6px}.dz-stroje{display:flex;flex-direction:column;gap:6px;margin:2px 0 6px}.dz-skup b{font-size:11.5px;color:var(--muted,#6b7280);display:block;margin-bottom:3px}.dz-skup b span{background:#F4D23C;color:#111;border-radius:6px;padding:0 6px;font-size:10.5px;margin-left:4px}.dz-skup>div{display:flex;flex-wrap:wrap;gap:5px}.dz-sch{font-size:12px;padding:4px 10px}.dz-skup.nav{background:#FDF6D6;border-radius:10px;padding:6px 8px}.dz-prohl{display:flex;gap:10px;align-items:flex-start;padding:9px 11px;border:1.5px solid #e3c34a;background:#fffbea;border-radius:10px;margin:4px 0 8px;font-size:12.5px;cursor:pointer}.dz-prohl.on{border-color:#2f8a52;background:#eef8f1}.dz-prohl b{display:block;margin-bottom:2px}.dz-prohl small{display:block;color:var(--muted,#6b7280);margin-top:3px}.dz-prohl input{margin-top:3px}.dz-poc-t{font-weight:600}.dz-sm{padding:4px 10px;font-size:12px;min-height:0}.ea .dz-lk{font-size:11px;color:#1f4f8f;font-weight:700;white-space:nowrap}`;
   function stylOnce() { if (document.getElementById('dz-css')) return; const s = document.createElement('style'); s.id = 'dz-css'; s.textContent = css; document.head.appendChild(s); }
 
   window.CXDenik = {
