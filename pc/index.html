@@ -2,7 +2,7 @@
 <html lang="cs">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-hashes' 'sha256-9f8ZK5epjuMsYtXFjPqrgJI0L4QOAUYmJdHtT+RSH/c=' 'sha256-JJLKsMgBwKOK0NkeL2peZrQtNkc3RrsNxQJvZ9lDIew=' 'sha256-MguIPR6qNR8D3B+eAlK+bIRTZe8t3wkOY4B/56Me9FU=' 'sha256-MwGYjWzacjktbHnMlk4U1Qs778Ic+k42mJ73AoEZTx4=' 'sha256-rL0wmTiVOalf80jjHKJRkCqodIQ+tJkD/9DCrHxb5Ak=' 'sha256-RBNvo1WzZ4oRRq0W9+hknpT7T8If536DEMBg9hyq/4o=' 'sha256-yNz6wjsWn9w8ZacIAfIZQb1y4lH6CgXBR4r3CX3Hd1Y=' 'sha256-Jw5QU60J4WaHTVQJfCsFpSKDKI9T8enyNCwSeAdCDis=' 'sha256-2bwHlA4kdsycra4mxYjirJY36vJ0m0qUwY9RWKfLKLU=' 'sha256-aTJaXcwe+Q0nFRfGBabfnPwNF3x/DMV52gT2LQ7DCMk=' 'sha256-R9d2h/9y03tvLhUF+sQD+pFLQbp2zoljbOXzEL6pwMw='; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-hashes' 'sha256-9f8ZK5epjuMsYtXFjPqrgJI0L4QOAUYmJdHtT+RSH/c=' 'sha256-JJLKsMgBwKOK0NkeL2peZrQtNkc3RrsNxQJvZ9lDIew=' 'sha256-MguIPR6qNR8D3B+eAlK+bIRTZe8t3wkOY4B/56Me9FU=' 'sha256-MwGYjWzacjktbHnMlk4U1Qs778Ic+k42mJ73AoEZTx4=' 'sha256-rL0wmTiVOalf80jjHKJRkCqodIQ+tJkD/9DCrHxb5Ak=' 'sha256-RBNvo1WzZ4oRRq0W9+hknpT7T8If536DEMBg9hyq/4o=' 'sha256-yNz6wjsWn9w8ZacIAfIZQb1y4lH6CgXBR4r3CX3Hd1Y=' 'sha256-Jw5QU60J4WaHTVQJfCsFpSKDKI9T8enyNCwSeAdCDis=' 'sha256-2bwHlA4kdsycra4mxYjirJY36vJ0m0qUwY9RWKfLKLU=' 'sha256-aTJaXcwe+Q0nFRfGBabfnPwNF3x/DMV52gT2LQ7DCMk=' 'sha256-eTA2KxlIdoUz/eikaf5doNoBUXSOGNFU7KqBkm5wLqM='; object-src 'none'; base-uri 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Constructo · Hybernská</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http%3A//www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23131518%22/%3E%3Csvg x=%226%22 y=%2214%22 width=%2252%22 height=%2236%22 viewBox=%22190 130 516 310%22%3E%3Cpath fill=%22%23FAD805%22 d=%22M498.35 265.33A154.8 154.8 0 1 0 498.35 304.67L430.02 304.67A87.46 87.46 0 1 1 430.02 265.33ZM445.2 172.19A151.02 151.02 0 0 1 484.72 228.17A87.46 87.46 0 1 1 484.72 341.83A151.02 151.02 0 0 1 445.2 397.81A154.8 154.8 0 1 0 445.2 172.19Z%22/%3E%3C/svg%3E%3C/svg%3E">
@@ -17,6 +17,7 @@
 <script src="stavby.js"></script>
 <script src="firmy.js"></script>
 <script src="sprava.js"></script>
+<script src="denik.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700;800;900&display=swap">
 <style>
 /* Layout: stavební deník jako nástroj — souhrn nahoře, lidé, pak seznam úkolů po odpovědných osobách nebo harmonogram */
@@ -1521,7 +1522,7 @@ body.ig-on .scrim{z-index:70}body.ig-on .modal{z-index:71}.qp.hq.dock{z-index:60
 <script>
 (() => {
   const SOURCE = '<!doctype html>\n' + document.documentElement.outerHTML;
-  const APP_VERSION = '5.54';
+  const APP_VERSION = '5.55';
   const WEB_SCRIPT = "https://script.google.com/macros/s/AKfycbwJCT7cNtZyKrk21RItnIu4qu2SsSPhNyYdsbIJ5d8Q91esVBEVe82724ufLctboJb4/exec";  // adresa skriptu Google, vyplní se jen ve webové verzi (Netlify /pc)
   const WEB_HOME = 'https://lovely-gumption-be0f29.netlify.app';
   const KEY_BASE = 'hybernska-rizeni-data-v1';
@@ -2378,7 +2379,9 @@ body.ig-on .scrim{z-index:70}body.ig-on .modal{z-index:71}.qp.hq.dock{z-index:60
   // (parent = id záznamu), aby se při současném psaní dvou lidí nic nepřepsalo. Úkol ze záznamu je běžný drobný úkol (kind 'simple', zapis = id záznamu).
   // Oficiální stavební deník se dál vede v Buildary – tlačítko „Zkopírovat den“ připraví text dne k vložení.
   const isZapis = e => !e.kind;
-  const DTYPY = [{k: 'prace', l: 'Práce', c: '#16191c'}, {k: 'problem', l: 'Problém', c: '#c0332b'}, {k: 'dodavka', l: 'Dodávka', c: '#1f6fd1'}, {k: 'kontrola', l: 'Kontrola / TDS', c: '#7c3fd6'}, {k: 'info', l: 'Informace', c: '#0f9d74'}];
+  const DTYPY = [{k: 'prace', l: 'Práce', c: '#16191c'}, {k: 'problem', l: 'Problém', c: '#c0332b'}, {k: 'dodavka', l: 'Dodávka', c: '#1f6fd1'}, {k: 'kontrola', l: 'Kontrola / TDS', c: '#7c3fd6'}, {k: 'info', l: 'Informace', c: '#0f9d74'},
+    // 5.55: další druhy záznamů podle přílohy 12 vyhl. 131/2024 Sb., část B.2 (výběr v rozbalovacím seznamu)
+    {k: 'predani', l: 'Předání staveniště', c: '#444', b2: 1}, {k: 'preruseni', l: 'Zahájení / přerušení prací', c: '#444', b2: 1}, {k: 'poddod', l: 'Nástup / odchod poddodavatele', c: '#444', b2: 1}, {k: 'bozp', l: 'BOZP, PO, životní prostředí', c: '#b26b00', b2: 1}, {k: 'zkouska', l: 'Zkouška, měření', c: '#7c3fd6', b2: 1}, {k: 'zakryti', l: 'Kontrola před zakrytím', c: '#7c3fd6', b2: 1}, {k: 'zmena', l: 'Změna stavby / odchylka od PD', c: '#c0332b', b2: 1}, {k: 'viceprace', l: 'Vícepráce / méněpráce', c: '#1f6fd1', b2: 1}, {k: 'prejimka', l: 'Převzetí části díla', c: '#0f9d74', b2: 1}, {k: 'skoda', l: 'Škoda, havárie, nehoda', c: '#c0332b', b2: 1}, {k: 'vady', l: 'Vady a nedodělky', c: '#c0332b', b2: 1}, {k: 'opravaz', l: 'Oprava dřívějšího záznamu', c: '#c98a00', b2: 1}];
   const dTyp = k => DTYPY.find(x => x.k === k) || DTYPY[0];
     const PLAN_ROOT = '../';   // půdorysy jsou na webu v /pudorysy (stejné jako v mobilu)
   let diaryDraft = null, dSeen0 = null, dSeenFor = null;
@@ -2414,6 +2417,42 @@ body.ig-on .scrim{z-index:70}body.ig-on .modal{z-index:71}.qp.hq.dock{z-index:60
       && (S.dFil !== 'new' || dIsNew(e, s))
       && hledej(q, e.text, e.owner, e.by, e.taskTitle, e.obj, (e.komu || []), e.ukKomu, mistaTxt(e), dRepl(e.id).map(r => r.text + ' ' + r.by)));
   };
+  // 5.55: Stavební deník podle zákona (pc/denik.js) – záznam v uzavřeném denním listu je zamčený, oprava = nový záznam
+  const dZamek = e => (window.CXDenik && CXDenik.zamek(e)) || null;
+  function dOprava(id) {
+    const e = D.diary.find(x => x.id === id); if (!e) return;
+    if (!$('#overlay').hidden && $('#m-cancel')) $('#m-cancel').click();
+    diaryDraft = {date: today, typ: 'opravaz', text: '', komu: [], akce: 'zapis', ukKomu: '', ukEnd: addD(today, 7), mista: mistaOf(e).slice(), att: [], oprava: e.id, firmy: [], prij: []};
+    dFull = true; if (window.CXDenik) { CXDenik.nastavTab('zapis'); store.set('cx-dz-tab', 'zapis'); }
+    setView('diary'); const tx = $('#j-text'); if (tx) tx.focus();
+    toast('Den je uzavřený, původní záznam zůstává beze změny. Napište opravu – uloží se jako nový záznam s odkazem na původní.', 8000);
+  }
+  let cxDenikOk = false;
+  function cxDenikPripoj() {
+    if (cxDenikOk || !window.CXDenik) return; cxDenikOk = true;
+    const rolePr = n => { const c = clenOf(n), r = c && rolesVse(D.project || {}).find(x => x.id === c.role); return r ? r.nazev : (mgmtSmi(n) ? 'Vedení stavby' : ''); };
+    CXDenik.pripoj({
+      data: () => D, commit, commitTise: () => { if (RO()) return; stampChanges(); persist(); markDirty(); },
+      kdo: () => me() || '', ro: RO, pise: () => { const p = denikPrOf(); return !!(p.svZ || p.ostZ); }, vedeni: () => mgmtSmi(), adm: isAdmin,
+      toast: (m, t) => toast(m, t), confirm: (t, b, ok, fn) => confirmModal(t, b, ok, fn), fmtDY, projekt: () => D.project || {},
+      ulozProjekt: (k, v) => { if (RO()) return; D.project[k] = v; D.project._ts = Date.now(); commit(); },
+      firmy: () => firmyList(),
+      clenove: () => { const P = D.project || {}, out = new Map(), add = x => { if (x.jmeno && !out.has(foldName(x.jmeno))) out.set(foldName(x.jmeno), x); };
+        (P.clenove || []).forEach(c => add({jmeno: c.jmeno, firma: c.firma || '', roleNazev: rolePr(c.jmeno), pozice: c.pozice || c.role || '', funkce: c.funkce || '', zapisuje: !!(denikPrOf(c.jmeno).svZ || denikPrOf(c.jmeno).ostZ)}));
+        owners().filter(n => n !== 'Bez přiřazení').forEach(n => add({jmeno: n, firma: gdNazev(), roleNazev: 'Vedení stavby', pozice: (personOf(n) || {}).role || '', funkce: '', zapisuje: true}));
+        prijemciList().forEach(x => add({jmeno: x.jmeno || x.firma || x.kdo, firma: x.jmeno ? x.firma || '' : '', roleNazev: x.kdo || '', pozice: x.kdo || '', funkce: '', zapisuje: true}));
+        return [...out.values()]; },
+      dokumentace: () => (D.dokumenty || []).filter(r => r && r.nazev && r.typ !== 'slozka' && !/^(rz|st|sp)~/.test(String(r.id))).map(r => r.nazev),
+      typNazev: k => dTyp(k).l, PdfDoc, wrapText,
+      ulozPdf: async (name, b64, den) => { if (!SY) return null; const r = await call('POST', {key: SY.key, akce: 'foto', name, mime: 'application/pdf', den: den || today, data: b64}); return r && r.id ? {id: r.id, url: r.url} : null; },
+      dochLide: async d => { try { if (window.CXDochPripoj) CXDochPripoj(); return window.CXDochazka && CXDochazka.lideNacti ? await CXDochazka.lideNacti(d) : null; } catch (e) { return null; } },
+      roleNazev: () => rolePr(me()),
+      tab: t => { CXDenik.nastavTab(t); store.set('cx-dz-tab', t); if (S.view === 'diary') renderDiary(); else setView('diary'); },
+      prekresli: () => { if (S.view === 'diary') renderDiary(); },
+      otevriZaznam: id => zaDetail(id), oprava: dOprava
+    });
+    CXDenik.nastavTab(store.get('cx-dz-tab') || 'zapis');
+  }
   function entryHtml(e, seen) {
     const t = dTyp(e.typ), rs = dRepl(e.id), nw = dIsNew(e, seen), who = e.by || e.owner || '?';
     const uk = e.ukolId && D.tasks.find(x => x.id === e.ukolId), pt = e.taskId && D.tasks.find(x => x.id === e.taskId);
@@ -2423,7 +2462,8 @@ body.ig-on .scrim{z-index:70}body.ig-on .modal{z-index:71}.qp.hq.dock{z-index:60
       <span class="av" style="background:${pcol(who)}">${esc(initials(who))}</span>
       <div class="eb">
         <div class="eh"><b>${esc(who)}</b>${e.typ ? `<span class="dtyp" style="--c:${t.c}">${esc(t.l)}</span>` : ''}${komu ? `<span class="by">${esc(komu)}</span>` : e.by && e.owner && e.by !== e.owner ? `<span class="by">za ${esc(e.owner)}</span>` : ''}<span class="tm num">${e.at ? new Date(e.at).toLocaleTimeString('cs-CZ', {hour: '2-digit', minute: '2-digit'}) : ''}</span>${nw ? '<span class="nw">nové</span>' : ''}
-          <span class="ea no-print"><button type="button" class="del" data-edit="${esc(e.id)}">Upravit</button><button type="button" class="del" data-del="${esc(e.id)}">Smazat</button></span></div>
+          <span class="ea no-print">${dZamek(e) ? `<span class="dz-lk" title="Den je v deníku uzavřený – záznam nejde přepsat ani smazat">🔒 list č. ${esc(dZamek(e).cislo)}</span><button type="button" class="del" data-opr="${esc(e.id)}">Oprava…</button>` : `<button type="button" class="del" data-edit="${esc(e.id)}">Upravit</button><button type="button" class="del" data-del="${esc(e.id)}">Smazat</button>`}</span></div>
+        ${e.oprava ? `<div class="dline dopr">↩ Oprava k záznamu ${esc((() => { const o = D.diary.find(x => x.id === e.oprava); return o ? fmtDY(o.date) + ' · ' + (o.by || '') : 'z dřívějška'; })())}</div>` : ''}
         ${e.text ? `<div class="txt">${esc(e.text)}</div>` : ''}
         ${e.ukolId ? `<button type="button" class="dline dtask" data-task="${esc(e.ukolId)}" ${uk ? '' : 'disabled'}>✔ Úkol pro <b>${esc((uk && uk.owner) || e.ukKomu || '')}</b>${(uk ? uk.end : e.ukEnd) ? ' do ' + fmtDY(uk ? uk.end : e.ukEnd) : ''} <span class="pill ${ukDone ? 's-done' : 's-miss'}">${uk ? (ukDone ? 'Splněno' : ukLate ? 'Po termínu' : 'Nesplněno') : 'smazaný úkol'}</span></button>` : ''}
         ${e.taskId ? `<button type="button" class="dline dtask" data-task="${esc(e.taskId)}" ${pt ? '' : 'disabled'}>Úkol: ${esc(pt ? pt.title : e.taskTitle || 'smazaný úkol')} → <span class="num">${Number(e.done) || 0} %</span></button>` : ''}
@@ -2471,10 +2511,12 @@ body.ig-on .scrim{z-index:70}body.ig-on .modal{z-index:71}.qp.hq.dock{z-index:60
   function renderDiary() {
     const v = $('#view');
     dGrab();
+    if (window.CXDenik) { cxDenikPripoj(); if (CXDenik.tab() !== 'zapis' && !(diaryDraft && (diaryDraft.edit || diaryDraft.oprava))) { document.body.classList.remove('dfull-on'); CXDenik.vykresli(v); return; } CXDenik.nastavTab('zapis'); }
+    const dzNav = window.CXDenik ? CXDenik.navHtml() : '';
     const d = dDraft(), ed = d.edit ? D.diary.find(e => e.id === d.edit) : null;
     if (d.edit && !ed) { diaryDraft = null; return renderDiary(); }
     d.firmy ||= []; d.prij ||= [];
-    { const pr = denikPrOf(); if (!ed && !pr.svZ && !pr.ostZ) { v.innerHTML = `<div class="diary"><div class="card" style="padding:22px"><h3 style="margin:0 0 8px">Do deníku jen nahlížíte</h3><p class="hcap">Vaše role na stavbě smí záznamy jen číst. Najdete je ve Zprávy → Denní záznamy.</p></div></div>`; return; } }
+    { const pr = denikPrOf(); if (!ed && !pr.svZ && !pr.ostZ) { v.innerHTML = `<div class="diary">${dzNav}<div class="card" style="padding:22px"><h3 style="margin:0 0 8px">Do deníku jen nahlížíte</h3><p class="hcap">Vaše role na stavbě smí záznamy jen číst. Najdete je ve Zprávy → Denní záznamy a v Denních listech.</p></div></div>`; v.querySelectorAll('[data-dzt]').forEach(b => b.onclick = () => { if (b.dataset.dzt === 'zapis') return; CXDenik.nastavTab(b.dataset.dzt); store.set('cx-dz-tab', b.dataset.dzt); renderDiary(); }); return; } }
     const m = me(), team = owners().filter(n => n !== 'Bez přiřazení');
     const fri = (() => { const x = pd(today), w = x.getDay(); return addD(today, w <= 5 ? 5 - w : 6); })();
     const sch = window.CXDok && CXDok.schranka && CXDok.schranka();
@@ -2484,13 +2526,13 @@ body.ig-on .scrim{z-index:70}body.ig-on .modal{z-index:71}.qp.hq.dock{z-index:60
       + tile('j-pin', 'misto', d.mista.length ? '+ Další místo' : 'Místo na půdorysu', d.mista.length ? 'označit další špendlík' : 'klepněte do plánu', d.mista.length ? 'madd' : '');
     const form = `
       <form class="card dform${dFull ? ' full' : ''}" id="j-form" autocomplete="off">
-        <div class="dform-h"><h3>${ed ? 'Upravit záznam' : 'Nový záznam'}</h3><span class="hcap">${esc((D.project && D.project.name) || '')} · napište, co se dělo · vpravo vyberte, komu to poslat</span><span class="dopen">klepněte kamkoli – otevře se na celou obrazovku</span>
+        <div class="dform-h"><h3>${ed ? 'Upravit záznam' : d.oprava ? 'Oprava záznamu' : 'Nový záznam'}</h3><span class="hcap">${d.oprava ? `oprava k záznamu ${esc((() => { const o = D.diary.find(x => x.id === d.oprava); return o ? fmtDY(o.date) + ' · ' + (o.by || '') : ''; })())} – původní záznam zůstane beze změny <button type="button" class="del" id="j-opr-x">zrušit opravu</button>` : `${esc((D.project && D.project.name) || '')} · napište, co se dělo · vpravo vyberte, komu to poslat`}</span><span class="dopen">klepněte kamkoli – otevře se na celou obrazovku</span>
           ${denikStranyHtml(d, ed)}<span class="dwho">${m ? `<span class="av" style="background:${pcol(m)}">${esc(initials(m))}</span><span>Píše <b>${esc(m)}</b></span><button type="button" class="del" id="j-who">nejsem to já</button>` : `<button type="button" class="btn primary" id="j-who">Kdo píše? Vyberte své jméno</button>`}</span>
           <button type="button" class="btn dclose" id="j-close" title="Zavřít (rozepsaný záznam zůstane)">✕ Zavřít</button></div>
         <div class="dgrid">
           <div class="dmain">
             <div class="drow dtop"><label for="j-date" class="dlbl">Den</label><input id="j-date" type="date" value="${esc(d.date)}" max="${today}"><button type="button" class="chip" data-dd="0" aria-pressed="${d.date === today}">Dnes</button><button type="button" class="chip" data-dd="-1" aria-pressed="${d.date === addD(today, -1)}">Včera</button>
-              <span class="dlbl" style="margin-left:10px">Druh</span><span class="chips" id="j-typ">${DTYPY.map(t => `<button type="button" class="chip" data-typ="${t.k}" style="--c:${t.c}" aria-pressed="${d.typ === t.k}">${esc(t.l)}</button>`).join('')}</span></div>
+              <span class="dlbl" style="margin-left:10px">Druh</span><span class="chips" id="j-typ">${DTYPY.filter(t => !t.b2).map(t => `<button type="button" class="chip" data-typ="${t.k}" style="--c:${t.c}" aria-pressed="${d.typ === t.k}">${esc(t.l)}</button>`).join('')}<select id="j-typ2" aria-label="Další druh záznamu" class="${dTyp(d.typ).b2 ? 'on' : ''}"><option value="">Další druh…</option>${DTYPY.filter(t => t.b2).map(t => `<option value="${t.k}"${d.typ === t.k ? ' selected' : ''}>${esc(t.l)}</option>`).join('')}</select></span></div>
             <div class="zp-etools"><button type="button" data-el="ul" title="Odrážky">• Odrážky</button><button type="button" data-el="ol" title="Číslovaný seznam">1. Číslování</button><span class="hcap">Enter = nový řádek · Ctrl+Enter = uložit</span><button type="button" class="dai-b" id="j-ai" title="Claude text opraví a napíše odborně (i z ukrajinštiny)">✨ Upravit text (AI)</button></div>
             <textarea id="j-text" aria-label="Co se dnes dělo" placeholder="Co se dnes dělo… např. Akant dokončil štuky 4. NP dvorní fasáda, zítra lešení 3. NP. Chybí 2 lidi.">${esc(d.text)}</textarea>
             ${dAi ? `<div class="dai" id="j-aibox"><b>✨ Návrh od Clauda</b><div class="t${dAi.ph ? ' ph' : ''}">${esc(dAi.t)}</div>${dAi.ph ? '' : '<div class="a"><button type="button" class="btn primary" id="j-ai-ok">Použít návrh</button><button type="button" class="btn" id="j-ai-x">Nechat můj text</button></div>'}</div>` : ''}
@@ -2523,7 +2565,7 @@ body.ig-on .scrim{z-index:70}body.ig-on .modal{z-index:71}.qp.hq.dock{z-index:60
           </div>
         </div>
       </form>`;
-    v.innerHTML = `<div class="diary">${form}</div>`;
+    v.innerHTML = `<div class="diary">${dzNav}${form}</div>`;
     document.body.classList.toggle('dfull-on', dFull);
     bindDiary(v, d, ed);
   }
@@ -2559,7 +2601,7 @@ body.ig-on .scrim{z-index:70}body.ig-on .modal{z-index:71}.qp.hq.dock{z-index:60
   // okno záznamu: Otevřít a upravit / Náhled PDF / Odesláno (komu, kdy, přečteno) + celý záznam s odpověďmi
   function zaDetail(id, kde) {
     const e = D.diary.find(x => x.id === id); if (!e) return;
-    const c = zaCteni(e), pdf = c && c.o.pdf, ro = RO() || !denikPise(e), tab = kde || 'zaznam';
+    const c = zaCteni(e), pdf = c && c.o.pdf, lk = dZamek(e), ro = RO() || !denikPise(e) || !!lk, tab = kde || 'zaznam';
     const pdfId = pdf && (pdf.id || ((pdf.url || '').match(/\/d\/([\w-]+)/) || [])[1]);
     const odesl = c ? `<div class="za-od"><p class="hcap" style="margin:0 0 6px">Odesláno ${esc(dWhen(c.o.at))}${c.o.by ? '' : ''} · jeden formulář PDF e-mailem, každému zvlášť. ☑ = přečteno (kolega reagoval na e-mail: Beru na vědomí, Potvrzuji, Nesouhlasím nebo odpověď).</p>
       ${c.lidi.map(x => `<div class="za-p"><span class="za-ch${x.r ? ' on' : ''}">${x.r ? '✓' : ''}</span><b>${esc(x.n)}</b><span class="hcap">odesláno ${esc(dWhen(c.o.at))}</span><span class="sp"></span>${x.r ? `<span class="za-ok">přečteno ${esc(dWhen(x.r.at))}${x.r.stav ? ' · ' + esc(KOL_CO[x.r.stav] || x.r.stav) : ''}${x.r.text ? ': ' + esc(String(x.r.text).slice(0, 80)) : ''}</span>` : '<span class="hcap">zatím nepřečteno</span>'}</div>`).join('')}
@@ -2570,10 +2612,11 @@ body.ig-on .scrim{z-index:70}body.ig-on .modal{z-index:71}.qp.hq.dock{z-index:60
       : '<p class="hcap">PDF k tomuto záznamu není – vzniká jen při odeslání.</p>';
     const tabs = [['zaznam', '📄 Záznam'], ['nahled', '👁 Náhled PDF'], ['odeslano', `📨 Odesláno${c ? ` (${c.n} · ☑ ${c.cteno})` : ''}`]];
     confirmModal(`${dTyp(e.typ).l} · ${fmtDY(e.date)} · ${e.by || e.owner || ''}`, `<div class="za-det">
-      <div class="za-bar">${ro ? '' : `<button type="button" class="btn primary" id="za-edit">✎ Otevřít a upravit</button>`}<div class="seg" role="tablist">${tabs.map(([k, l]) => `<button type="button" data-zat="${k}" aria-pressed="${tab === k}">${l}</button>`).join('')}</div></div>
+      <div class="za-bar">${lk ? `<span class="dz-lk">🔒 Uzavřeno v deníku – list č. ${esc(lk.cislo)}</span>${RO() || !denikPise(e) ? '' : '<button type="button" class="btn" id="za-opr">Oprava…</button>'}` : ''}${ro ? '' : `<button type="button" class="btn primary" id="za-edit">✎ Otevřít a upravit</button>`}<div class="seg" role="tablist">${tabs.map(([k, l]) => `<button type="button" data-zat="${k}" aria-pressed="${tab === k}">${l}</button>`).join('')}</div></div>
       <div class="za-body">${tab === 'nahled' ? nahled : tab === 'odeslano' ? odesl : `<div class="za-full">${entryHtml(e, dSeen0)}</div>`}</div></div>`, null, null);
     const ov = $('#overlay'); ov.querySelector('.modal').classList.add('wide', 'za-modal');
     ov.querySelectorAll('[data-zat]').forEach(b => b.onclick = () => zaDetail(id, b.dataset.zat));
+    const zo = $('#za-opr'); if (zo) zo.onclick = () => dOprava(id);
     const ed = $('#za-edit'); if (ed) ed.onclick = () => { $('#m-cancel').click(); const b = document.createElement('button'); b.dataset.edit = id; zaEdit(id); };
     const full = ov.querySelector('.za-full'); if (full) {
       bindDiaryFeed(full);
@@ -2763,6 +2806,7 @@ body.ig-on .scrim{z-index:70}body.ig-on .modal{z-index:71}.qp.hq.dock{z-index:60
   }
   function zaEdit(id) {
     const e = D.diary.find(x => x.id === id); if (!e) return;
+    if (dZamek(e)) { dOprava(id); return; }
     diaryDraft = {edit: e.id, date: e.date, typ: e.typ || 'prace', text: e.text || '', komu: (e.komu || []).slice(), akce: e.akce || 'zapis', mista: mistaOf(e).slice(), att: (e.att || []).slice(), ukEnd: '', ukKomu: '', task: '', done: ''};
     dFull = true; setView('diary'); const tx = $('#j-text'); if (tx) tx.focus(); toast('Upravujete záznam: můžete přepsat text, přidat fotky, místa i poslat dál. Po uložení ho najdete zase ve Zprávy, záznamy.', 7000);
   }
@@ -2819,13 +2863,16 @@ body.ig-on .scrim{z-index:70}body.ig-on .modal{z-index:71}.qp.hq.dock{z-index:60
       commit(); toast('Odpověď odeslána');
     });
     v.querySelectorAll('[data-rdel]').forEach(b => b.onclick = () => confirmModal('Smazat odpověď?', '', 'Smazat', () => { D.diary = D.diary.filter(x => x.id !== b.dataset.rdel); commit(); }));
+    v.querySelectorAll('[data-opr]').forEach(b => b.onclick = () => dOprava(b.dataset.opr));
     v.querySelectorAll('[data-del]').forEach(b => { let armed = null; b.onclick = () => {
+      if (dZamek(D.diary.find(x => x.id === b.dataset.del))) { toast('Den je v deníku uzavřený – záznam nejde smazat. Použijte Oprava…'); return; }
       if (!armed) { b.classList.add('armed'); b.textContent = 'Opravdu smazat?'; armed = setTimeout(() => { armed = null; b.classList.remove('armed'); b.textContent = 'Smazat'; }, 4000); return; }
       clearTimeout(armed); const id = b.dataset.del;
       D.diary = D.diary.filter(e => e.id !== id && !(e.kind === 'odpoved' && e.parent === id)); if (diaryDraft && diaryDraft.edit === id) diaryDraft = null; commit(); toast('Záznam smazán');
     }; });
     v.querySelectorAll('[data-edit]').forEach(b => b.onclick = () => {
       const e = D.diary.find(x => x.id === b.dataset.edit); if (!e) return;
+      if (dZamek(e)) { dOprava(e.id); return; }
       diaryDraft = {edit: e.id, date: e.date, typ: e.typ || 'prace', text: e.text || '', komu: (e.komu || []).slice(), akce: e.akce || 'zapis', mista: mistaOf(e).slice(), att: (e.att || []).slice(), ukEnd: '', ukKomu: '', task: '', done: ''};
       dFull = true; setView('diary'); $('#j-text').focus(); toast('Upravujete záznam. Po uložení ho najdete zase ve Zprávy, záznamy.');
     });
@@ -2874,7 +2921,9 @@ body.ig-on .scrim{z-index:70}body.ig-on .modal{z-index:71}.qp.hq.dock{z-index:60
     $('#j-who').onclick = () => { if (me()) { $('#me').value = ''; store.set('hyb-me', ''); } whoDialog(); };
     v.querySelectorAll('[data-dd]').forEach(b => b.onclick = () => { $('#j-date').value = addD(today, +b.dataset.dd); re(); });
     $('#j-date').onchange = re;
-    v.querySelectorAll('[data-typ]').forEach(b => b.onclick = () => { d.typ = b.dataset.typ; v.querySelectorAll('[data-typ]').forEach(x => x.setAttribute('aria-pressed', x === b)); });
+    v.querySelectorAll('[data-typ]').forEach(b => b.onclick = () => { d.typ = b.dataset.typ; v.querySelectorAll('[data-typ]').forEach(x => x.setAttribute('aria-pressed', x === b)); const t2 = $('#j-typ2'); if (t2) { t2.value = ''; t2.classList.remove('on'); } });
+    if ($('#j-typ2')) $('#j-typ2').onchange = () => { const t2 = $('#j-typ2'); if (!t2.value) return; d.typ = t2.value; t2.classList.add('on'); v.querySelectorAll('[data-typ]').forEach(x => x.setAttribute('aria-pressed', 'false')); };
+    v.querySelectorAll('[data-dzt]').forEach(b => b.onclick = () => { if (b.dataset.dzt === 'zapis') return; dGrab(); dFull = false; document.body.classList.remove('dfull-on'); CXDenik.nastavTab(b.dataset.dzt); store.set('cx-dz-tab', b.dataset.dzt); renderDiary(); });
     const kolegove = owners().filter(n => n !== 'Bez přiřazení' && n !== me());
     const prepocti = () => { $('#j-sum').innerHTML = dSouhrn(d); $('#j-save').textContent = dSaveLabel(d, ed);
       v.querySelectorAll('[data-komu]').forEach(x => x.setAttribute('aria-pressed', x.dataset.komu === '*' ? kolegove.length > 0 && kolegove.every(n => d.komu.includes(n)) : d.komu.includes(x.dataset.komu)));
@@ -2917,6 +2966,7 @@ body.ig-on .scrim{z-index:70}body.ig-on .modal{z-index:71}.qp.hq.dock{z-index:60
     form.ondragover = e => { e.preventDefault(); form.classList.add('drop'); };
     form.ondragleave = () => form.classList.remove('drop');
     form.ondrop = e => { e.preventDefault(); form.classList.remove('drop'); const fs = [...e.dataTransfer.files]; const vi = fs.find(f => /^video\//.test(f.type)); if (vi) addVideo(vi); addPhotos(fs.filter(f => !/^video\//.test(f.type))); };
+    if ($('#j-opr-x')) $('#j-opr-x').onclick = () => { delete d.oprava; if (d.typ === 'opravaz') d.typ = 'prace'; renderDiary(); };
     if ($('#j-cancel')) $('#j-cancel').onclick = () => { diaryDraft = null; dAi = null; dFull = false; renderDiary(); };
     form.onsubmit = e => { e.preventDefault(); saveEntry(); };
     $('#j-text').onkeydown = e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); saveEntry(); } else zListKey(e); };
@@ -2987,10 +3037,11 @@ body.ig-on .scrim{z-index:70}body.ig-on .modal{z-index:71}.qp.hq.dock{z-index:60
     let entry;
     if (d.edit) {
       entry = D.diary.find(x => x.id === d.edit);
+      if (entry && dZamek(entry)) { toast('Mezitím někdo den v deníku uzavřel – záznam nejde přepsat. Uložte ho jako opravu.'); d.oprava = d.edit; delete d.edit; renderDiary(); return; }
       if (entry) Object.assign(entry, base, {editedAt: at, editedBy: m});
       if (!entry) { diaryDraft = null; dFull = false; commit(); toast('Záznam mezitím někdo smazal'); return; }
     } else {
-      entry = Object.assign({id: uid(), at, by: m, owner: m, akce: d.akce, strana: d.strana || stranaOf(m)}, base);
+      entry = Object.assign({id: uid(), at, by: m, owner: m, akce: d.akce, strana: d.strana || stranaOf(m)}, base, d.oprava ? {oprava: d.oprava} : {});
       if (d.akce === 'ukol') {
         const id = uid();
         D.tasks.push({id, kind: 'simple', title: text, owner: d.ukKomu, team: [], start: today, end: d.ukEnd || '', done: 0, status: 'todo', note: '', obj, supplier: '', hmg: [], att, zapis: entry.id, createdAt: at, createdBy: m, updatedAt: at, updatedBy: m});

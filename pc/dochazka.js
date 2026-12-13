@@ -627,6 +627,16 @@
     vykresli, obnov: () => { obnov(); nacti(true); },
     // tlačítko u pracovníka v panelu Firmy / osoby na projektu (klik obslouží CXDochazka sám)
     tlacitko: (firma, k) => H && H.smi('doch') && k && k.id && k.jmeno ? '<button type="button" class="dc-chip" data-doch-k="' + esc(k.id) + '" title="Poslat pracovníkovi odkaz na Docházku">⏱ Docházka</button>' : '',
+    // 5.55: pracovníci daného dne pro denní list Stavebního deníku (jméno, firma, funkce, příchod, odchod); null = nejde načíst
+    lideNacti: async d => {
+      if (!H || !H.pripojeno()) return null;
+      const sid = H.stavba(); if (sid !== S.sid) { S.sid = sid; S.data = {}; S.mr = {}; S.rev = ''; S.qr = ''; S.nacteno = false; S.klice = {}; }
+      try { await zPameti(); } catch (e) {}
+      for (let i = 0; i < 40 && S.nacita; i++) await new Promise(r => setTimeout(r, 250));
+      await nacti(true);
+      if (!S.nacteno) return null;
+      return lideDne(d).map(x => ({jmeno: x.jmeno, firma: x.firma, funkce: x.funkce, prichod: x.prichod, odchod: x.odchod}));
+    },
     pozvat, pozvatDoStavby, tlacitkoPozvat, cedule, spocti, verze: '1.7'
   };
 })();

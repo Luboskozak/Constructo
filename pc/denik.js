@@ -1,0 +1,402 @@
+/* Constructo 5.55: Stavební deník podle zákona (§ 166 zák. 283/2021 Sb., příloha č. 12 vyhl. 131/2024 Sb.) – window.CXDenik.
+   Jedna stavba = jeden deník pro všechny firmy. Záznamy píší všichni jako dřív (Deník → Nový záznam). Tady jsou:
+   - Úvodní listy (část A přílohy 12) – vyplní se samy z údajů stavby, firem a rolí, doplní se jen chybějící,
+   - Denní listy (části B a C) – jeden den = jeden list s pořadovým číslem; pracovníci z Docházky, počasí, práce, dodávky,
+     mechanizace, prašnost, přístupnost, další záznamy. Uzavřením se list i jeho záznamy zamknou (nejde přepsat ani smazat),
+     oprava = nový záznam „Oprava k …“. Každý uzavřený list nese otisk SHA-256 obsahu i předchozího listu (řetěz – změna se pozná).
+   - Podpis: v aplikaci (prostý) a kvalifikovaný – Stáhnout PDF k podpisu → podepsat v Adobe Readeru certifikátem PostSignum
+     (Česká pošta) nebo autorizačním razítkem ČKAIT s časovým razítkem → Nahrát podepsané PDF (uloží se na Disk Google).
+   Data: listy jsou záznamy D.diary s kind 'denlist' (synchronizují se jako všechny záznamy – skript Google se nemění),
+   úvodní údaje v D.project.denikUvod. */
+(function () {
+  'use strict';
+  let H = null;
+  const S = {tab: 'listy', den: '', uvodEd: false};
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+  const $ = (s, el) => (el || document).querySelector(s);
+  const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  const isZapis = e => e && !e.kind;
+  const D = () => H.data();
+  const listy = () => D().diary.filter(e => e.kind === 'denlist');
+  const uzavrene = () => listy().filter(l => l.stav === 'uzavren').sort((a, b) => (a.cislo || 0) - (b.cislo || 0));
+  const listDne = d => listy().find(l => l.date === d);
+  const fmt = d => H.fmtDY(d);
+  const kdyCas = a => a ? new Date(a).toLocaleString('cs-CZ', {day: 'numeric', month: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit'}) : '';
+  const DOW = ['neděle', 'pondělí', 'úterý', 'středa', 'čtvrtek', 'pátek', 'sobota'];
+  const pd = s => { const [y, m, d] = String(s).split('-').map(Number); return new Date(y, m - 1, d); };
+  const iso = dt => dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0') + '-' + String(dt.getDate()).padStart(2, '0');
+  const addD = (s, n) => { const x = pd(s); x.setDate(x.getDate() + n); return iso(x); };
+  const dalsiPracovni = s => { let x = addD(s, 1); while ([0, 6].includes(pd(x).getDay())) x = addD(x, 1); return x; };
+
+  // ---------- zámek: záznam je zamčený, když je v uzavřeném listu ----------
+  function zamek(e) {
+    if (!e || !isZapis(e)) return null;
+    for (const l of uzavrene()) if ((l.zaznamy || []).some(z => z.id === e.id)) return l;
+    return null;
+  }
+  // záznamy, které patří do listu dne d: ten den + dřívější, které ještě v žádném uzavřeném listu nejsou (dodatečné)
+  function zaznamyListu(d) {
+    const v = new Set(); uzavrene().forEach(l => (l.zaznamy || []).forEach(z => v.add(z.id)));
+    return D().diary.filter(e => isZapis(e) && !v.has(e.id) && (e.date || '') <= d).sort((a, b) => ((a.date || '') + (a.at || '')).localeCompare((b.date || '') + (b.at || '')));
+  }
+
+  // ---------- otisk SHA-256 (kanonický JSON se seřazenými klíči) ----------
+  const kanon = x => Array.isArray(x) ? '[' + x.map(kanon).join(',') + ']' : x && typeof x === 'object' ? '{' + Object.keys(x).filter(k => x[k] !== undefined && k !== '_ts').sort().map(k => JSON.stringify(k) + ':' + kanon(x[k])).join(',') + '}' : JSON.stringify(x === undefined ? null : x);
+  async function sha(s) { const b = await crypto.subtle.digest('SHA-256', typeof s === 'string' ? new TextEncoder().encode(s) : s); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); }
+  const obsahListu = l => ({stavba: l.stavba, cislo: l.cislo, date: l.date, lide: l.lide, pocasi: l.pocasi, stavSt: l.stavSt, prace: l.prace, dodavky: l.dodavky, stroje: l.stroje, prasnost: l.prasnost, pristupnost: l.pristupnost, zaznamy: l.zaznamy, uzavrel: l.uzavrel, uzavrenAt: l.uzavrenAt, prevHash: l.prevHash || ''});
+  const snimek = e => ({id: e.id, date: e.date, at: e.at, by: e.by || e.owner || '', strana: e.strana || '', typ: e.typ || 'prace', text: e.text || '', komu: e.komu || [], mista: (e.mista || (e.misto ? [e.misto] : [])).map(m => [m.room, m.fname].filter(Boolean).join(' · ')), att: (e.att || []).map(a => a.id || a.url || '').filter(Boolean), oprava: e.oprava || '', editedAt: e.editedAt || ''});
+
+  // ---------- druhy záznamů podle přílohy 12, část B.2 ----------
+  const DRUHY_B2 = {predani: 'a) předání a převzetí staveniště', preruseni: 'b) zahájení, přerušení a obnovení prací', poddod: 'c) nástup a ukončení poddodavatelů', bozp: 'd–e) školení a opatření BOZP, PO, ŽP', zkouska: 'l) kontroly, zkoušky a měření', zakryti: 'm) souhlas se zakrytím prací', zmena: 'n) změny a odchylky od dokumentace', viceprace: 'o) vícepráce, překážky, skutečnosti pro smlouvu', prejimka: 'p, r) přejímky prací a díla', skoda: 'q) škody, havárie, úrazy', vady: 's) odstranění vad a nedodělků', kontrola: 't) kontrolní prohlídky, TDS', problem: 'problém na stavbě', info: 'informace'};
+
+  // ---------- počasí (Open-Meteo, zdarma, bez klíče) podle polohy stavby ----------
+  const WMO = {0: 'jasno', 1: 'skoro jasno', 2: 'polojasno', 3: 'zataženo', 45: 'mlha', 48: 'mlha s námrazou', 51: 'slabé mrholení', 53: 'mrholení', 55: 'silné mrholení', 61: 'slabý déšť', 63: 'déšť', 65: 'silný déšť', 66: 'mrznoucí déšť', 67: 'mrznoucí déšť', 71: 'slabé sněžení', 73: 'sněžení', 75: 'silné sněžení', 77: 'sněhová zrna', 80: 'přeháňky', 81: 'přeháňky', 82: 'silné přeháňky', 85: 'sněhové přeháňky', 86: 'sněhové přeháňky', 95: 'bouřka', 96: 'bouřka s kroupami', 99: 'bouřka s kroupami'};
+  async function polohaStavby() {
+    const p = H.projekt(); if (p.gps && typeof p.gps.lat === 'number') return p.gps;
+    const a = [p.ulice, [p.psc, p.mesto].filter(Boolean).join(' ')].filter(Boolean).join(', ');
+    if (a) { try { const r = await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=cz&q=' + encodeURIComponent(a)); const j = await r.json(); if (j && j[0]) return {lat: +j[0].lat, lng: +j[0].lon}; } catch (e) {} }
+    return {lat: 50.0873, lng: 14.4323};   // Hybernská 8, Praha 1
+  }
+  async function nactiPocasi(d) {
+    const g = await polohaStavby(), dnes = iso(new Date());
+    const base = d < addD(dnes, -60) ? 'https://archive-api.open-meteo.com/v1/archive' : 'https://api.open-meteo.com/v1/forecast';
+    const u = base + '?latitude=' + g.lat.toFixed(4) + '&longitude=' + g.lng.toFixed(4) + '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max&hourly=temperature_2m,weather_code&timezone=Europe%2FPrague&start_date=' + d + '&end_date=' + d;
+    const j = await (await fetch(u)).json(), dd = j.daily || {}, hh = j.hourly || {};
+    if (!dd.time || !dd.time.length) throw new Error('Počasí pro tento den není k dispozici.');
+    const t = i => hh.temperature_2m && hh.temperature_2m[i] != null ? Math.round(hh.temperature_2m[i]) : null;
+    return {popis: WMO[dd.weather_code[0]] || '', rano: t(7), poledne: t(12), vecer: t(17), min: Math.round(dd.temperature_2m_min[0]), max: Math.round(dd.temperature_2m_max[0]), srazky: Math.round((dd.precipitation_sum[0] || 0) * 10) / 10, vitr: Math.round(dd.wind_speed_10m_max[0] || 0), zdroj: 'Open-Meteo'};
+  }
+  const pocasiTxt = p => p ? [p.popis, p.rano != null ? `ráno ${p.rano} °C` : '', p.poledne != null ? `poledne ${p.poledne} °C` : '', p.vecer != null ? `večer ${p.vecer} °C` : '', p.srazky ? `srážky ${String(p.srazky).replace('.', ',')} mm` : 'bez srážek', p.vitr != null ? `vítr do ${p.vitr} km/h` : ''].filter(Boolean).join(', ') + (p.rucne ? '' : '') : '';
+
+  // ---------- list dne (rozpracovaný se ukládá průběžně) ----------
+  function zalozList(d) {
+    let l = listDne(d);
+    if (!l) { l = {id: 'dl-' + d + '-' + uid(), kind: 'denlist', date: d, stav: 'otevren', lide: [], pocasi: null, stavSt: '', prace: '', dodavky: '', stroje: '', prasnost: {ano: false, text: ''}, pristupnost: {ano: false, text: ''}, podpisy: []}; D().diary.push(l); }
+    return l;
+  }
+  const lzePsat = () => !H.ro() && H.pise();
+  const lzeUzavrit = () => !H.ro() && (H.vedeni() || H.adm());
+
+  // ---------- vykreslení ----------
+  function grab() {
+    const v = $('.dz-wrap'); if (!v) return;
+    const l = S.den && listDne(S.den); if (!l || l.stav === 'uzavren') return;
+    const val = id => { const x = $('#' + id, v); return x ? x.value : undefined; };
+    const ch = id => { const x = $('#' + id, v); return x ? x.checked : undefined; };
+    let zm = false; const set = (k, x) => { if (x !== undefined && l[k] !== x) { l[k] = x; zm = true; } };
+    set('stavSt', val('dz-stavst')); set('prace', val('dz-prace')); set('dodavky', val('dz-dod')); set('stroje', val('dz-stroje'));
+    if (ch('dz-pras') !== undefined) { const o = {ano: ch('dz-pras'), text: val('dz-prast') || ''}; if (kanon(o) !== kanon(l.prasnost)) { l.prasnost = o; zm = true; } }
+    if (ch('dz-pris') !== undefined) { const o = {ano: ch('dz-pris'), text: val('dz-prist') || ''}; if (kanon(o) !== kanon(l.pristupnost)) { l.pristupnost = o; zm = true; } }
+    const lt = val('dz-lideruc'); if (lt !== undefined) { const ruc = lt.split('\n').map(s => s.trim()).filter(Boolean).map(s => { const [j, f] = s.split(/\s+[–-]\s+/); return {jmeno: (j || '').trim(), firma: (f || '').trim(), zdroj: 'rucne'}; }); const nove = (l.lide || []).filter(x => x.zdroj !== 'rucne').concat(ruc); if (kanon(nove) !== kanon(l.lide || [])) { l.lide = nove; zm = true; } }
+    const pt = val('dz-pocruc'); if (pt !== undefined && (!l.pocasi || l.pocasi.rucne) && pt.trim() !== ((l.pocasi && l.pocasi.text) || '')) { l.pocasi = pt.trim() ? {rucne: true, text: pt.trim()} : null; zm = true; }
+    return zm;
+  }
+  function vykresli(el) {
+    const fa = document.activeElement, fid = fa && el.contains(fa) && fa.id, sel = fid && fa.selectionStart != null ? [fa.selectionStart, fa.selectionEnd] : null;
+    if (grab()) H.commitTise();
+    el.innerHTML = `<div class="dz-wrap">${S.tab === 'uvod' ? uvodHtml() : S.den ? listHtml(S.den) : prehledHtml()}</div>`;
+    bind(el);
+    if (fid) { const x = $('#' + fid, el); if (x) { x.focus(); if (sel && x.setSelectionRange) try { x.setSelectionRange(sel[0], sel[1]); } catch (e) {} } }
+  }
+  const navHtml = () => `<div class="dz-nav seg" role="tablist"><button type="button" data-dzt="zapis" aria-pressed="${S.tab === 'zapis'}">✎ Nový záznam</button><button type="button" data-dzt="listy" aria-pressed="${S.tab === 'listy'}">📘 Denní listy</button><button type="button" data-dzt="uvod" aria-pressed="${S.tab === 'uvod'}">📄 Úvodní listy</button></div>`;
+
+  function stavDne(d) {
+    const l = listDne(d);
+    if (l && l.stav === 'uzavren') { const kv = (l.podpisy || []).some(p => p.typ === 'kvalif'); return {k: kv ? 'podepsan' : 'uzavren', t: kv ? '✅ Podepsáno kvalifikovaně' : '🔒 Uzavřeno', l}; }
+    const dnes = iso(new Date()), lhuta = dalsiPracovni(d);
+    return {k: dnes > lhuta ? 'pozde' : 'otevren', t: dnes > lhuta ? '⚠ Po lhůtě – uzavřete' : '✎ Otevřený', l};
+  }
+  function prehledHtml() {
+    const dnes = iso(new Date()), P = H.projekt(), u = P.denikUvod || {};
+    const dny = new Set([dnes]); D().diary.forEach(e => { if (isZapis(e) && e.date) dny.add(e.date); if (e.kind === 'denlist') dny.add(e.date); });
+    const vse = [...dny].filter(d => d <= dnes).sort().reverse();
+    const nUz = uzavrene().length, posl = uzavrene().slice(-1)[0];
+    const rows = vse.map(d => {
+      const s = stavDne(d), l = s.l, z = s.k === 'uzavren' || s.k === 'podepsan' ? (l.zaznamy || []) : zaznamyListu(d).filter(e => e.date === d);
+      return `<div class="za-row dz-row ${s.k}" data-dzd="${d}" role="button" tabindex="0">
+        <span class="dz-cis">${l && l.cislo ? `<small>list č.</small><b>${l.cislo}</b>` : '<small>list</small><b>–</b>'}</span>
+        <div class="za-m"><div class="za-1"><b>${esc(fmt(d))}</b> <span class="hcap">${DOW[pd(d).getDay()]}</span> <span class="dz-st ${s.k}">${s.t}</span></div>
+        <div class="za-2">${z.length} ${z.length === 1 ? 'záznam' : z.length > 1 && z.length < 5 ? 'záznamy' : 'záznamů'}${l && l.pocasi ? ' · ' + esc(l.pocasi.text || pocasiTxt(l.pocasi)) : ''}${l && (l.lide || []).length ? ' · ' + l.lide.length + ' lidí na stavbě' : ''}</div></div>
+        <div class="za-d">${l && l.uzavrenAt ? `<small>uzavřel ${esc(l.uzavrel || '')}<br>${esc(kdyCas(l.uzavrenAt))}</small>` : ''}</div></div>`;
+    }).join('');
+    return `${navHtml()}
+      <div class="card dz-head"><div><h3>Stavební deník – denní listy</h3><p class="hcap">${esc(u.nazev || P.name || '')} · jeden deník pro všechny firmy na stavbě · záznamy se píší v „Nový záznam“, tady se den zkontroluje, doplní a <b>uzavře</b>. Uzavřený list už nejde přepsat ani smazat (oprava jen novým záznamem).</p></div>
+        <div class="dz-kpi"><span><b>${nUz}</b><small>uzavřených listů</small></span><span><b>${posl ? esc(fmt(posl.date)) : '–'}</b><small>poslední uzavřený</small></span></div></div>
+      ${!u.predaniStaveniste ? `<div class="card dz-warn"><p style="margin:0">Deník se vede od <b>předání staveniště</b>. Doplňte datum v Úvodních listech.</p></div>` : ''}
+      <div class="card dz-list">${rows || '<p class="hcap">Zatím žádné záznamy.</p>'}</div>`;
+  }
+
+  function lideSouhrn(l) {
+    const byF = {}; (l.lide || []).forEach(x => { (byF[x.firma || 'Bez firmy'] = byF[x.firma || 'Bez firmy'] || []).push(x); });
+    return Object.keys(byF).sort((a, b) => a.localeCompare(b, 'cs')).map(f => `<div><b>${esc(f)}</b> <span class="hcap">(${byF[f].length})</span><br>${byF[f].map(x => esc(x.jmeno) + (x.funkce ? ` <span class="hcap">${esc(x.funkce)}</span>` : '')).join(', ')}</div>`).join('') || '<span class="hcap">Zatím nikdo.</span>';
+  }
+  function lideHtml(l, ro) {
+    const doch = (l.lide || []).filter(x => x.zdroj !== 'rucne'), ruc = (l.lide || []).filter(x => x.zdroj === 'rucne');
+    return `<div class="dz-lide">${lideSouhrn(l)}</div>
+      ${ro ? '' : `<div class="dz-act"><button type="button" class="btn" id="dz-doch">⏱ Načíst z Docházky</button><span class="hcap">${doch.length ? doch.length + ' z Docházky' : 'zákon chce jména, ne jen počty'}</span></div>
+      <label class="dz-l" for="dz-lideruc">Další lidé ručně (jeden na řádek: Jméno Příjmení – Firma)</label><textarea id="dz-lideruc" rows="2" placeholder="Jan Novák – Akant s.r.o.">${esc(ruc.map(x => x.jmeno + (x.firma ? ' – ' + x.firma : '')).join('\n'))}</textarea>`}`;
+  }
+  function zaznamHtml(z, ro, list) {
+    const e = D().diary.find(x => x.id === z.id), zmenen = list && e && kanon(snimek(e)) !== kanon(z);
+    const opr = D().diary.filter(x => isZapis(x) && x.oprava === z.id);
+    const pozde = list && z.date !== list.date;
+    return `<div class="dz-z${z.oprava ? ' opr' : ''}"><div class="dz-zh"><b>${esc(z.by)}</b>${z.strana ? `<span class="hcap">📘 ${esc(z.strana)}</span>` : ''}<span class="dtyp">${esc(H.typNazev(z.typ))}</span><span class="hcap">${esc(z.at ? new Date(z.at).toLocaleTimeString('cs-CZ', {hour: '2-digit', minute: '2-digit'}) : '')}${pozde ? ' · dodatečný záznam k ' + esc(fmt(z.date)) : ''}</span>
+      <span class="sp"></span>${e ? `<button type="button" class="btn dz-sm" data-dzo="${esc(z.id)}">Otevřít</button>` : ''}${list && !ro && lzePsat() ? `<button type="button" class="btn dz-sm" data-dzopr="${esc(z.id)}">Oprava…</button>` : ''}</div>
+      ${z.oprava ? `<div class="dz-ref">↩ Oprava k záznamu ${esc((() => { const o = D().diary.find(x => x.id === z.oprava); const lo = o && zamek(o); return o ? fmt(o.date) + (lo ? ' (list č. ' + lo.cislo + ')' : '') : ''; })())}</div>` : ''}
+      <div class="dz-zt">${esc(z.text)}</div>${(z.mista || []).length ? `<div class="hcap">📍 ${esc(z.mista.join('; '))}</div>` : ''}${(z.att || []).length ? `<div class="hcap">📎 ${z.att.length} ${z.att.length === 1 ? 'příloha' : 'přílohy'}</div>` : ''}
+      ${opr.length ? `<div class="dz-ref">✎ Opraveno: ${opr.map(o => esc(fmt(o.date) + ' ' + (o.by || ''))).join(', ')} – platí i původní znění</div>` : ''}
+      ${zmenen ? `<div class="dz-bad">⚠ Záznam byl po uzavření změněn mimo deník. Platí znění v tomto listu.</div>` : ''}</div>`;
+  }
+  function sekce(pis, nadpis, obsah) { return `<section class="dz-sec"><div class="dz-sh"><span>${pis}</span><h4>${nadpis}</h4></div>${obsah}</section>`; }
+  function listHtml(d) {
+    const l0 = listDne(d), uz = l0 && l0.stav === 'uzavren', ro = uz || !lzePsat(), l = l0 || {date: d, lide: [], prasnost: {}, pristupnost: {}, podpisy: []};
+    const P = H.projekt(), u = P.denikUvod || {};
+    const zz = uz ? (l.zaznamy || []) : zaznamyListu(d).map(snimek);
+    const b1 = zz.filter(z => ['prace', 'dodavka'].includes(z.typ || 'prace')), b2 = zz.filter(z => !['prace', 'dodavka'].includes(z.typ || 'prace'));
+    const ta = (id, val, ph, rows) => ro ? `<div class="dz-ro">${esc(val) || '<span class="hcap">–</span>'}</div>` : `<textarea id="${id}" rows="${rows || 2}" placeholder="${esc(ph)}">${esc(val || '')}</textarea>`;
+    const chk = (id, o, lab, ph) => ro ? `<div class="dz-ro">${o && o.ano ? '☑ ' : '☐ '}${esc(lab)}${o && o.text ? ': ' + esc(o.text) : ''}</div>` : `<label class="dz-chk"><input type="checkbox" id="${id}"${o && o.ano ? ' checked' : ''}> ${esc(lab)}</label><input id="${id}t" value="${esc((o && o.text) || '')}" placeholder="${esc(ph)}">`;
+    const pocasi = l.pocasi ? (l.pocasi.rucne ? l.pocasi.text : pocasiTxt(l.pocasi)) : '';
+    const s = stavDne(d), kv = (l.podpisy || []).filter(p => p.typ === 'kvalif');
+    const podpisy = (l.podpisy || []).map(p => `<div class="dz-pod ${p.typ}"><b>${p.typ === 'kvalif' ? '✅ Kvalifikovaný podpis' : p.typ === 'vyjadreni' ? '💬 Vyjádření' : '✍ Podpis v aplikaci'}</b> ${esc(p.kdo || '')}${p.role ? ` <span class="hcap">(${esc(p.role)})</span>` : ''} <span class="hcap">${esc(kdyCas(p.at))}</span>
+      ${p.typ === 'kvalif' ? `<div class="hcap">Certifikát: ${esc(p.cert || 'neznámý')}${p.vydavatel ? ' · vydal ' + esc(p.vydavatel) : ''} · ${p.razitko ? 's časovým razítkem ✓' : '<span style="color:var(--red)">bez časového razítka</span>'}${p.soubor && p.soubor.url ? ` · <a href="${esc(p.soubor.url)}" target="_blank" rel="noopener">podepsané PDF</a>` : ''}${p.shoda === false ? ' · <span style="color:var(--red)">PDF není z tohoto listu?</span>' : ''}</div>` : ''}${p.text ? `<div>${esc(p.text)}</div>` : ''}</div>`).join('');
+    return `${navHtml()}
+      <div class="card dz-list-h"><button type="button" class="btn" id="dz-zpet">← Všechny listy</button>
+        <div class="dz-lt"><small>Stavební deník · ${esc(u.nazev || P.name || '')}</small><h3>Denní list ${l.cislo ? 'č. ' + l.cislo : '(číslo dostane při uzavření)'} · ${esc(fmt(d))} <span class="hcap">${DOW[pd(d).getDay()]}</span></h3></div>
+        <span class="dz-st ${s.k}">${s.t}</span>
+        <div class="dz-ha">${d > '0' ? `<button type="button" class="btn" data-dzpv="-1" title="Předchozí den">‹</button><button type="button" class="btn" data-dzpv="1" title="Další den">›</button>` : ''}<button type="button" class="btn" id="dz-pdf">⬇ PDF</button></div></div>
+      ${uz ? `<div class="card dz-lock">🔒 List je uzavřený ${esc(kdyCas(l.uzavrenAt))} (${esc(l.uzavrel || '')}). Nic v něm nejde přepsat ani smazat. Opravu napíšete novým záznamem tlačítkem „Oprava…“. <span class="hcap" id="dz-hash">Otisk: ${esc((l.hash || '').slice(0, 16))}… ověřuji…</span></div>` : ''}
+      <div class="dz-grid"><div>
+      ${sekce('B.1 a)', 'Jména osob pracujících na staveništi', lideHtml(l, ro))}
+      ${sekce('B.1 b)', 'Počasí a stav staveniště', `${ro ? `<div class="dz-ro">${esc(pocasi) || '<span class="hcap">–</span>'}</div>` : `<div class="dz-act"><button type="button" class="btn" id="dz-poc">☁ Načíst počasí</button><span class="hcap">${l.pocasi && !l.pocasi.rucne ? esc(pocasi) : 'ráno · poledne · večer'}</span></div>${!l.pocasi || l.pocasi.rucne ? `<input id="dz-pocruc" value="${esc(l.pocasi ? l.pocasi.text : '')}" placeholder="nebo napište ručně: polojasno, ráno 3 °C, poledne 8 °C">` : ''}`}
+        <label class="dz-l">Stav staveniště</label>${ta('dz-stavst', l.stavSt, 'např. staveniště uklizené, příjezd volný, lešení dvorní fasáda')}`)}
+      ${sekce('B.1 c, d)', 'Provedené práce a dodávky', `${b1.length ? b1.map(z => zaznamHtml(z, ro, uz ? l : null)).join('') : '<p class="hcap">Žádný záznam o pracích. Napište ho v „Nový záznam“.</p>'}
+        <label class="dz-l">Množství a časový postup (doplnění)</label>${ta('dz-prace', l.prace, 'např. omítky 4. NP 120 m², dokončeno 60 %')}
+        <label class="dz-l">Dodávky materiálu, uskladnění, zabudování (č. dodacího listu)</label>${ta('dz-dod', l.dodavky, 'např. sádrokarton Knauf 80 desek, DL 2026-1145, uskladněno 1. PP')}`)}
+      ${sekce('B.1 e–g)', 'Mechanizace, prašnost, přístupnost', `<label class="dz-l">Nasazená mechanizace</label>${ta('dz-stroje', l.stroje, 'např. autojeřáb Liebherr 8–12 h, minibagr', 1)}
+        ${chk('dz-pras', l.prasnost, 'Opatření proti prašnosti', 'jaká: kropení, plachty, čištění vozovky…')}${chk('dz-pris', l.pristupnost, 'Opatření k zajištění přístupnosti', 'jaká: průchod pro chodce, nájezd…')}`)}
+      ${sekce('B.2', 'Další záznamy (kontroly, zakrytí, změny, vícepráce, úrazy…)', b2.length ? b2.map(z => zaznamHtml(z, ro, uz ? l : null)).join('') : '<p class="hcap">Žádné.</p>')}
+      </div><div>
+      ${sekce('C', 'Uzavření a podpisy', `${podpisy || '<p class="hcap">Zatím nikdo nepodepsal.</p>'}
+        ${!uz ? (lzeUzavrit() ? `<button type="button" class="btn primary dz-big" id="dz-uzavri">🔒 Uzavřít a podepsat den</button><p class="hcap">Po uzavření dostane list číslo ${uzavrene().length + 1}, zamkne se a uloží se jeho otisk. Uzavírá stavbyvedoucí / vedení stavby.</p>` : '<p class="hcap">Uzavírá stavbyvedoucí nebo vedení stavby.</p>')
+          : `<div class="dz-podb"><button type="button" class="btn" id="dz-vyj">💬 Podepsat / vyjádřit se (TDS, investor…)</button>
+             <button type="button" class="btn primary" id="dz-kvdl">⬇ Stáhnout PDF k podpisu</button>
+             <label class="btn" for="dz-kvup">⬆ Nahrát podepsané PDF</label><input type="file" id="dz-kvup" accept="application/pdf,.pdf" hidden></div>
+             <p class="hcap">Kvalifikovaný podpis: PDF podepište v Adobe Readeru (Všechny nástroje → Použít certifikát → Digitálně podepsat) certifikátem PostSignum na tokenu nebo autorizačním razítkem ČKAIT, s časovým razítkem. Pak ho sem nahrajte – uloží se na Disk Google k listu.${kv.length ? '' : ' Zatím chybí.'}</p>`}`)}
+      ${sekce('i', 'Kontrola podle zákona', kontrolaHtml(l, zz, u))}
+      </div></div>`;
+  }
+  function kontrolaHtml(l, zz, u) {
+    const ok = (b, t) => `<li class="${b ? 'ok' : 'no'}">${b ? '✓' : '✗'} ${t}</li>`;
+    return `<ul class="dz-kon">${[
+      ok((l.lide || []).length, 'jména lidí na staveništi'), ok(!!l.pocasi, 'počasí'), ok(!!(l.stavSt || '').trim(), 'stav staveniště'), ok(zz.some(z => (z.typ || 'prace') === 'prace') || (l.prace || '').trim(), 'popis provedených prací'),
+      ok(true, 'dodávky (nepovinné, když nebyly)'), ok(true, 'mechanizace (nepovinné, když nebyla)'), ok(l.prasnost && (l.prasnost.ano || l.prasnost.text), 'prašnost (zaškrtněte, nebo napište „nebylo třeba“)'), ok(l.pristupnost && (l.pristupnost.ano || l.pristupnost.text), 'přístupnost (zaškrtněte, nebo napište „nebylo třeba“)'),
+      ok(l.stav === 'uzavren', 'uzavřeno nejpozději další pracovní den'), ok((l.podpisy || []).some(p => p.typ === 'kvalif'), 'kvalifikovaný podpis stavbyvedoucího'), ok(!!u.predaniStaveniste, 'úvodní listy: datum předání staveniště')].join('')}</ul>`;
+  }
+
+  // ---------- úvodní listy (část A) ----------
+  function uvodData() {
+    const P = H.projekt(), u = Object.assign({}, P.denikUvod || {});
+    const fy = H.firmy(), lide = H.clenove();
+    const najdi = re => lide.filter(c => re.test((c.roleNazev || '') + ' ' + (c.pozice || '') + ' ' + (c.funkce || '')));
+    return {P, u, fy, lide,
+      nazev: u.nazev || P.name || '', misto: [P.ulice, [P.psc, P.mesto].filter(Boolean).join(' ')].filter(Boolean).join(', '),
+      stavebnik: u.stavebnik || P.investor || '', zhotovitel: u.zhotovitel || P.company || '',
+      sv: u.stavbyvedouci || (najdi(/stavbyved/i)[0] || {}).jmeno || '',
+      tds: u.tds || najdi(/TDS|technický dozor/i).map(c => c.jmeno + (c.firma ? ' (' + c.firma + ')' : '')).join(', '),
+      ad: u.ad || najdi(/autorsk|architekt|projektant/i).map(c => c.jmeno + (c.firma ? ' (' + c.firma + ')' : '')).join(', '),
+      zapisuji: lide.filter(c => c.zapisuje), dok: H.dokumentace()};
+  }
+  function uvodHtml() {
+    const x = uvodData(), u = x.u, ed = S.uvodEd && H.adm() && !H.ro();
+    const f = (k, lab, val, ph, cls) => `<div class="dz-f ${cls || ''}"><label for="du-${k}">${lab}</label>${ed ? `<input id="du-${k}" value="${esc(u[k] != null ? u[k] : val || '')}" placeholder="${esc(ph || '')}">` : `<div class="dz-ro">${esc(u[k] || val || '') || '<span class="dz-chybi">doplnit</span>'}</div>`}</div>`;
+    const zm = Array.isArray(u.zmeny) ? u.zmeny : [];
+    return `${navHtml()}
+      <div class="card dz-head"><div><h3>Úvodní listy stavebního deníku</h3><p class="hcap">Příloha č. 12, část A. Většina se vyplní sama z Detailu stavby, Firem a Role a lidé. Doplňte jen to, co je označené „doplnit“.</p></div>
+        <div class="dz-ha">${H.adm() && !H.ro() ? (ed ? '<button type="button" class="btn primary" id="du-ulozit">Uložit</button><button type="button" class="btn" id="du-zrusit">Zrušit</button>' : '<button type="button" class="btn" id="du-upravit">✎ Upravit</button>') : ''}<button type="button" class="btn" id="du-pdf">⬇ PDF úvodních listů</button></div></div>
+      <div class="dz-grid"><div>
+      ${sekce('A a)', 'Stavba podle povolení', f('nazev', 'Název stavby', x.nazev) + `<div class="dz-r3">${f('povVydal', 'Povolení vydal (úřad)', '', 'MČ Praha 1, odbor výstavby')}${f('povDatum', 'Datum vydání', '', '12. 3. 2025')}${f('povCj', 'Číslo jednací', '', 'UMCP1/123456/2025')}</div>`)}
+      ${sekce('A b)', 'Místo stavby', `<div class="dz-r3">${f('misto', 'Adresa', x.misto)}${f('parcela', 'Parcelní číslo', '', 'parc. č. 123/4')}${f('ku', 'Katastrální území', '', 'Nové Město')}</div>`)}
+      ${sekce('A c)', 'Účastníci výstavby', `<div class="dz-r2">${f('stavebnik', 'Stavebník (investor)', x.stavebnik)}${f('zhotovitel', 'Zhotovitel', x.zhotovitel)}</div>${f('projektant', 'Projektant (firma, sídlo)', '', 'HILL Architects s.r.o., Praha')}
+        <label class="dz-l">Poddodavatelé (z Firem)</label><div class="dz-ro dz-small">${x.fy.map(fm => `<div><b>${esc(fm.firma || '')}</b>${fm.ico ? ' · IČO ' + esc(fm.ico) : ''}${fm.sidlo || fm.adresa ? ' · ' + esc(fm.sidlo || fm.adresa) : ''}</div>`).join('') || '–'}</div>`)}
+      ${sekce('A d)', 'Odborné vedení provádění stavby', `<div class="dz-r3">${f('stavbyvedouci', 'Stavbyvedoucí', x.sv)}${f('autorizace', 'Autorizace ČKAIT č.', '', '0001234')}${f('obor', 'Obor autorizace', '', 'pozemní stavby')}</div>${f('opravneni', 'Rozsah oprávnění a odpovědnosti', '', 'řízení provádění celé stavby')}`)}
+      ${sekce('A e)', 'Technický a autorský dozor', `<div class="dz-r2">${f('tds', 'Technický dozor stavebníka', x.tds)}${f('ad', 'Autorský dozor', x.ad)}</div>`)}
+      </div><div>
+      ${sekce('A f)', 'Další osoby oprávněné zapisovat (§ 166 odst. 2)', `<div class="dz-ro dz-small">${x.zapisuji.map(c => `<div><b>${esc(c.jmeno)}</b> · ${esc(c.roleNazev || c.funkce || '')}${c.firma ? ' · ' + esc(c.firma) : ''}</div>`).join('') || '–'}</div><p class="hcap">Podle Správa stavby → Role a lidé (kdo do Deníku zapisuje).</p>`)}
+      ${sekce('A g)', 'Projektová a technická dokumentace', `<div class="dz-ro dz-small">${x.dok.slice(0, 40).map(d => `<div>${esc(d)}</div>`).join('') || '–'}${x.dok.length > 40 ? `<div class="hcap">… a dalších ${x.dok.length - 40}</div>` : ''}</div><p class="hcap">Ze záložky Dokumentace (včetně změn – nové verze výkresů).</p>`)}
+      ${sekce('A h)', 'Dokumenty a doklady ke stavbě', ed ? `<textarea id="du-doklady" rows="4" placeholder="Smlouva o dílo ze dne…, stavební povolení…, protokol o předání staveniště…">${esc(u.doklady || '')}</textarea>` : `<div class="dz-ro">${esc(u.doklady || '') || '<span class="dz-chybi">doplnit</span>'}</div>`)}
+      ${sekce('', 'Vedení deníku', `<div class="dz-r2">${f('predaniStaveniste', 'Předání staveniště (deník se vede od)', '', '2025-04-01')}${f('dokonceni', 'Dokončení / uzavření deníku', '', '')}</div>`)}
+      ${sekce('A i)', 'Změny zhotovitelů a odpovědných osob', `${zm.length ? zm.map(z => `<div class="dz-small"><b>${esc(z.datum)}</b> · ${esc(z.co)}: ${esc(z.z || '–')} → ${esc(z.na)} <span class="hcap">(${esc(z.kdo || '')})</span></div>`).join('') : '<p class="hcap">Zatím žádné. Změna stavbyvedoucího, TDS, zhotovitele nebo autorského dozoru se sem zapíše sama s datem.</p>'}`)}
+      ${sekce('', 'Podpisy a razítka osob podle § 155', `<p class="hcap">Osoby s vybranými činnostmi (stavbyvedoucí, autorizovaný TDS…) prokazují oprávnění razítkem a podpisem. Elektronicky: PDF úvodních listů podepište autorizačním razítkem ČKAIT a nahrajte.</p>
+        ${(u.podpisy || []).map(p => `<div class="dz-pod kvalif"><b>✅ ${esc(p.cert || p.kdo || '')}</b> <span class="hcap">${esc(kdyCas(p.at))}${p.razitko ? ' · s časovým razítkem' : ''}</span>${p.soubor && p.soubor.url ? ` · <a href="${esc(p.soubor.url)}" target="_blank" rel="noopener">PDF</a>` : ''}</div>`).join('')}
+        ${H.ro() ? '' : `<label class="btn" for="du-kvup">⬆ Nahrát podepsané PDF úvodních listů</label><input type="file" id="du-kvup" accept="application/pdf,.pdf" hidden>`}`)}
+      </div></div>`;
+  }
+  const UVOD_POLE = ['nazev', 'povVydal', 'povDatum', 'povCj', 'misto', 'parcela', 'ku', 'stavebnik', 'zhotovitel', 'projektant', 'stavbyvedouci', 'autorizace', 'obor', 'opravneni', 'tds', 'ad', 'predaniStaveniste', 'dokonceni'];
+  const SLEDOVAT = {zhotovitel: 'Zhotovitel', stavbyvedouci: 'Stavbyvedoucí', tds: 'Technický dozor', ad: 'Autorský dozor'};
+  function ulozUvod() {
+    const P = H.projekt(), x = uvodData(), stare = Object.assign({}, P.denikUvod || {}), u = Object.assign({}, stare);
+    const auto = {nazev: x.nazev, misto: x.misto, stavebnik: x.stavebnik, zhotovitel: x.zhotovitel, stavbyvedouci: x.sv, tds: x.tds, ad: x.ad};
+    UVOD_POLE.forEach(k => { const el = $('#du-' + k); if (el) u[k] = el.value.trim(); });
+    const dk = $('#du-doklady'); if (dk) u.doklady = dk.value.trim();
+    const zm = Array.isArray(u.zmeny) ? u.zmeny.slice() : [], dnes = iso(new Date());
+    Object.keys(SLEDOVAT).forEach(k => { const z = stare[k] || auto[k] || '', na = u[k] || ''; if ((stare[k] || stare._zalozeno) && z !== na && na) zm.push({datum: dnes, co: SLEDOVAT[k], z, na, kdo: H.kdo()}); });
+    u.zmeny = zm; u._zalozeno = u._zalozeno || dnes;
+    H.ulozProjekt('denikUvod', u); S.uvodEd = false; H.toast('Úvodní listy uloženy');
+  }
+
+  // ---------- uzavření ----------
+  async function uzavri(d) {
+    const l = zalozList(d); grab();
+    const zz = zaznamyListu(d), prev = uzavrene().slice(-1)[0];
+    Object.assign(l, {stav: 'uzavren', cislo: (prev ? prev.cislo || 0 : 0) + 1, zaznamy: zz.map(snimek), uzavrel: H.kdo(), uzavrenAt: new Date().toISOString(), prevHash: prev ? prev.hash || '' : '', stavba: (H.projekt().denikUvod || {}).nazev || H.projekt().name || ''});
+    l.hash = await sha(kanon(obsahListu(l)));
+    l.podpisy = (l.podpisy || []).concat([{typ: 'prosty', kdo: H.kdo(), role: H.roleNazev(), at: l.uzavrenAt}]);
+    H.commit(); H.toast('List č. ' + l.cislo + ' uzavřen a zamčen');
+  }
+  async function overHash(l) {
+    const h = await sha(kanon(obsahListu(l))); const prev = uzavrene().find(x => x.cislo === (l.cislo || 0) - 1);
+    return {ok: h === l.hash, retez: !prev || prev.hash === (l.prevHash || '')};
+  }
+
+  // ---------- PDF ----------
+  async function pdfListu(l, d) {
+    const P = H.projekt(), u = P.denikUvod || {}, zz = l.stav === 'uzavren' ? (l.zaznamy || []) : zaznamyListu(d).map(snimek);
+    const title = 'Stavební deník – ' + (u.nazev || P.name || '') + ' – denní list ' + (l.cislo ? 'č. ' + l.cislo : '(neuzavřený)') + ' – ' + fmt(d) + (l.hash ? ' – otisk ' + l.hash : '');
+    const bl = [{h: 'Stavební deník · denní list ' + (l.cislo ? 'č. ' + l.cislo : '(neuzavřený – jen náhled)')}, {kv: [['Stavba', u.nazev || P.name || ''], ['Datum', fmt(d) + ' (' + DOW[pd(d).getDay()] + ')'], ['Zhotovitel', u.zhotovitel || P.company || '']]},
+      {s: 'B.1 a) Osoby pracující na staveništi'}, {p: (l.lide || []).map(x => x.jmeno + (x.firma ? ' (' + x.firma + ')' : '')).join(', ') || '–'},
+      {s: 'B.1 b) Počasí a stav staveniště'}, {p: (l.pocasi ? (l.pocasi.rucne ? l.pocasi.text : pocasiTxt(l.pocasi)) : '–') + (l.stavSt ? '\nStav staveniště: ' + l.stavSt : '')},
+      {s: 'B.1 c–d) Provedené práce a dodávky'}, ...zz.filter(z => ['prace', 'dodavka'].includes(z.typ || 'prace')).map(z => ({z})), {p: [l.prace ? 'Množství a postup: ' + l.prace : '', l.dodavky ? 'Dodávky: ' + l.dodavky : ''].filter(Boolean).join('\n') || ''},
+      {s: 'B.1 e–g) Mechanizace, prašnost, přístupnost'}, {p: ['Mechanizace: ' + (l.stroje || '–'), 'Prašnost: ' + (l.prasnost && l.prasnost.ano ? 'ano' : 'ne') + (l.prasnost && l.prasnost.text ? ' – ' + l.prasnost.text : ''), 'Přístupnost: ' + (l.pristupnost && l.pristupnost.ano ? 'ano' : 'ne') + (l.pristupnost && l.pristupnost.text ? ' – ' + l.pristupnost.text : '')].join('\n')},
+      {s: 'B.2 Další záznamy'}, ...(zz.filter(z => !['prace', 'dodavka'].includes(z.typ || 'prace')).map(z => ({z}))), {p: zz.some(z => !['prace', 'dodavka'].includes(z.typ || 'prace')) ? '' : '–'},
+      {s: 'C Uzavření a podpisy'}, {p: l.stav === 'uzavren' ? `Uzavřel ${l.uzavrel || ''} dne ${kdyCas(l.uzavrenAt)}. Po uzavření nelze list měnit; opravy se zapisují novým záznamem.\n` + (l.podpisy || []).filter(p => p.typ !== 'kvalif').map(p => (p.typ === 'vyjadreni' ? 'Vyjádření: ' : 'Podpis v aplikaci: ') + p.kdo + (p.role ? ' (' + p.role + ')' : '') + ' ' + kdyCas(p.at) + (p.text ? ' – ' + p.text : '')).join('\n') : 'List není uzavřený.'},
+      {p: l.hash ? `Otisk listu SHA-256: ${l.hash}\nOtisk předchozího listu: ${l.prevHash || '– (první list)'}` : '', small: true}];
+    return renderPdf(bl, title);
+  }
+  async function pdfUvodu() {
+    const x = uvodData(), u = x.u, title = 'Stavební deník – úvodní listy – ' + x.nazev;
+    const bl = [{h: 'Stavební deník · úvodní listy'}, {s: 'A a) Stavba podle povolení'}, {kv: [['Název stavby', x.nazev], ['Povolení vydal', u.povVydal || ''], ['Datum vydání', u.povDatum || ''], ['Číslo jednací', u.povCj || '']]},
+      {s: 'A b) Místo stavby'}, {kv: [['Adresa', u.misto || x.misto], ['Parcelní číslo', u.parcela || ''], ['Katastrální území', u.ku || '']]},
+      {s: 'A c) Účastníci výstavby'}, {kv: [['Stavebník', x.stavebnik], ['Zhotovitel', x.zhotovitel], ['Projektant', u.projektant || '']]}, {p: 'Poddodavatelé: ' + (x.fy.map(f => f.firma + (f.ico ? ' (IČO ' + f.ico + ')' : '')).join('; ') || '–')},
+      {s: 'A d) Odborné vedení provádění stavby'}, {kv: [['Stavbyvedoucí', x.sv], ['Autorizace ČKAIT č.', u.autorizace || ''], ['Obor', u.obor || ''], ['Rozsah oprávnění', u.opravneni || '']]},
+      {s: 'A e) Technický a autorský dozor'}, {kv: [['Technický dozor', x.tds], ['Autorský dozor', x.ad]]},
+      {s: 'A f) Další osoby oprávněné zapisovat'}, {p: x.zapisuji.map(c => c.jmeno + ' – ' + (c.roleNazev || c.funkce || '') + (c.firma ? ', ' + c.firma : '')).join('\n') || '–'},
+      {s: 'A g) Projektová dokumentace'}, {p: x.dok.join('\n') || '–', small: true}, {s: 'A h) Dokumenty a doklady'}, {p: u.doklady || '–'},
+      {s: 'A i) Změny zhotovitelů a odpovědných osob'}, {p: (u.zmeny || []).map(z => z.datum + ' ' + z.co + ': ' + (z.z || '–') + ' → ' + z.na).join('\n') || '–'},
+      {kv: [['Předání staveniště', u.predaniStaveniste || ''], ['Dokončení', u.dokonceni || '']]}];
+    return renderPdf(bl, title);
+  }
+  async function renderPdf(bl, title) {
+    const PW = 595, PH = 842, M = 42, W = PW - 2 * M, doc = new H.PdfDoc(PW, PH), R = doc.F.R, B = doc.F.B, BOT = PH - M - 18;
+    let y = 0, n = 0;
+    const strana = () => { doc.page(); n++; y = M; doc.rect(M, y, 14, 14, '#F4D23C'); doc.text(M + 20, y + 11, 'Constructo · Stavební deník', {bold: true, size: 10}); doc.text(PW - M, y + 11, 'strana ' + n, {size: 8, color: '#777777', align: 'right'}); y += 26; };
+    const need = h => { if (y + h > BOT) strana(); };
+    strana();
+    for (const b of bl) {
+      if (b.h) { need(30); doc.text(M, y + 18, b.h, {bold: true, size: 16}); y += 30; }
+      else if (b.s) { need(26); y += 6; doc.rect(M, y, W, 18, '#111111'); doc.text(M + 6, y + 13, b.s, {bold: true, size: 9.5, color: '#ffffff'}); y += 24; }
+      else if (b.kv) { b.kv.forEach(([k, v]) => { const ls = H.wrapText(v || '–', R, 9.5, W - 150); need(ls.length * 13 + 4); doc.text(M, y + 10, k, {size: 9, color: '#666666'}); ls.forEach((t, i) => doc.text(M + 150, y + 10 + i * 13, t, {size: 9.5, bold: i === 0 && !!v})); y += ls.length * 13 + 4; }); }
+      else if (b.z) { const z = b.z, head = `${z.by}${z.strana ? ' · ' + z.strana : ''} · ${H.typNazev(z.typ)} · ${z.at ? new Date(z.at).toLocaleTimeString('cs-CZ', {hour: '2-digit', minute: '2-digit'}) : ''}${z.oprava ? ' · OPRAVA dřívějšího záznamu' : ''}`;
+        const ls = H.wrapText(z.text || '', R, 9.5, W - 10); need(16 + ls.length * 12.5); doc.text(M, y + 10, head, {bold: true, size: 9}); y += 14; ls.forEach(t => { need(13); doc.text(M + 8, y + 9, t, {size: 9.5}); y += 12.5; }); if ((z.mista || []).length) { need(12); doc.text(M + 8, y + 9, 'Místo: ' + z.mista.join('; '), {size: 8, color: '#666666'}); y += 12; } y += 5; }
+      else if (b.p != null && b.p !== '') { const sz = b.small ? 7.5 : 9.5, lh = b.small ? 10 : 12.5; H.wrapText(b.p, R, sz, W).forEach(t => { need(lh); doc.text(M, y + 9, t, {size: sz, color: b.small ? '#555555' : '#111111'}); y += lh; }); y += 4; }
+    }
+    void B;
+    return doc.bytes(title);
+  }
+  const stahni = (blob, name) => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500); };
+  const jmenoSouboru = (l, d) => ('Stavebni-denik-list-' + (l.cislo || 'nahled') + '-' + d + '.pdf');
+
+  // ---------- podepsané PDF: kontrola podpisu, certifikátu a časového razítka ----------
+  const hledej = (b, pat, od) => { outer: for (let i = od || 0; i <= b.length - pat.length; i++) { for (let j = 0; j < pat.length; j++) if (b[i + j] !== pat[j]) continue outer; return i; } return -1; };
+  function cnZDer(der) {
+    const out = [], OID = [0x06, 0x03, 0x55, 0x04, 0x03]; let i = 0;
+    while ((i = hledej(der, OID, i)) >= 0) { const t = der[i + 5], len = der[i + 6]; if ([0x0c, 0x13, 0x14, 0x1e].includes(t) && len < 128) { const s = der.slice(i + 7, i + 7 + len); out.push(t === 0x1e ? String.fromCharCode(...Array.from({length: len / 2}, (_, k) => (s[2 * k] << 8) | s[2 * k + 1])) : new TextDecoder().decode(s)); } i += 5; }
+    return out;
+  }
+  async function rozborPdf(buf, ocekavanyTitul) {
+    const b = new Uint8Array(buf), txt = new TextDecoder('latin1').decode(b);
+    if (!/\/ByteRange\s*\[/.test(txt) || !/\/Contents\s*</.test(txt)) return {podepsano: false};
+    const m = [...txt.matchAll(/\/Contents\s*<([0-9A-Fa-f]{200,})>/g)].pop();
+    const hex = m ? m[1].replace(/0+$/, '') : '', der = new Uint8Array((hex.match(/../g) || []).map(h => parseInt(h, 16)));
+    const cn = [...new Set(cnZDer(der))];
+    const razitko = hledej(der, [0x06, 0x0B, 0x2A, 0x86, 0x48, 0x86, 0xF7, 0x0D, 0x01, 0x09, 0x10, 0x02, 0x0E]) >= 0 || /\/SubFilter\s*\/ETSI\.RFC3161/.test(txt);
+    const vydavatel = cn.find(s => /PostSignum|Signum|CA|I\.CA|eIdentity|Bank ?iD|Qualified|QCA/i.test(s)) || '';
+    const cert = cn.find(s => s !== vydavatel && !/CA\b|Root|TSA|Time|Signum|Qualified|razítk/i.test(s)) || cn[0] || '';
+    let shoda = null;
+    if (ocekavanyTitul) { const u16 = '<FEFF' + [...ocekavanyTitul].map(c => { const k = c.codePointAt(0); return k > 0xffff ? '003F' : k.toString(16).padStart(4, '0'); }).join('') + '>'; shoda = txt.toLowerCase().includes(u16.toLowerCase()); }
+    return {podepsano: true, cert, vydavatel, razitko, shoda, sha: await sha(b)};
+  }
+  async function nahrajPodepsane(file, l, d, uvod) {
+    const buf = await file.arrayBuffer(), P = H.projekt(), u = P.denikUvod || {};
+    const titul = uvod ? null : 'Stavební deník – ' + (u.nazev || P.name || '') + ' – denní list ' + (l.cislo ? 'č. ' + l.cislo : '(neuzavřený)') + ' – ' + fmt(d) + (l.hash ? ' – otisk ' + l.hash : '');
+    const r = await rozborPdf(buf, titul);
+    if (!r.podepsano) { H.toast('V PDF není elektronický podpis. Podepište ho v Adobe Readeru certifikátem a nahrajte znovu.', 9000); return; }
+    let soubor = null;
+    try { const b64 = await new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(String(fr.result).split(',')[1]); fr.onerror = rej; fr.readAsDataURL(file); }); soubor = await H.ulozPdf((uvod ? 'Stavebni-denik-uvodni-listy' : jmenoSouboru(l, d).replace('.pdf', '')) + '-podepsano.pdf', b64, d || iso(new Date())); } catch (e) {}
+    const p = {typ: 'kvalif', kdo: r.cert || H.kdo(), cert: r.cert, vydavatel: r.vydavatel, razitko: r.razitko, shoda: r.shoda, sha: r.sha, soubor, nahral: H.kdo(), at: new Date().toISOString()};
+    if (uvod) { const nu = Object.assign({}, u, {podpisy: (u.podpisy || []).concat([p])}); H.ulozProjekt('denikUvod', nu); }
+    else { l.podpisy = (l.podpisy || []).concat([p]); H.commit(); }
+    H.toast(`Podpis uložen: ${r.cert || 'certifikát'}${r.razitko ? ', s časovým razítkem' : ', BEZ časového razítka'}${r.shoda === false ? '. Pozor: PDF nejspíš není z tohoto listu.' : ''}${soubor ? '' : '. Soubor se nepodařilo uložit na Disk (bez připojení?).'}`, 9000);
+  }
+
+  // po změně políčka jen obnoví souhrn lidí a kontrolu (bez překreslení – klik na tlačítko se neztratí)
+  function obnovKontrolu(el) {
+    const l = S.den && listDne(S.den); if (!l) return;
+    const k = $('.dz-kon', el); if (k) k.outerHTML = kontrolaHtml(l, zaznamyListu(S.den), H.projekt().denikUvod || {});
+    const li = $('.dz-lide', el); if (li) li.innerHTML = lideSouhrn(l);
+  }
+  // ---------- události ----------
+  function bind(el) {
+    el.querySelectorAll('[data-dzt]').forEach(b => b.onclick = () => { grab(); if (b.dataset.dzt === 'zapis') { H.tab('zapis'); return; } S.tab = b.dataset.dzt; S.den = ''; H.tab(S.tab); });
+    el.querySelectorAll('[data-dzd]').forEach(r => { const go = () => { S.den = r.dataset.dzd; H.prekresli(); }; r.onclick = go; r.onkeydown = e => { if (e.key === 'Enter') go(); }; });
+    const on = (id, f) => { const x = $('#' + id, el); if (x) x.onclick = f; };
+    on('dz-zpet', () => { grab(); H.commitTise(); S.den = ''; H.prekresli(); });
+    el.querySelectorAll('[data-dzpv]').forEach(b => b.onclick = () => { grab(); H.commitTise(); const n = addD(S.den, +b.dataset.dzpv); if (n <= iso(new Date())) { S.den = n; H.prekresli(); } });
+    el.querySelectorAll('[data-dzo]').forEach(b => b.onclick = () => H.otevriZaznam(b.dataset.dzo));
+    el.querySelectorAll('[data-dzopr]').forEach(b => b.onclick = () => H.oprava(b.dataset.dzopr));
+    el.querySelectorAll('.dz-wrap textarea, .dz-wrap input:not([type=file])').forEach(x => x.addEventListener('change', () => { if (S.den && !(listDne(S.den) || {}).stav) zalozList(S.den); if (grab()) { H.commitTise(); obnovKontrolu(el); } }));
+    on('dz-doch', async () => { const l = zalozList(S.den); H.toast('Načítám Docházku…'); const xs = await H.dochLide(S.den); if (!xs) { H.toast('Docházku se nepodařilo načíst (chybí připojení nebo oprávnění „Vidí docházku“). Doplňte lidi ručně.', 8000); return; } l.lide = xs.map(x => ({jmeno: x.jmeno, firma: x.firma, funkce: x.funkce || '', zdroj: 'dochazka', prichod: x.prichod || '', odchod: x.odchod || ''})).concat((l.lide || []).filter(x => x.zdroj === 'rucne')); H.commit(); H.toast(xs.length ? 'Načteno ' + xs.length + ' lidí z Docházky' : 'V Docházce ten den nikdo není.'); });
+    on('dz-poc', async () => { const l = zalozList(S.den); try { l.pocasi = await nactiPocasi(S.den); H.commit(); } catch (e) { H.toast('Počasí se nepodařilo načíst: ' + (e.message || '') + ' Napište ho ručně.', 7000); } });
+    on('dz-uzavri', () => { grab(); const l = zalozList(S.den), zz = zaznamyListu(S.den), chybi = [];
+      if (!(l.lide || []).length) chybi.push('jména lidí'); if (!l.pocasi) chybi.push('počasí'); if (!zz.length && !(l.prace || '').trim()) chybi.push('popis prací');
+      H.confirm('Uzavřít a podepsat ' + fmt(S.den) + '?', `<p>List dostane číslo <b>${uzavrene().length + 1}</b> a zamkne se i s ${zz.length} ${zz.length === 1 ? 'záznamem' : 'záznamy'}. <b>Potom už nic nepůjde přepsat ani smazat</b> – oprava jen novým záznamem „Oprava…“.</p>${zz.some(z => (z.date || '') < S.den) ? `<p style="color:#8a5a00">Do listu se zapíšou i ${zz.filter(z => (z.date || '') < S.den).length} dřívější neuzavřené záznamy jako <b>dodatečné</b> (s jejich původním datem). Chcete-li je mít v listu jejich dne, uzavřete nejdřív starší dny.</p>` : ''}${chybi.length ? `<p style="color:var(--red)">Chybí: ${esc(chybi.join(', '))}. Můžete uzavřít i tak, ale zákon je vyžaduje.</p>` : ''}<p class="hcap">Podepisujete jako <b>${esc(H.kdo())}</b> (podpis v aplikaci). Kvalifikovaný podpis přidáte potom přes „Stáhnout PDF k podpisu“.</p>`, '🔒 Uzavřít a podepsat', () => { uzavri(S.den); });
+    });
+    on('dz-vyj', () => H.confirm('Podepsat / vyjádřit se k listu', `<p class="hcap">Například TDS: „Souhlasím se zakrytím výztuže stropu 3. NP.“ nebo jen podpis bez textu. Podpis se připojí k listu, list samotný se nemění.</p><textarea id="dz-vyjt" rows="4" style="width:100%"></textarea>`, 'Podepsat', () => { const l = listDne(S.den); const t = ($('#dz-vyjt') || {}).value || ''; l.podpisy = (l.podpisy || []).concat([{typ: t.trim() ? 'vyjadreni' : 'prosty', kdo: H.kdo(), role: H.roleNazev(), text: t.trim(), at: new Date().toISOString()}]); H.commit(); }));
+    on('dz-pdf', async () => { grab(); const l = listDne(S.den) || {date: S.den}; stahni(await pdfListu(l, S.den), jmenoSouboru(l, S.den)); });
+    on('dz-kvdl', async () => { const l = listDne(S.den); stahni(await pdfListu(l, S.den), jmenoSouboru(l, S.den)); H.confirm('Jak PDF podepsat kvalifikovaně', `<ol class="dz-ol"><li>Otevřete stažené PDF v <b>Adobe Acrobat Reader</b>.</li><li>Zasuňte <b>token</b> s certifikátem PostSignum (nebo autorizačním razítkem ČKAIT).</li><li>Vpravo <b>Všechny nástroje → Použít certifikát → Digitálně podepsat</b>, tažením označte místo podpisu.</li><li>Vyberte svůj certifikát, zadejte PIN. Časové razítko PostSignum se přidá samo, když je nastavené (Předvolby → Podpisy → Časová razítka).</li><li>Uložte a sem klikněte <b>⬆ Nahrát podepsané PDF</b>.</li></ol>`, 'Rozumím', () => {}); });
+    const up = $('#dz-kvup', el); if (up) up.onchange = () => { const f = up.files[0]; if (f) nahrajPodepsane(f, listDne(S.den), S.den, false); up.value = ''; };
+    const up2 = $('#du-kvup', el); if (up2) up2.onchange = () => { const f = up2.files[0]; if (f) nahrajPodepsane(f, null, '', true); up2.value = ''; };
+    on('du-upravit', () => { S.uvodEd = true; H.prekresli(); });
+    on('du-zrusit', () => { S.uvodEd = false; H.prekresli(); });
+    on('du-ulozit', ulozUvod);
+    on('du-pdf', async () => stahni(await pdfUvodu(), 'Stavebni-denik-uvodni-listy.pdf'));
+    const hs = $('#dz-hash', el); if (hs) { const l = listDne(S.den); overHash(l).then(r => { hs.textContent = r.ok && r.retez ? `Otisk ${l.hash.slice(0, 16)}… ✓ list je beze změny a navazuje na předchozí` : r.ok ? '⚠ Otisk sedí, ale nenavazuje na předchozí list (chybí nebo se změnil předchozí list).' : '⚠ POZOR: obsah listu neodpovídá otisku – list byl po uzavření změněn mimo aplikaci.'; hs.style.color = r.ok && r.retez ? 'var(--green, #1e8e5a)' : 'var(--red)'; }); }
+  }
+
+  // ---------- styl ----------
+  const css = `.dz-nav{margin:0 0 10px;display:inline-flex;align-self:flex-start;width:max-content;max-width:100%}.dz-wrap .dz-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;text-align:left;padding:14px 16px;margin-bottom:10px}@media(max-width:800px){.dz-wrap .dz-head{grid-template-columns:1fr}}.dz-wrap .dz-list-h{display:flex;flex-direction:row;flex-wrap:wrap;gap:12px;align-items:center;text-align:left;padding:12px 16px;margin-bottom:10px}.dz-list-h .dz-lt{flex:1;min-width:260px}.dz-list-h h3{margin:2px 0 0}.dz-lock{display:block}.dz-head h3,.dz-list-h h3{margin:0 0 4px}
+  .dz-kpi{display:flex;gap:18px}.dz-kpi span{display:flex;flex-direction:column;align-items:center}.dz-kpi b{font-size:20px}.dz-kpi small{color:var(--muted,#6b7280);font-size:11px}
+  .dz-list{padding:6px}.dz-row{cursor:pointer}.dz-cis{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:54px;background:#111;color:#F4D23C;border-radius:10px;padding:4px 6px;margin-right:10px}.dz-cis small{font-size:9px;color:#ddd}.dz-cis b{font-size:18px}
+  .dz-st{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:8px;background:#eef0f2;color:#333}.dz-st.uzavren{background:#e8f0fb;color:#1f4f8f}.dz-st.podepsan{background:#e3f4ea;color:#1e7a4a}.dz-st.pozde{background:#fdeceb;color:#b3261e}
+  .dz-row.pozde .dz-cis{background:#b3261e;color:#fff}.dz-warn{padding:10px 14px;margin-bottom:10px;background:#FDF6D6;border:1.5px solid #F4D23C}
+  .dz-lt small{color:var(--muted,#6b7280)}.dz-ha{display:flex;gap:6px;flex-wrap:wrap}.dz-lock{padding:10px 14px;margin-bottom:10px;background:#eef4fc;border:1.5px solid #9dbbe6}
+  .dz-grid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:12px}@media(max-width:1000px){.dz-grid{grid-template-columns:1fr}}
+  .dz-sec{background:var(--card,#fff);border:1px solid var(--line,#e5e7eb);border-radius:14px;padding:12px 14px;margin-bottom:12px}.dz-sh{display:flex;align-items:center;gap:8px;margin-bottom:8px}.dz-sh span{background:#F4D23C;color:#111;font-weight:800;font-size:11px;border-radius:6px;padding:2px 7px;white-space:nowrap}.dz-sh span:empty{display:none}.dz-sh h4{margin:0;font-size:14px}
+  .dz-sec textarea,.dz-sec input:not([type=checkbox]){width:100%;box-sizing:border-box;font:inherit;padding:7px 9px;border:1px solid var(--line,#d6d9de);border-radius:9px;margin:2px 0 8px}
+  .dz-l{display:block;font-size:12px;color:var(--muted,#6b7280);margin-top:4px}.dz-ro{white-space:pre-wrap;padding:6px 0 8px}.dz-small{font-size:12.5px}.dz-chybi{color:#b3261e;font-weight:600}
+  .dz-act{display:flex;align-items:center;gap:10px;margin:4px 0 8px;flex-wrap:wrap}.dz-chk{display:flex;gap:6px;align-items:center;font-weight:600;margin-top:6px}
+  .dz-z{border-left:3px solid #111;padding:6px 10px;margin:6px 0;background:#fafafa;border-radius:0 10px 10px 0}.dz-z.opr{border-left-color:#c98a00;background:#fffaf0}.dz-zh{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.dz-zh .sp{flex:1}.dz-zt{white-space:pre-wrap;margin-top:3px}
+  .dz-ref{font-size:12px;color:#8a5a00;margin-top:3px}.dz-bad{font-size:12px;color:#b3261e;font-weight:700}
+  .dz-pod{padding:7px 10px;border-radius:10px;background:#f3f4f6;margin:5px 0}.dz-pod.kvalif{background:#e3f4ea}.dz-podb{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.dz-big{width:100%;padding:12px;font-size:15px;margin:6px 0}
+  .dz-kon{list-style:none;margin:0;padding:0}.dz-kon li{padding:3px 0;font-size:13px}.dz-kon li.ok{color:#1e7a4a}.dz-kon li.no{color:#b3261e}
+  .dz-lide>div{margin:3px 0}.dz-f label{display:block;font-size:12px;color:var(--muted,#6b7280)}.dz-r2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.dz-r3{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px}
+  .dz-ol li{margin:5px 0}.dz-sm{padding:4px 10px;font-size:12px;min-height:0}.ea .dz-lk{font-size:11px;color:#1f4f8f;font-weight:700;white-space:nowrap}`;
+  function stylOnce() { if (document.getElementById('dz-css')) return; const s = document.createElement('style'); s.id = 'dz-css'; s.textContent = css; document.head.appendChild(s); }
+
+  window.CXDenik = {
+    pripoj: h => { H = h; stylOnce(); },
+    tab: () => S.tab, nastavTab: t => { S.tab = t; if (t !== 'listy') S.den = ''; },
+    vykresli: el => { stylOnce(); vykresli(el); },
+    zamek, navHtml: () => { stylOnce(); return navHtml(); },
+    DRUHY_B2, verze: '1.0'
+  };
+})();
