@@ -64,7 +64,7 @@
     const j = await (await fetch(u)).json(), dd = j.daily || {}, hh = j.hourly || {};
     if (!dd.time || !dd.time.length) throw new Error('Počasí pro tento den není k dispozici.');
     const t = i => hh.temperature_2m && hh.temperature_2m[i] != null ? Math.round(hh.temperature_2m[i]) : null;
-    return {popis: WMO[dd.weather_code[0]] || '', rano: t(7), poledne: t(12), vecer: t(17), min: Math.round(dd.temperature_2m_min[0]), max: Math.round(dd.temperature_2m_max[0]), srazky: Math.round((dd.precipitation_sum[0] || 0) * 10) / 10, vitr: Math.round(dd.wind_speed_10m_max[0] || 0), zdroj: 'Open-Meteo'};
+    return {popis: WMO[dd.weather_code[0]] || '', rano: t(7), poledne: t(12), vecer: t(17), min: Math.round(dd.temperature_2m_min[0]), max: Math.round(dd.temperature_2m_max[0]), srazky: Math.round((dd.precipitation_sum[0] || 0) * 10) / 10, vitr: Math.round(dd.wind_speed_10m_max[0] || 0), zdroj: 'Open-Meteo', auto: true, den: d, at: new Date().toISOString()};
   }
   const pocasiTxt = p => p ? [p.popis, p.rano != null ? `ráno ${p.rano} °C` : '', p.poledne != null ? `poledne ${p.poledne} °C` : '', p.vecer != null ? `večer ${p.vecer} °C` : '', p.srazky ? `srážky ${String(p.srazky).replace('.', ',')} mm` : 'bez srážek', p.vitr != null ? `vítr do ${p.vitr} km/h` : ''].filter(Boolean).join(', ') + (p.rucne ? '' : '') : '';
 
@@ -77,6 +77,25 @@
   const lzePsat = () => !H.ro() && H.pise();
   const lzeUzavrit = () => !H.ro() && (H.vedeni() || H.adm());
 
+  // 5.55: počasí se do listu zapisuje SAMO (Open-Meteo podle adresy stavby) – při otevření dne, v přehledu a při uzavření;
+  // dnešní den se obnovuje, dokud není uzavřený (nejvýš jednou za hodinu). Ručně napsané počasí se nepřepisuje.
+  const pocChybi = new Set();
+  function pocTreba(d) {
+    const dnes = iso(new Date()); if (!d || d > dnes || H.ro() || !lzePsat() || pocChybi.has(d)) return false;
+    const l = listDne(d); if (l && l.stav === 'uzavren') return false;
+    if (l && l.pocasi && l.pocasi.rucne) return false;
+    if (!l || !l.pocasi) return true;
+    return d === dnes && (!l.pocasi.at || Date.now() - new Date(l.pocasi.at).getTime() > 3600e3);
+  }
+  async function autoPocasi(d) {
+    if (!pocTreba(d) || S.pocBezi) return false;
+    S.pocBezi = d;
+    try { const p = await nactiPocasi(d), l = zalozList(d); if (l.stav !== 'uzavren' && !(l.pocasi && l.pocasi.rucne)) { l.pocasi = p; H.commitTise(); } }
+    catch (e) { pocChybi.add(d); }
+    finally { S.pocBezi = ''; }
+    return true;
+  }
+  async function autoPocasiVse(ds) { let zm = false; for (const d of ds) zm = (await autoPocasi(d)) || zm; if (zm || ds.length) H.prekresli(); }
   // ---------- vykreslení ----------
   function grab() {
     const v = $('.dz-wrap'); if (!v) return;
@@ -96,6 +115,7 @@
     if (grab()) H.commitTise();
     el.innerHTML = `<div class="dz-wrap">${S.tab === 'uvod' ? uvodHtml() : S.den ? listHtml(S.den) : prehledHtml()}</div>`;
     bind(el);
+    if (S.tab === 'listy') { const ds = S.den ? [S.den] : prehledDny().filter(pocTreba).slice(0, 14); if (ds.some(pocTreba) && !S.pocBezi) autoPocasiVse(ds.filter(pocTreba)); }
     if (fid) { const x = $('#' + fid, el); if (x) { x.focus(); if (sel && x.setSelectionRange) try { x.setSelectionRange(sel[0], sel[1]); } catch (e) {} } }
   }
   const navHtml = () => `<div class="dz-nav seg" role="tablist"><button type="button" data-dzt="zapis" aria-pressed="${S.tab === 'zapis'}">✎ Nový záznam</button><button type="button" data-dzt="listy" aria-pressed="${S.tab === 'listy'}">📘 Denní listy</button><button type="button" data-dzt="uvod" aria-pressed="${S.tab === 'uvod'}">📄 Úvodní listy</button></div>`;
@@ -106,10 +126,13 @@
     const dnes = iso(new Date()), lhuta = dalsiPracovni(d);
     return {k: dnes > lhuta ? 'pozde' : 'otevren', t: dnes > lhuta ? '⚠ Po lhůtě – uzavřete' : '✎ Otevřený', l};
   }
+  function prehledDny() {
+    const dnes = iso(new Date()), dny = new Set([dnes]); D().diary.forEach(e => { if (isZapis(e) && e.date) dny.add(e.date); if (e.kind === 'denlist') dny.add(e.date); });
+    return [...dny].filter(d => d <= dnes).sort().reverse();
+  }
   function prehledHtml() {
     const dnes = iso(new Date()), P = H.projekt(), u = P.denikUvod || {};
-    const dny = new Set([dnes]); D().diary.forEach(e => { if (isZapis(e) && e.date) dny.add(e.date); if (e.kind === 'denlist') dny.add(e.date); });
-    const vse = [...dny].filter(d => d <= dnes).sort().reverse();
+    const vse = prehledDny();
     const nUz = uzavrene().length, posl = uzavrene().slice(-1)[0];
     const rows = vse.map(d => {
       const s = stavDne(d), l = s.l, z = s.k === 'uzavren' || s.k === 'podepsan' ? (l.zaznamy || []) : zaznamyListu(d).filter(e => e.date === d);
@@ -167,7 +190,7 @@
       ${uz ? `<div class="card dz-lock">🔒 List je uzavřený ${esc(kdyCas(l.uzavrenAt))} (${esc(l.uzavrel || '')}). Nic v něm nejde přepsat ani smazat. Opravu napíšete novým záznamem tlačítkem „Oprava…“. <span class="hcap" id="dz-hash">Otisk: ${esc((l.hash || '').slice(0, 16))}… ověřuji…</span></div>` : ''}
       <div class="dz-grid"><div>
       ${sekce('B.1 a)', 'Jména osob pracujících na staveništi', lideHtml(l, ro))}
-      ${sekce('B.1 b)', 'Počasí a stav staveniště', `${ro ? `<div class="dz-ro">${esc(pocasi) || '<span class="hcap">–</span>'}</div>` : `<div class="dz-act"><button type="button" class="btn" id="dz-poc">☁ Načíst počasí</button><span class="hcap">${l.pocasi && !l.pocasi.rucne ? esc(pocasi) : 'ráno · poledne · večer'}</span></div>${!l.pocasi || l.pocasi.rucne ? `<input id="dz-pocruc" value="${esc(l.pocasi ? l.pocasi.text : '')}" placeholder="nebo napište ručně: polojasno, ráno 3 °C, poledne 8 °C">` : ''}`}
+      ${sekce('B.1 b)', 'Počasí a stav staveniště', `${ro ? `<div class="dz-ro">${esc(pocasi) || '<span class="hcap">–</span>'}</div>` : `<div class="dz-act"><span class="dz-poc-t">${l.pocasi && !l.pocasi.rucne ? '☁ ' + esc(pocasi) : S.pocBezi === S.den ? '☁ Zapisuji počasí…' : '☁ Počasí se zapíše samo (ráno · poledne · večer)'}</span><button type="button" class="btn dz-sm" id="dz-poc" title="Načíst počasí znovu">↻</button><span class="hcap">samo podle adresy stavby</span></div>${!l.pocasi || l.pocasi.rucne ? `<input id="dz-pocruc" value="${esc(l.pocasi ? l.pocasi.text : '')}" placeholder="nebo napište ručně: polojasno, ráno 3 °C, poledne 8 °C">` : ''}`}
         <label class="dz-l">Stav staveniště</label>${ta('dz-stavst', l.stavSt, 'např. staveniště uklizené, příjezd volný, lešení dvorní fasáda')}`)}
       ${sekce('B.1 c, d)', 'Provedené práce a dodávky', `${b1.length ? b1.map(z => zaznamHtml(z, ro, uz ? l : null)).join('') : '<p class="hcap">Žádný záznam o pracích. Napište ho v „Nový záznam“.</p>'}
         <label class="dz-l">Množství a časový postup (doplnění)</label>${ta('dz-prace', l.prace, 'např. omítky 4. NP 120 m², dokončeno 60 %')}
@@ -355,7 +378,7 @@
     el.querySelectorAll('[data-dzopr]').forEach(b => b.onclick = () => H.oprava(b.dataset.dzopr));
     el.querySelectorAll('.dz-wrap textarea, .dz-wrap input:not([type=file])').forEach(x => x.addEventListener('change', () => { if (S.den && !(listDne(S.den) || {}).stav) zalozList(S.den); if (grab()) { H.commitTise(); obnovKontrolu(el); } }));
     on('dz-doch', async () => { const l = zalozList(S.den); H.toast('Načítám Docházku…'); const xs = await H.dochLide(S.den); if (!xs) { H.toast('Docházku se nepodařilo načíst (chybí připojení nebo oprávnění „Vidí docházku“). Doplňte lidi ručně.', 8000); return; } l.lide = xs.map(x => ({jmeno: x.jmeno, firma: x.firma, funkce: x.funkce || '', zdroj: 'dochazka', prichod: x.prichod || '', odchod: x.odchod || ''})).concat((l.lide || []).filter(x => x.zdroj === 'rucne')); H.commit(); H.toast(xs.length ? 'Načteno ' + xs.length + ' lidí z Docházky' : 'V Docházce ten den nikdo není.'); });
-    on('dz-poc', async () => { const l = zalozList(S.den); try { l.pocasi = await nactiPocasi(S.den); H.commit(); } catch (e) { H.toast('Počasí se nepodařilo načíst: ' + (e.message || '') + ' Napište ho ručně.', 7000); } });
+    on('dz-poc', async () => { const l = zalozList(S.den); pocChybi.delete(S.den); try { l.pocasi = await nactiPocasi(S.den); H.commit(); } catch (e) { H.toast('Počasí se nepodařilo načíst: ' + (e.message || '') + ' Napište ho ručně.', 7000); } });
     on('dz-uzavri', () => { grab(); const l = zalozList(S.den), zz = zaznamyListu(S.den), chybi = [];
       if (!(l.lide || []).length) chybi.push('jména lidí'); if (!l.pocasi) chybi.push('počasí'); if (!zz.length && !(l.prace || '').trim()) chybi.push('popis prací');
       H.confirm('Uzavřít a podepsat ' + fmt(S.den) + '?', `<p>List dostane číslo <b>${uzavrene().length + 1}</b> a zamkne se i s ${zz.length} ${zz.length === 1 ? 'záznamem' : 'záznamy'}. <b>Potom už nic nepůjde přepsat ani smazat</b> – oprava jen novým záznamem „Oprava…“.</p>${zz.some(z => (z.date || '') < S.den) ? `<p style="color:#8a5a00">Do listu se zapíšou i ${zz.filter(z => (z.date || '') < S.den).length} dřívější neuzavřené záznamy jako <b>dodatečné</b> (s jejich původním datem). Chcete-li je mít v listu jejich dne, uzavřete nejdřív starší dny.</p>` : ''}${chybi.length ? `<p style="color:var(--red)">Chybí: ${esc(chybi.join(', '))}. Můžete uzavřít i tak, ale zákon je vyžaduje.</p>` : ''}<p class="hcap">Podepisujete jako <b>${esc(H.kdo())}</b> (podpis v aplikaci). Kvalifikovaný podpis přidáte potom přes „Stáhnout PDF k podpisu“.</p>`, '🔒 Uzavřít a podepsat', () => { uzavri(S.den); });
@@ -389,7 +412,7 @@
   .dz-pod{padding:7px 10px;border-radius:10px;background:#f3f4f6;margin:5px 0}.dz-pod.kvalif{background:#e3f4ea}.dz-podb{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.dz-big{width:100%;padding:12px;font-size:15px;margin:6px 0}
   .dz-kon{list-style:none;margin:0;padding:0}.dz-kon li{padding:3px 0;font-size:13px}.dz-kon li.ok{color:#1e7a4a}.dz-kon li.no{color:#b3261e}
   .dz-lide>div{margin:3px 0}.dz-f label{display:block;font-size:12px;color:var(--muted,#6b7280)}.dz-r2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.dz-r3{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px}
-  .dz-ol li{margin:5px 0}.dz-sm{padding:4px 10px;font-size:12px;min-height:0}.ea .dz-lk{font-size:11px;color:#1f4f8f;font-weight:700;white-space:nowrap}`;
+  .dz-ol li{margin:5px 0}.dz-poc-t{font-weight:600}.dz-sm{padding:4px 10px;font-size:12px;min-height:0}.ea .dz-lk{font-size:11px;color:#1f4f8f;font-weight:700;white-space:nowrap}`;
   function stylOnce() { if (document.getElementById('dz-css')) return; const s = document.createElement('style'); s.id = 'dz-css'; s.textContent = css; document.head.appendChild(s); }
 
   window.CXDenik = {
