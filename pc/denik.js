@@ -146,7 +146,7 @@
     }).join('');
     return `${navHtml()}
       <div class="card dz-head"><div><h3>Stavební deník – denní listy</h3><p class="hcap">${esc(u.nazev || P.name || '')} · jeden deník pro všechny firmy na stavbě · záznamy se píší v „Nový záznam“, tady se den zkontroluje, doplní a <b>uzavře</b>. Uzavřený list už nejde přepsat ani smazat (oprava jen novým záznamem).</p></div>
-        <div class="dz-kpi"><span><b>${nUz}</b><small>uzavřených listů</small></span><span><b>${posl ? esc(fmt(posl.date)) : '–'}</b><small>poslední uzavřený</small></span></div></div>
+        ${lzeUzavrit() && bezKvalif().length ? `<div class="dz-ha" style="grid-column:1/-1"><button type="button" class="btn primary" id="dz-vice">✍ Podepsat víc dní najednou (${bezKvalif().length})</button><label class="btn" for="dz-viceup">⬆ Nahrát podepsané PDF</label><input type="file" id="dz-viceup" accept="application/pdf,.pdf" hidden><span class="hcap">jedno PDF, jeden podpis certifikátem PostSignum</span></div>` : ''}<div class="dz-kpi"><span><b>${nUz}</b><small>uzavřených listů</small></span><span><b>${posl ? esc(fmt(posl.date)) : '–'}</b><small>poslední uzavřený</small></span></div></div>
       ${!u.predaniStaveniste ? `<div class="card dz-warn"><p style="margin:0">Deník se vede od <b>předání staveniště</b>. Doplňte datum v Úvodních listech.</p></div>` : ''}
       <div class="card dz-list">${rows || '<p class="hcap">Zatím žádné záznamy.</p>'}</div>`;
   }
@@ -309,9 +309,23 @@
 
   // ---------- PDF ----------
   async function pdfListu(l, d) {
-    const P = H.projekt(), u = P.denikUvod || {}, zz = l.stav === 'uzavren' ? (l.zaznamy || []) : zaznamyListu(d).map(snimek);
+    const P = H.projekt(), u = P.denikUvod || {};
     const title = 'Stavební deník – ' + (u.nazev || P.name || '') + ' – denní list ' + (l.cislo ? 'č. ' + l.cislo : '(neuzavřený)') + ' – ' + fmt(d) + (l.hash ? ' – otisk ' + l.hash : '');
-    const bl = [{h: 'Stavební deník · denní list ' + (l.cislo ? 'č. ' + l.cislo : '(neuzavřený – jen náhled)')}, {kv: [['Stavba', u.nazev || P.name || ''], ['Datum', fmt(d) + ' (' + DOW[pd(d).getDay()] + ')'], ['Zhotovitel', u.zhotovitel || P.company || '']]},
+    return renderPdf(blokyListu(l, d), title);
+  }
+  // 5.55: víc uzavřených dní v jednom PDF = jeden kvalifikovaný podpis (titul nese otisky všech listů, podle nich se podpis přiřadí)
+  async function pdfVice(ls) {
+    const P = H.projekt(), u = P.denikUvod || {}, od = ls[0].cislo, doo = ls[ls.length - 1].cislo;
+    const title = 'Stavební deník – ' + (u.nazev || P.name || '') + ' – denní listy č. ' + od + (doo !== od ? '–' + doo : '') + ' – otisky ' + ls.map(l => l.hash).join(' ');
+    let bl = [{h: 'Stavební deník · denní listy č. ' + od + (doo !== od ? '–' + doo : '')}, {kv: [['Stavba', u.nazev || P.name || ''], ['Počet listů', String(ls.length)], ['Zhotovitel', u.zhotovitel || P.company || '']]},
+      {s: 'Obsah – podpisem stvrzuji všechny tyto listy'}, {p: ls.map(l => 'List č. ' + l.cislo + ' · ' + fmt(l.date) + ' (' + DOW[pd(l.date).getDay()] + ') · uzavřel ' + (l.uzavrel || '') + ' ' + kdyCas(l.uzavrenAt)).join('\n')},
+      {p: ls.map(l => 'Otisk listu č. ' + l.cislo + ': ' + l.hash).join('\n'), small: true}];
+    ls.forEach(l => { bl = bl.concat([{pb: 1}], blokyListu(l, l.date)); });
+    return renderPdf(bl, title);
+  }
+  function blokyListu(l, d) {
+    const P = H.projekt(), u = P.denikUvod || {}, zz = l.stav === 'uzavren' ? (l.zaznamy || []) : zaznamyListu(d).map(snimek);
+    return [{h: 'Stavební deník · denní list ' + (l.cislo ? 'č. ' + l.cislo : '(neuzavřený – jen náhled)')}, {kv: [['Stavba', u.nazev || P.name || ''], ['Datum', fmt(d) + ' (' + DOW[pd(d).getDay()] + ')'], ['Zhotovitel', u.zhotovitel || P.company || '']]},
       {s: 'B.1 a) Osoby pracující na staveništi'}, {p: (l.lide || []).map(x => x.jmeno + (x.firma ? ' (' + x.firma + ')' : '')).join(', ') || '–'},
       {s: 'B.1 b) Počasí a stav staveniště'}, {p: (l.pocasi ? (l.pocasi.rucne ? l.pocasi.text : pocasiTxt(l.pocasi)) : '–') + (l.stavSt ? '\nStav staveniště: ' + l.stavSt : '')},
       {s: 'B.1 c–d) Provedené práce a dodávky'}, ...zz.filter(z => ['prace', 'dodavka'].includes(z.typ || 'prace')).map(z => ({z})), {p: [l.prace ? 'Množství a postup: ' + l.prace : '', l.dodavky ? 'Dodávky: ' + l.dodavky : ''].filter(Boolean).join('\n') || ''},
@@ -319,7 +333,6 @@
       {s: 'B.2 Další záznamy'}, ...(zz.filter(z => !['prace', 'dodavka'].includes(z.typ || 'prace')).map(z => ({z}))), {p: zz.some(z => !['prace', 'dodavka'].includes(z.typ || 'prace')) ? '' : '–'},
       {s: 'C Uzavření a podpisy'}, {p: l.stav === 'uzavren' ? `Uzavřel ${l.uzavrel || ''} dne ${kdyCas(l.uzavrenAt)}. Po uzavření nelze list měnit; opravy se zapisují novým záznamem.\n` + (l.podpisy || []).filter(p => p.typ !== 'kvalif').map(p => (p.typ === 'vyjadreni' ? 'Vyjádření: ' : 'Podpis v aplikaci: ') + p.kdo + (p.role ? ' (' + p.role + ')' : '') + ' ' + kdyCas(p.at) + (p.text ? ' – ' + p.text : '')).join('\n') : 'List není uzavřený.'},
       {p: l.hash ? `Otisk listu SHA-256: ${l.hash}\nOtisk předchozího listu: ${l.prevHash || '– (první list)'}` : '', small: true}];
-    return renderPdf(bl, title);
   }
   async function pdfUvodu() {
     const x = uvodData(), u = x.u, title = 'Stavební deník – úvodní listy – ' + x.nazev;
@@ -341,7 +354,8 @@
     const need = h => { if (y + h > BOT) strana(); };
     strana();
     for (const b of bl) {
-      if (b.h) { need(30); doc.text(M, y + 18, b.h, {bold: true, size: 16}); y += 30; }
+      if (b.pb) { if (y > M + 30) strana(); }
+      else if (b.h) { need(30); doc.text(M, y + 18, b.h, {bold: true, size: 16}); y += 30; }
       else if (b.s) { need(26); y += 6; doc.rect(M, y, W, 18, '#111111'); doc.text(M + 6, y + 13, b.s, {bold: true, size: 9.5, color: '#ffffff'}); y += 24; }
       else if (b.kv) { b.kv.forEach(([k, v]) => { const ls = H.wrapText(v || '–', R, 9.5, W - 150); need(ls.length * 13 + 4); doc.text(M, y + 10, k, {size: 9, color: '#666666'}); ls.forEach((t, i) => doc.text(M + 150, y + 10 + i * 13, t, {size: 9.5, bold: i === 0 && !!v})); y += ls.length * 13 + 4; }); }
       else if (b.z) { const z = b.z, head = `${z.by}${z.strana ? ' · ' + z.strana : ''} · ${H.typNazev(z.typ)} · ${z.at ? new Date(z.at).toLocaleTimeString('cs-CZ', {hour: '2-digit', minute: '2-digit'}) : ''}${z.oprava ? ' · OPRAVA dřívějšího záznamu' : ''}`;
@@ -360,6 +374,29 @@
     const out = [], OID = [0x06, 0x03, 0x55, 0x04, 0x03]; let i = 0;
     while ((i = hledej(der, OID, i)) >= 0) { const t = der[i + 5], len = der[i + 6]; if ([0x0c, 0x13, 0x14, 0x1e].includes(t) && len < 128) { const s = der.slice(i + 7, i + 7 + len); out.push(t === 0x1e ? String.fromCharCode(...Array.from({length: len / 2}, (_, k) => (s[2 * k] << 8) | s[2 * k + 1])) : new TextDecoder().decode(s)); } i += 5; }
     return out;
+  }
+  const u16 = t => '<FEFF' + [...t].map(c => { const k = c.codePointAt(0); return k > 0xffff ? '003F' : k.toString(16).padStart(4, '0'); }).join('');
+  const bezKvalif = () => uzavrene().filter(l => !(l.podpisy || []).some(p => p.typ === 'kvalif'));
+  async function nahrajVice(file) {
+    const buf = await file.arrayBuffer(), r = await rozborPdf(buf, null);
+    if (!r.podepsano) { H.toast('V PDF není elektronický podpis. Podepište ho v Adobe Readeru certifikátem a nahrajte znovu.', 9000); return; }
+    const txt = new TextDecoder('latin1').decode(new Uint8Array(buf)).toLowerCase();
+    const ls = uzavrene().filter(l => l.hash && txt.includes(u16(l.hash).slice(5).toLowerCase()));
+    if (!ls.length) { H.toast('Toto PDF nepatří k žádnému uzavřenému listu (otisky nesedí). Stáhněte PDF znovu přes „Podepsat víc dní najednou“.', 9000); return; }
+    let soubor = null;
+    try { const b64 = await new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(String(fr.result).split(',')[1]); fr.onerror = rej; fr.readAsDataURL(file); }); soubor = await H.ulozPdf('Stavebni-denik-listy-' + ls[0].cislo + '-' + ls[ls.length - 1].cislo + '-podepsano.pdf', b64, ls[ls.length - 1].date); } catch (e) {}
+    const at = new Date().toISOString(), cisla = ls.map(l => l.cislo);
+    ls.forEach(l => { l.podpisy = (l.podpisy || []).concat([{typ: 'kvalif', kdo: r.cert || H.kdo(), cert: r.cert, vydavatel: r.vydavatel, razitko: r.razitko, shoda: true, sha: r.sha, soubor, nahral: H.kdo(), at, vice: cisla}]); });
+    H.commit();
+    H.toast(`Podpis ${r.cert || ''} uložen k listům č. ${cisla.join(', ')}${r.razitko ? ', s časovým razítkem' : ', BEZ časového razítka'}.`, 9000);
+  }
+  function viceDialog() {
+    const ls = bezKvalif().slice(-31);
+    H.confirm('Podepsat víc dní najednou', `<p class="hcap">Vyberte uzavřené dny bez kvalifikovaného podpisu. Stáhne se <b>jedno PDF</b> se všemi listy – v Adobe Readeru ho podepíšete <b>jednou</b> (jeden PIN) a nahrajete zpět tlačítkem „Nahrát podepsané PDF“. Podpis se přiřadí ke každému listu.</p><div class="dz-pv">${ls.map(l => `<label class="dz-pvr"><input type="checkbox" data-vl="${esc(l.id)}" checked><span><b>List č. ${l.cislo} · ${esc(fmt(l.date))}</b><small>${DOW[pd(l.date).getDay()]} · uzavřel ${esc(l.uzavrel || '')}</small></span></label>`).join('')}</div>`, '⬇ Stáhnout jedno PDF k podpisu', () => {
+      const ids = [...document.querySelectorAll('[data-vl]')].filter(x => x.checked).map(x => x.dataset.vl);
+      const vyb = ls.filter(l => ids.includes(l.id)); if (!vyb.length) { H.toast('Nic nevybráno.'); return 'keep'; }
+      pdfVice(vyb).then(b => stahni(b, 'Stavebni-denik-listy-' + vyb[0].cislo + '-' + vyb[vyb.length - 1].cislo + '.pdf'));
+    });
   }
   async function rozborPdf(buf, ocekavanyTitul) {
     const b = new Uint8Array(buf), txt = new TextDecoder('latin1').decode(b);
@@ -399,6 +436,8 @@
     el.querySelectorAll('[data-dzd]').forEach(r => { const go = () => { S.den = r.dataset.dzd; H.prekresli(); }; r.onclick = go; r.onkeydown = e => { if (e.key === 'Enter') go(); }; });
     const on = (id, f) => { const x = $('#' + id, el); if (x) x.onclick = f; };
     on('dz-prevz', () => prevezmi(S.den));
+    on('dz-vice', viceDialog);
+    const vu = $('#dz-viceup', el); if (vu) vu.onchange = () => { const f = vu.files[0]; if (f) nahrajVice(f); vu.value = ''; };
     on('dz-nepr', () => { grab(); const l = zalozList(S.den); l.nepracovni = !l.nepracovni; S.bezGrab = true; H.commit(); });
     on('dz-zpet', () => { grab(); H.commitTise(); S.den = ''; H.prekresli(); });
     el.querySelectorAll('[data-dzpv]').forEach(b => b.onclick = () => { grab(); H.commitTise(); const n = addD(S.den, +b.dataset.dzpv); if (n <= iso(new Date())) { S.den = n; H.prekresli(); } });
