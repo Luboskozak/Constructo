@@ -112,7 +112,7 @@
   }
   function vykresli(el) {
     const fa = document.activeElement, fid = fa && el.contains(fa) && fa.id, sel = fid && fa.selectionStart != null ? [fa.selectionStart, fa.selectionEnd] : null;
-    if (grab()) H.commitTise();
+    if (!S.bezGrab && grab()) H.commitTise(); S.bezGrab = false;
     el.innerHTML = `<div class="dz-wrap">${S.tab === 'uvod' ? uvodHtml() : S.den ? listHtml(S.den) : prehledHtml()}</div>`;
     bind(el);
     if (S.tab === 'listy') { const ds = S.den ? [S.den] : prehledDny().filter(pocTreba).slice(0, 14); if (ds.some(pocTreba) && !S.pocBezi) autoPocasiVse(ds.filter(pocTreba)); }
@@ -171,6 +171,26 @@
       ${zmenen ? `<div class="dz-bad">⚠ Záznam byl po uzavření změněn mimo deník. Platí znění v tomto listu.</div>` : ''}</div>`;
   }
   function sekce(pis, nadpis, obsah) { return `<section class="dz-sec"><div class="dz-sh"><span>${pis}</span><h4>${nadpis}</h4></div>${obsah}</section>`; }
+  // 5.55: Převzít z předešlého dne – nejbližší dřívější list, který má něco vyplněné; vybírá se, co převzít
+  const PREV_POLE = [['lide', 'Lidé na stavbě'], ['stavSt', 'Stav staveniště'], ['prace', 'Množství a časový postup prací'], ['stroje', 'Mechanizace'], ['prasnost', 'Opatření proti prašnosti'], ['pristupnost', 'Opatření k přístupnosti'], ['dodavky', 'Dodávky (obvykle se mění)']];
+  const prevTxt = (l, k) => k === 'lide' ? (l.lide || []).map(x => x.jmeno + (x.firma ? ' – ' + x.firma : '')).join(', ') : k === 'prasnost' || k === 'pristupnost' ? (l[k] && (l[k].ano || l[k].text) ? (l[k].ano ? '☑ ' : '') + (l[k].text || '') : '') : String(l[k] || '').trim();
+  function predchozi(d) { return listy().filter(l => l.date < d && PREV_POLE.some(([k]) => prevTxt(l, k))).sort((a, b) => b.date.localeCompare(a.date))[0] || null; }
+  function prevezmi(d) {
+    grab(); const pr = predchozi(d); if (!pr) return;
+    const pole = PREV_POLE.filter(([k]) => prevTxt(pr, k));
+    H.confirm('Převzít z ' + fmt(pr.date) + ' (' + DOW[pd(pr.date).getDay()] + ')', `<p class="hcap">Zaškrtněte, co platí i dnes. Převzaté můžete hned opravit. Počasí a záznamy se nepřebírají – počasí se zapíše samo.</p><div class="dz-pv">${pole.map(([k, n]) => `<label class="dz-pvr"><input type="checkbox" data-pv="${k}"${k === 'dodavky' ? '' : ' checked'}><span><b>${esc(n)}</b><small>${esc(prevTxt(pr, k).slice(0, 220))}</small></span></label>`).join('')}</div>`, '⧉ Převzít vybrané', () => {
+      const l = zalozList(d); if (l.stav === 'uzavren') return;
+      const vyb = [...document.querySelectorAll('[data-pv]')].filter(x => x.checked).map(x => x.dataset.pv);
+      if (!vyb.length) { H.toast('Nic nevybráno.'); return 'keep'; }
+      vyb.forEach(k => {
+        if (k === 'lide') { const ma = new Set((l.lide || []).map(x => (x.jmeno || '').toLowerCase())); l.lide = (l.lide || []).concat((pr.lide || []).filter(x => !ma.has((x.jmeno || '').toLowerCase())).map(x => ({jmeno: x.jmeno, firma: x.firma || '', funkce: x.funkce || '', zdroj: 'rucne'}))); }
+        else if (k === 'prasnost' || k === 'pristupnost') l[k] = Object.assign({}, pr[k]);
+        else l[k] = pr[k];
+      });
+      l.prevzato = {z: pr.date, co: vyb, kdo: H.kdo(), at: new Date().toISOString()};
+      S.bezGrab = true; H.commit(); H.toast('Převzato z ' + fmt(pr.date) + '. Zkontrolujte, co dnes neplatí.');
+    });
+  }
   function listHtml(d) {
     const l0 = listDne(d), uz = l0 && l0.stav === 'uzavren', ro = uz || !lzePsat(), l = l0 || {date: d, lide: [], prasnost: {}, pristupnost: {}, podpisy: []};
     const P = H.projekt(), u = P.denikUvod || {};
@@ -187,6 +207,7 @@
         <div class="dz-lt"><small>Stavební deník · ${esc(u.nazev || P.name || '')}</small><h3>Denní list ${l.cislo ? 'č. ' + l.cislo : '(číslo dostane při uzavření)'} · ${esc(fmt(d))} <span class="hcap">${DOW[pd(d).getDay()]}</span></h3></div>
         <span class="dz-st ${s.k}">${s.t}</span>
         <div class="dz-ha">${d > '0' ? `<button type="button" class="btn" data-dzpv="-1" title="Předchozí den">‹</button><button type="button" class="btn" data-dzpv="1" title="Další den">›</button>` : ''}<button type="button" class="btn" id="dz-pdf">⬇ PDF</button></div></div>
+      ${!ro && predchozi(d) ? `<div class="card dz-prev"><button type="button" class="btn primary" id="dz-prevz">⧉ Převzít z předešlého dne</button><span class="hcap">${l.prevzato ? `Převzato z ${esc(fmt(l.prevzato.z))} – zkontrolujte a opravte, co dnes neplatí.` : `z ${esc(fmt(predchozi(d).date))}: vyberete, co převzít (lidé, mechanizace, stav staveniště…) – nemusíte psát to samé každý den`}</span></div>` : ''}
       ${uz ? `<div class="card dz-lock">🔒 List je uzavřený ${esc(kdyCas(l.uzavrenAt))} (${esc(l.uzavrel || '')}). Nic v něm nejde přepsat ani smazat. Opravu napíšete novým záznamem tlačítkem „Oprava…“. <span class="hcap" id="dz-hash">Otisk: ${esc((l.hash || '').slice(0, 16))}… ověřuji…</span></div>` : ''}
       <div class="dz-grid"><div>
       ${sekce('B.1 a)', 'Jména osob pracujících na staveništi', lideHtml(l, ro))}
@@ -372,6 +393,7 @@
     el.querySelectorAll('[data-dzt]').forEach(b => b.onclick = () => { grab(); if (b.dataset.dzt === 'zapis') { H.tab('zapis'); return; } S.tab = b.dataset.dzt; S.den = ''; H.tab(S.tab); });
     el.querySelectorAll('[data-dzd]').forEach(r => { const go = () => { S.den = r.dataset.dzd; H.prekresli(); }; r.onclick = go; r.onkeydown = e => { if (e.key === 'Enter') go(); }; });
     const on = (id, f) => { const x = $('#' + id, el); if (x) x.onclick = f; };
+    on('dz-prevz', () => prevezmi(S.den));
     on('dz-zpet', () => { grab(); H.commitTise(); S.den = ''; H.prekresli(); });
     el.querySelectorAll('[data-dzpv]').forEach(b => b.onclick = () => { grab(); H.commitTise(); const n = addD(S.den, +b.dataset.dzpv); if (n <= iso(new Date())) { S.den = n; H.prekresli(); } });
     el.querySelectorAll('[data-dzo]').forEach(b => b.onclick = () => H.otevriZaznam(b.dataset.dzo));
@@ -412,7 +434,7 @@
   .dz-pod{padding:7px 10px;border-radius:10px;background:#f3f4f6;margin:5px 0}.dz-pod.kvalif{background:#e3f4ea}.dz-podb{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.dz-big{width:100%;padding:12px;font-size:15px;margin:6px 0}
   .dz-kon{list-style:none;margin:0;padding:0}.dz-kon li{padding:3px 0;font-size:13px}.dz-kon li.ok{color:#1e7a4a}.dz-kon li.no{color:#b3261e}
   .dz-lide>div{margin:3px 0}.dz-f label{display:block;font-size:12px;color:var(--muted,#6b7280)}.dz-r2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.dz-r3{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px}
-  .dz-ol li{margin:5px 0}.dz-poc-t{font-weight:600}.dz-sm{padding:4px 10px;font-size:12px;min-height:0}.ea .dz-lk{font-size:11px;color:#1f4f8f;font-weight:700;white-space:nowrap}`;
+  .dz-ol li{margin:5px 0}.dz-prev{display:flex;flex-direction:row;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 14px;margin-bottom:10px}.dz-pv{display:flex;flex-direction:column;gap:6px;margin-top:8px}.dz-pvr{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:1px solid var(--line,#e5e7eb);border-radius:10px;cursor:pointer}.dz-pvr small{display:block;color:var(--muted,#6b7280);font-size:12px;margin-top:2px}.dz-pvr input{margin-top:3px}.dz-poc-t{font-weight:600}.dz-sm{padding:4px 10px;font-size:12px;min-height:0}.ea .dz-lk{font-size:11px;color:#1f4f8f;font-weight:700;white-space:nowrap}`;
   function stylOnce() { if (document.getElementById('dz-css')) return; const s = document.createElement('style'); s.id = 'dz-css'; s.textContent = css; document.head.appendChild(s); }
 
   window.CXDenik = {
