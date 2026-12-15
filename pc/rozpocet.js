@@ -2955,6 +2955,19 @@ body.rz-full .rz-q{flex:0 1 250px;min-width:200px}
       if (a && EL.contains(a) && (a.tagName === 'INPUT' && a.type !== 'checkbox' || a.tagName === 'SELECT' || a.tagName === 'TEXTAREA')) return;
       vykresli();
     },
+    // 5.57: hledání položek pro Deník (činnosti dne) – ve všech rozpočtech stavby, bez diakritiky, všechna slova
+    async hledej(q, max) {
+      if (!H) return [];
+      const f = x => String(x || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      const sl = f(q).split(/\s+/).filter(Boolean); if (!sl.length) return [];
+      const out = [], vid = new Set();
+      for (const rec of rozpocty()) {
+        let Rx = null; try { Rx = await nactiRozpocet(rec); } catch (e) { continue; }
+        for (const r of Rx.polozky) { const t = f(r.d) + ' ' + f(r.k); if (!sl.every(w => t.includes(w))) continue; const k = f(r.d).trim(); if (!k || vid.has(k)) continue; vid.add(k);
+          out.push({k: r.k || '', d: String(r.d || '').trim(), mj: r.mj || '', rp: rec.nazev || ''}); if (out.length >= (max || 8)) return out; }
+      }
+      return out;
+    },
     // pro zkoušky
     _rozpoznej: rozpoznej, _sestav: sestav,
   };

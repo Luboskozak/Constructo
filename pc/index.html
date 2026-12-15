@@ -2,7 +2,7 @@
 <html lang="cs">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-hashes' 'sha256-9f8ZK5epjuMsYtXFjPqrgJI0L4QOAUYmJdHtT+RSH/c=' 'sha256-JJLKsMgBwKOK0NkeL2peZrQtNkc3RrsNxQJvZ9lDIew=' 'sha256-MguIPR6qNR8D3B+eAlK+bIRTZe8t3wkOY4B/56Me9FU=' 'sha256-MwGYjWzacjktbHnMlk4U1Qs778Ic+k42mJ73AoEZTx4=' 'sha256-rL0wmTiVOalf80jjHKJRkCqodIQ+tJkD/9DCrHxb5Ak=' 'sha256-RBNvo1WzZ4oRRq0W9+hknpT7T8If536DEMBg9hyq/4o=' 'sha256-yNz6wjsWn9w8ZacIAfIZQb1y4lH6CgXBR4r3CX3Hd1Y=' 'sha256-Jw5QU60J4WaHTVQJfCsFpSKDKI9T8enyNCwSeAdCDis=' 'sha256-2bwHlA4kdsycra4mxYjirJY36vJ0m0qUwY9RWKfLKLU=' 'sha256-aTJaXcwe+Q0nFRfGBabfnPwNF3x/DMV52gT2LQ7DCMk=' 'sha256-Qaf7h0dfrQbFMK6Nknsxx0z4SSsxzan1NOiR6tDk6Hw='; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-hashes' 'sha256-9f8ZK5epjuMsYtXFjPqrgJI0L4QOAUYmJdHtT+RSH/c=' 'sha256-JJLKsMgBwKOK0NkeL2peZrQtNkc3RrsNxQJvZ9lDIew=' 'sha256-MguIPR6qNR8D3B+eAlK+bIRTZe8t3wkOY4B/56Me9FU=' 'sha256-MwGYjWzacjktbHnMlk4U1Qs778Ic+k42mJ73AoEZTx4=' 'sha256-rL0wmTiVOalf80jjHKJRkCqodIQ+tJkD/9DCrHxb5Ak=' 'sha256-RBNvo1WzZ4oRRq0W9+hknpT7T8If536DEMBg9hyq/4o=' 'sha256-yNz6wjsWn9w8ZacIAfIZQb1y4lH6CgXBR4r3CX3Hd1Y=' 'sha256-Jw5QU60J4WaHTVQJfCsFpSKDKI9T8enyNCwSeAdCDis=' 'sha256-2bwHlA4kdsycra4mxYjirJY36vJ0m0qUwY9RWKfLKLU=' 'sha256-aTJaXcwe+Q0nFRfGBabfnPwNF3x/DMV52gT2LQ7DCMk=' 'sha256-uVjKZEGlQfmG/xgEU4wH9YUntn0F139N/dhw9UE6shE='; object-src 'none'; base-uri 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Constructo · Hybernská</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http%3A//www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23131518%22/%3E%3Csvg x=%226%22 y=%2214%22 width=%2252%22 height=%2236%22 viewBox=%22190 130 516 310%22%3E%3Cpath fill=%22%23FAD805%22 d=%22M498.35 265.33A154.8 154.8 0 1 0 498.35 304.67L430.02 304.67A87.46 87.46 0 1 1 430.02 265.33ZM445.2 172.19A151.02 151.02 0 0 1 484.72 228.17A87.46 87.46 0 1 1 484.72 341.83A151.02 151.02 0 0 1 445.2 397.81A154.8 154.8 0 1 0 445.2 172.19Z%22/%3E%3C/svg%3E%3C/svg%3E">
@@ -1522,7 +1522,7 @@ body.ig-on .scrim{z-index:70}body.ig-on .modal{z-index:71}.qp.hq.dock{z-index:60
 <script>
 (() => {
   const SOURCE = '<!doctype html>\n' + document.documentElement.outerHTML;
-  const APP_VERSION = '5.56';
+  const APP_VERSION = '5.57';
   const WEB_SCRIPT = "https://script.google.com/macros/s/AKfycbwJCT7cNtZyKrk21RItnIu4qu2SsSPhNyYdsbIJ5d8Q91esVBEVe82724ufLctboJb4/exec";  // adresa skriptu Google, vyplní se jen ve webové verzi (Netlify /pc)
   const WEB_HOME = 'https://lovely-gumption-be0f29.netlify.app';
   const KEY_BASE = 'hybernska-rizeni-data-v1';
@@ -2449,9 +2449,33 @@ body.ig-on .scrim{z-index:70}body.ig-on .modal{z-index:71}.qp.hq.dock{z-index:60
       roleNazev: () => rolePr(me()),
       tab: t => { CXDenik.nastavTab(t); store.set('cx-dz-tab', t); if (S.view === 'diary') renderDiary(); else setView('diary'); },
       prekresli: () => { if (S.view === 'diary') renderDiary(); },
-      otevriZaznam: id => zaDetail(id), oprava: dOprava
+      otevriZaznam: id => zaDetail(id), oprava: dOprava,
+      // 5.57: činnosti dne – firma uživatele, GD, činnosti z Harmonogramu, položky Rozpočtu, špendlík v půdorysu, psací nástroje, problém z deníku
+      firmaMoje: () => stranaOf(), gd: gdNazev,
+      hmgDne: d => { const par = new Set(D.hmg.map(x => x.par).filter(x => x != null)); return D.hmg.filter(h => h && h.name && h.start && h.end && h.start <= d && h.end >= d && !par.has(h.hid))
+        .map(h => ({hid: h.hid, name: h.name, firma: firmaOf(h), patro: patroTxt(h), pct: Math.round(actualOf(h).v || 0), obj: h.obj})); },
+      rozpHledej: async (q, n) => { try { rozpPripoj(); return window.CXRozp && CXRozp.hledej ? await CXRozp.hledej(q, n) : []; } catch (e) { return []; } },
+      spendlik: m => planViewer(m || null, false),
+      seznam: (el, k) => zListToggle(el, k), seznamKlav: e => zListKey(e),
+      problemZDeniku: async o => {
+        if (RO()) return null;
+        const vs = owners().filter(n => /stavbyved|manažer projektu/i.test(personOf(n).role || '')), to = [...new Set(vs.length ? vs : ADMINS())];
+        const at = new Date().toISOString(), cid = 'dn' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), m = me() || '';
+        const title = `⚠ Deník ${fmtDY(o.den)} – ${o.firma} označila možný problém (${o.druh}) u činnosti „${o.cinnost}“: ${o.text}`;
+        D.tasks.push({id: 'm' + cid + '-0', kind: 'simple', title, owner: to[0] || m, team: to.slice(1), start: today, end: '', done: 100, status: 'done', info: true, doneAt: at, doneBy: '', note: '', obj: '', supplier: o.firma, hmg: [], createdAt: at, createdBy: m, updatedAt: at, updatedBy: m, from: 'denik', grp: cid, att: [], denikProblem: {den: o.den, cin: o.cid}});
+        commit();
+        const komu = [...new Set(to.map(emKomu).filter(Boolean).join(',').split(','))].filter(Boolean).join(','), stavba = (D.project || {}).name || 'Stavba';
+        let mail = false;
+        if (SY && komu) {
+          const odkaz = WEB_HOME + '/pc/#rezim-denik', body = {key: SY.key, akce: 'zavada', cid: 'dnp-' + cid, komu, predmet: `Constructo · ${stavba} – POZOR: ${o.firma} označila v Deníku možný problém`,
+            html: `<div style="font-family:Arial,sans-serif;font-size:14px"><p><b style="color:#b3261e">⚠ Možný problém v Deníku</b></p><p><b>Firma:</b> ${esc(o.firma)}<br><b>Den:</b> ${esc(fmtDY(o.den))}<br><b>Činnost:</b> ${esc(o.cinnost)}<br><b>Druh:</b> ${esc(o.druh)}</p><p style="white-space:pre-wrap">${esc(o.text)}</p><p>Označil(a): ${esc(m)}</p><p><a href="${esc(odkaz)}">Otevřít Deník v Constructu</a></p></div>`,
+            text: `Možný problém v Deníku\nFirma: ${o.firma}\nDen: ${fmtDY(o.den)}\nČinnost: ${o.cinnost}\nDruh: ${o.druh}\n\n${o.text}\n\nOznačil(a): ${m}\n${odkaz}`, od: 'Constructo'};
+          const r = await mailPokus(body); mail = !!(r && r.ok); if (!mail) mailDoFronty(body, {kind: 'kol', ref: cid, n: to.join(', '), label: 'Problém z deníku: ' + o.firma, by: m}, r && r.error);
+        }
+        return {cid, komu: to, mail};
+      }
     });
-    CXDenik.nastavTab(store.get('cx-dz-tab') || 'zapis');
+    CXDenik.nastavTab(store.get('cx-dz-tab') || 'listy');
   }
   function entryHtml(e, seen) {
     const t = dTyp(e.typ), rs = dRepl(e.id), nw = dIsNew(e, seen), who = e.by || e.owner || '?';
@@ -3041,7 +3065,7 @@ body.ig-on .scrim{z-index:70}body.ig-on .modal{z-index:71}.qp.hq.dock{z-index:60
       if (entry) Object.assign(entry, base, {editedAt: at, editedBy: m});
       if (!entry) { diaryDraft = null; dFull = false; commit(); toast('Záznam mezitím někdo smazal'); return; }
     } else {
-      entry = Object.assign({id: uid(), at, by: m, owner: m, akce: d.akce, strana: d.strana || stranaOf(m)}, base, d.oprava ? {oprava: d.oprava} : {});
+      entry = Object.assign({id: uid(), at, by: m, owner: m, akce: d.akce, strana: d.strana || stranaOf(m)}, rezim() === 'denik' ? {denik: 1} : {}, base, d.oprava ? {oprava: d.oprava} : {});
       if (d.akce === 'ukol') {
         const id = uid();
         D.tasks.push({id, kind: 'simple', title: text, owner: d.ukKomu, team: [], start: today, end: d.ukEnd || '', done: 0, status: 'todo', note: '', obj, supplier: '', hmg: [], att, zapis: entry.id, createdAt: at, createdBy: m, updatedAt: at, updatedBy: m});
