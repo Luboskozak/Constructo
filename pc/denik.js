@@ -120,7 +120,7 @@
     if (!S.bezGrab && grab()) H.commitTise(); S.bezGrab = false;
     el.innerHTML = `<div class="dz-wrap">${S.tab === 'uvod' ? uvodHtml() : S.den ? listHtml(S.den) : prehledHtml()}</div>`;
     bind(el);
-    if (S.tab === 'listy') { const ds = S.den ? [S.den] : prehledDny().filter(pocTreba).slice(0, 14); if (ds.some(pocTreba) && !S.pocBezi) autoPocasiVse(ds.filter(pocTreba)); }
+    if (S.tab === 'listy') { const pr = prehledDny(), ds = S.den ? [S.den] : pohled() === 'tyden' ? [0, 1, 2, 3, 4, 5, 6].map(i => addD(S.tyden || pondeli(iso(new Date())), i)).filter(d => pr.includes(d) && pocTreba(d)) : pr.filter(pocTreba).slice(0, 14); if (ds.some(pocTreba) && !S.pocBezi) autoPocasiVse(ds.filter(pocTreba)); }
     if (fid) { const x = $('#' + fid, el); if (x) { x.focus(); if (sel && x.setSelectionRange) try { x.setSelectionRange(sel[0], sel[1]); } catch (e) {} } }
   }
   const navHtml = () => `<div class="dz-nav seg" role="tablist"><button type="button" data-dzt="listy" aria-pressed="${S.tab === 'listy'}">📘 Denní listy</button><button type="button" data-dzt="zapis" aria-pressed="${S.tab === 'zapis'}">✎ Zvláštní zápis</button><button type="button" data-dzt="uvod" aria-pressed="${S.tab === 'uvod'}">📄 Úvodní listy</button></div>`;
@@ -136,6 +136,38 @@
   function prehledDny() {
     const dnes = iso(new Date()), dny = new Set([dnes]); D().diary.forEach(e => { if (doListu(e) && e.date) dny.add(e.date); if (e.kind === 'denlist') dny.add(e.date); });
     return [...dny].filter(d => d <= dnes).sort().reverse();
+  }
+  // 5.60: přehled po týdnech – 7 karet vedle sebe (Po–Ne), šipky ‹ ›, Dnes; Seznam zůstává jako druhá možnost
+  const pondeli = d => { const x = pd(d), w = (x.getDay() + 6) % 7; x.setDate(x.getDate() - w); return iso(x); };
+  const cisloTydne = d => { const x = pd(d); x.setDate(x.getDate() + 3 - (x.getDay() + 6) % 7); const j = new Date(x.getFullYear(), 0, 4); return 1 + Math.round(((x - j) / 864e5 - 3 + (j.getDay() + 6) % 7) / 7); };
+  const pohled = () => S.pohled || (S.pohled = (() => { try { return localStorage.getItem('cx-dz-pohled') || 'tyden'; } catch (e) { return 'tyden'; } })());
+  const FBARVY = ['#d9620f', '#1f6fd1', '#2f9a5f', '#a3367e', '#c69200', '#6d6a80', '#0f9aa8', '#8a4b1f', '#6a4fd8', '#6f8f1f'];
+  const fBarva = f => { const v = firmyVyber(), i = v.findIndex(x => stejnaFirma(x, f)); if (i >= 0) return FBARVY[i % FBARVY.length]; const k = foldF(f); let h = 0; for (const c of k) h = (h * 31 + c.charCodeAt(0)) >>> 0; return FBARVY[h % FBARVY.length]; };
+  const pocIkona = t => { t = fold(t); return /bour/.test(t) ? '⛈' : /snih|snez/.test(t) ? '🌨' : /dest|mrhol|prehank/.test(t) ? '🌧' : /mlha/.test(t) ? '🌫' : /zatazeno/.test(t) ? '☁' : /polojasno|skoro/.test(t) ? '⛅' : /jasno/.test(t) ? '☀' : '🌡'; };
+  const KRAT = {podepsan: '✅ Podepsáno', uzavren: '🔒 Uzavřeno', pozde: '⚠ Po lhůtě', otevren: '✎ Otevřený', nepr: 'Bez záznamů'};
+  function tydenHtml() {
+    const dnes = iso(new Date()), po = S.tyden || pondeli(dnes), ne = addD(po, 6);
+    const lbl = `${cisloTydne(po)}. týden · ${pd(po).getDate()}. ${pd(po).getMonth() + 1}.–${fmt(ne)}`;
+    const karty = [0, 1, 2, 3, 4, 5, 6].map(i => {
+      const d = addD(po, i), w = pd(d).getDay(), vik = w === 0 || w === 6, fut = d > dnes, l = listDne(d);
+      const z = l && l.stav === 'uzavren' ? (l.zaznamy || []) : zaznamyListu(d).filter(e => e.date === d);
+      const maCo = !!(l && ((l.cinnosti || []).length || l.stav === 'uzavren' || l.nepracovni)) || z.length || d === dnes;
+      const s = fut ? null : vik && !maCo ? {k: 'nepr', t: 'víkend'} : stavDne(d);
+      const p = l && l.pocasi;
+      const poc = !p ? (fut ? '<span class="hcap">zatím nic</span>' : '<span class="hcap">počasí –</span>') : p.rucne ? esc(p.text) : `${pocIkona(p.popis)} ${esc(p.popis || '')}<br><b>${[p.rano, p.poledne, p.vecer].map(x => x == null ? '–' : x + '°').join(' / ')}</b>${p.srazky ? ` · ${String(p.srazky).replace('.', ',')} mm` : ''}`;
+      const firmy = l ? firmyCinnosti(l) : [];
+      const telo = fut ? '' : l && l.nepracovni ? '<span class="hcap">☾ nepracovní den</span>' : firmy.length ? firmy.map(f => { const cs = cinF(l, f), pb = cs.some(c => c.problem && !c.problem.vyreseno);
+        return `<div class="dz-wf"><b><i style="background:${fBarva(f)}"></i>${esc(f)}</b>${cs.map(c => `<span>${esc(c.text || '')}${c.kde ? ` <em>${esc(c.kde)}</em>` : ''}</span>`).join('')}${pb ? '<span class="dz-wpb">⚠ problém</span>' : ''}</div>`; }).join('') : vik ? '<span class="hcap">víkend</span>' : '<span class="hcap">bez činností</span>';
+      const zz = z.length ? `<div class="dz-wz">✎ ${z.length} ${z.length === 1 ? 'zvláštní zápis' : z.length < 5 ? 'zvláštní zápisy' : 'zvláštních zápisů'}</div>` : '';
+      const lid = l && (l.lide || []).length ? `👷 ${l.lide.length} lidí` : '';
+      return `<div class="dz-wd${vik ? ' vik' : ''}${fut ? ' fut' : ''}${d === dnes ? ' dnes' : ''}${s ? ' ' + s.k : ''}"${fut ? '' : ` data-dzd="${d}" role="button" tabindex="0"`}>
+        <div class="dz-wh"><div><small>${DOW[w]}</small><b>${pd(d).getDate()}. ${pd(d).getMonth() + 1}.</b></div>${l && l.cislo ? `<span class="dz-wn">č. ${l.cislo}</span>` : ''}</div>
+        <div class="dz-wp">${poc}</div><div class="dz-wb">${telo}${zz}</div>
+        <div class="dz-wft"><span>${lid}</span>${s ? `<span class="dz-st ${s.k}">${esc(KRAT[s.k] && s.t !== 'víkend' ? (s.k === 'nepr' && l && l.nepracovni ? '☾ Nepracovní' : KRAT[s.k]) : s.t)}</span>` : ''}</div></div>`;
+    }).join('');
+    return `<div class="dz-wnav"><button type="button" class="btn" data-dzw="-7" aria-label="Předchozí týden">‹</button><b>${esc(lbl)}</b><button type="button" class="btn" data-dzw="7" aria-label="Další týden"${addD(po, 7) > dnes ? ' disabled' : ''}>›</button>${po !== pondeli(dnes) ? '<button type="button" class="btn" data-dzw="0">Dnes</button>' : ''}</div>
+      <div class="dz-week">${karty}</div>
+      <p class="hcap dz-wleg">Klik na den otevře denní list · žlutý rámeček = dnes · červená hlavička = list po lhůtě (neuzavřený)</p>`;
   }
   function prehledHtml() {
     const dnes = iso(new Date()), P = H.projekt(), u = P.denikUvod || {};
@@ -153,7 +185,8 @@
       <div class="card dz-head"><div><h3>Stavební deník – denní listy</h3><p class="hcap">${esc(u.nazev || P.name || '')} · jeden deník pro všechny firmy na stavbě · každá firma tu píše své činnosti dne, vedení stavby den zkontroluje a <b>uzavře</b>. Uzavřený list už nejde přepsat ani smazat (oprava jen novým záznamem).</p></div>
         ${lzeUzavrit() && bezKvalif().length ? `<div class="dz-ha" style="grid-column:1/-1"><button type="button" class="btn primary" id="dz-vice">✍ Podepsat víc dní najednou (${bezKvalif().length})</button><label class="btn" for="dz-viceup">⬆ Nahrát podepsané PDF</label><input type="file" id="dz-viceup" accept="application/pdf,.pdf" hidden><span class="hcap">jedno PDF, jeden podpis certifikátem PostSignum</span></div>` : ''}<div class="dz-kpi"><span><b>${nUz}</b><small>uzavřených listů</small></span><span><b>${posl ? esc(fmt(posl.date)) : '–'}</b><small>poslední uzavřený</small></span></div></div>
       ${!u.predaniStaveniste ? `<div class="card dz-warn"><p style="margin:0">Deník se vede od <b>předání staveniště</b>. Doplňte datum v Úvodních listech.</p></div>` : ''}
-      <div class="card dz-list">${rows || '<p class="hcap">Zatím žádné záznamy.</p>'}</div>`;
+      <div class="dz-pohled seg" role="tablist"><button type="button" data-dzpoh="tyden" aria-pressed="${pohled() === 'tyden'}">Týden</button><button type="button" data-dzpoh="seznam" aria-pressed="${pohled() === 'seznam'}">Seznam</button></div>
+      ${pohled() === 'tyden' ? tydenHtml() : `<div class="card dz-list">${rows || '<p class="hcap">Zatím žádné záznamy.</p>'}</div>`}`;
   }
 
   function lideSouhrn(l) {
@@ -696,7 +729,9 @@
     on('dz-vice', viceDialog);
     const vu = $('#dz-viceup', el); if (vu) vu.onchange = () => { const f = vu.files[0]; if (f) nahrajVice(f); vu.value = ''; };
     on('dz-nepr', () => { grab(); const l = zalozList(S.den); l.nepracovni = !l.nepracovni; S.bezGrab = true; H.commit(); });
-    on('dz-zpet', () => { grab(); H.commitTise(); S.den = ''; H.prekresli(); });
+    on('dz-zpet', () => { grab(); H.commitTise(); if (S.den) S.tyden = pondeli(S.den); S.den = ''; H.prekresli(); });
+    el.querySelectorAll('[data-dzpoh]').forEach(b => b.onclick = () => { S.pohled = b.dataset.dzpoh; try { localStorage.setItem('cx-dz-pohled', S.pohled); } catch (e) {} H.prekresli(); });
+    el.querySelectorAll('[data-dzw]').forEach(b => b.onclick = () => { const n = +b.dataset.dzw, dnes = iso(new Date()); S.tyden = n ? addD(S.tyden || pondeli(dnes), n) : pondeli(dnes); if (S.tyden > dnes) S.tyden = pondeli(dnes); H.prekresli(); });
     el.querySelectorAll('[data-dzpv]').forEach(b => b.onclick = () => { grab(); H.commitTise(); const n = addD(S.den, +b.dataset.dzpv); if (n <= iso(new Date())) { S.den = n; H.prekresli(); } });
     el.querySelectorAll('[data-dzo]').forEach(b => b.onclick = () => H.otevriZaznam(b.dataset.dzo));
     el.querySelectorAll('[data-dzopr]').forEach(b => b.onclick = () => H.oprava(b.dataset.dzopr));
@@ -756,7 +791,17 @@
   .dz-prob{margin:0 9px 8px;padding:8px 10px;border-radius:9px;background:#fdeceb;color:#8c1d17;border:1px solid #f0b8b3}.dz-prob.ok{background:#e3f4ea;color:#1e7a4a;border-color:#b5dfc5}.dz-prob small{display:block;margin-top:3px;opacity:.85}.dz-prob .btn{margin-top:5px}
   .dz-tools{display:flex;gap:4px;align-items:center;margin:2px 0}.dz-tools button{white-space:nowrap;font:inherit;font-size:12px;border:1px solid var(--line,#d6d9de);background:#fff;border-radius:7px;padding:3px 8px;cursor:pointer}.dz-pre{white-space:pre-wrap}
   .dz-profs{display:flex;flex-direction:column;gap:4px;margin:4px 0 8px}.dz-prof{border:1px solid var(--line,#e5e7eb);border-radius:9px;padding:0 9px;background:#fff}.dz-prof.nav{border-color:#F4D23C;background:#fffdf3}.dz-prof summary{cursor:pointer;font-weight:700;font-size:13px;padding:6px 0}.dz-prof summary span{font-weight:600;font-size:11px;color:#8a6d00}.dz-prof summary em{font-style:normal;background:#111;color:#F4D23C;border-radius:9px;padding:0 6px;font-size:11px}.dz-prof>div{display:flex;flex-wrap:wrap;gap:5px;padding:0 0 8px}.dz-sadd{border-style:dashed}`;
-  function stylOnce() { if (document.getElementById('dz-css')) return; const s = document.createElement('style'); s.id = 'dz-css'; s.textContent = css + css2; document.head.appendChild(s); }
+  const css3 = `.dz-pohled{display:inline-flex;margin:0 10px 10px 0;vertical-align:middle}.dz-wnav{display:inline-flex;align-items:center;gap:8px;margin:0 0 10px;vertical-align:middle}.dz-wnav b{font-size:16px;min-width:230px;text-align:center}.dz-wnav .btn{min-width:36px;font-weight:800}
+  .dz-week{display:grid;grid-template-columns:repeat(7,minmax(150px,1fr));gap:10px;overflow-x:auto;padding-bottom:4px}
+  .dz-wd{background:var(--panel,#fff);border:1px solid var(--line,#e2e4e0);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;min-height:420px;cursor:pointer}.dz-wd:hover{border-color:#111}
+  .dz-wd.fut{cursor:default;opacity:.6}.dz-wd.fut:hover{border-color:var(--line,#e2e4e0)}.dz-wd.vik{background:var(--soft,#f7f7f5)}.dz-wd.dnes{border:2px solid #F4D23C;box-shadow:0 0 0 3px #f4d23c33}
+  .dz-wh{display:flex;justify-content:space-between;align-items:flex-start;padding:10px 12px;border-bottom:1px solid var(--line,#e2e4e0)}.dz-wh small{display:block;text-transform:uppercase;letter-spacing:.05em;font-size:11px;color:var(--muted,#6b7280)}.dz-wh b{font-size:21px;line-height:1.1}
+  .dz-wd.pozde .dz-wh{background:#fdeceb}.dz-wn{background:#111;color:#F4D23C;border-radius:8px;padding:2px 7px;font-weight:800;font-size:12.5px;white-space:nowrap}
+  .dz-wp{padding:7px 12px;font-size:12.5px;border-bottom:1px solid var(--line,#e2e4e0);background:rgba(0,0,0,.02)}.dz-wp b{font-size:15px}
+  .dz-wb{padding:8px 12px;flex:1;font-size:12.5px}.dz-wf{margin-bottom:8px}.dz-wf b{display:flex;align-items:center;gap:5px;font-size:12.5px}.dz-wf b i{width:9px;height:9px;border-radius:50%;flex:none}.dz-wf span{display:block;color:var(--muted,#5f676d);line-height:1.3;padding-left:14px;margin-top:2px}.dz-wf em{font-style:normal;opacity:.8}
+  .dz-wf .dz-wpb{color:#b3261e;font-weight:700}.dz-wz{font-size:12px;font-weight:600;margin-top:4px}
+  .dz-wft{display:flex;justify-content:space-between;align-items:center;gap:6px;white-space:nowrap;padding:8px 12px;border-top:1px solid var(--line,#e2e4e0);font-size:12px;color:var(--muted,#6b7280)}.dz-wleg{margin:8px 0 0}`;
+  function stylOnce() { if (document.getElementById('dz-css')) return; const s = document.createElement('style'); s.id = 'dz-css'; s.textContent = css + css2 + css3; document.head.appendChild(s); }
 
   window.CXDenik = {
     pripoj: h => { H = h; stylOnce(); },
