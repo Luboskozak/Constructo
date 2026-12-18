@@ -366,7 +366,7 @@
     for (const en of entries) await projdi(en, []);
     return out;
   }
-  async function prijmi(seznamSouboru) {
+  async function prijmi(seznamSouboru, tiche) {
     const f = seznamSouboru.filter(x => x.file && !/^(\.DS_Store|Thumbs\.db|desktop\.ini)$/i.test(x.file.name) && !x.file.name.startsWith('~$'));
     if (!f.length) return;
     if (ro()) { toast('Jen prohlížení: nahrávat nejde.'); return; }
@@ -383,11 +383,12 @@
         if (rezim === 'preskocit') return false;
         p.nahradit = st.id; return true;
       });
-      if (!vyb.length) { toast('Nic nového k nahrání.'); prekresli(); return; }
+      if (!vyb.length) { if (!tiche) toast('Nic nového k nahrání.'); prekresli(); return; }
       pridejDoFronty(vyb);
-      toast(`Nahrávám ${vyb.length} ${vyb.length === 1 ? 'soubor' : vyb.length < 5 ? 'soubory' : 'souborů'} (${velTxt(vyb.reduce((a, p) => a + p.file.size, 0))}).`);
+      if (!tiche) toast(`Nahrávám ${vyb.length} ${vyb.length === 1 ? 'soubor' : vyb.length < 5 ? 'soubory' : 'souborů'} (${velTxt(vyb.reduce((a, p) => a + p.file.size, 0))}).`);
     };
-    if (dup.length) {
+    if (dup.length && tiche) pokracuj('nahradit');
+    else if (dup.length) {
       dialog('Některé soubory už v Dokumentaci jsou', `<p>${dup.length} ${dup.length === 1 ? 'soubor se stejným názvem už ve složce je' : 'souborů se stejným názvem už ve složkách je'}${dup.length <= 6 ? ': <b>' + dup.map(p => esc(p.file.name)).join(', ') + '</b>' : ''}.</p><p><b>Nahradit novou verzí</b> = otevře se nový soubor, předchozí verze zůstanou uložené u souboru.</p>`,
         [['Nahradit novou verzí', () => pokracuj('nahradit'), 'hl'], ['Přeskočit stejné', () => pokracuj('preskocit')], ['Zrušit', () => prekresli()]]);
     } else pokracuj('');
@@ -417,8 +418,11 @@
     if (S.slozka && !najdi(S.slozka)) S.slozka = '';
     const vse = seznam(), q = bezDia(S.q.trim());
     let polozky;
-    if (q) polozky = vse.filter(r => bezDia(r.nazev).includes(q));
-    else polozky = deti(S.slozka);
+    // 5.59: skryté složky (text norem pro hledání) se v Dokumentaci neukazují
+    const skr = new Set(vse.filter(r => r.skryty).map(r => r.id)); let zm = skr.size > 0;
+    while (zm) { zm = false; vse.forEach(r => { if (!skr.has(r.id) && skr.has(r.rodic)) { skr.add(r.id); zm = true; } }); }
+    if (q) polozky = vse.filter(r => !skr.has(r.id) && bezDia(r.nazev).includes(q));
+    else polozky = deti(S.slozka).filter(r => !skr.has(r.id));
     const raz = (a, b) => (a.typ === b.typ ? 0 : a.typ === 'slozka' ? -1 : 1) || S.smer * (S.raz === 'vel' ? (a.vel || 0) - (b.vel || 0) : S.raz === 'kdy' ? String(a.kdy || '').localeCompare(String(b.kdy || '')) : cmp(a.nazev, b.nazev));
     polozky = polozky.slice().sort(raz);
     const cekaji = q ? [] : S.fronta.filter(x => x.rodic === S.slozka && !x.nahradit);
@@ -1242,7 +1246,10 @@
     vykresli(el) { EL = el; vykresli(); },
     nahraj(soubory) { return prijmi(soubory || []); },   // [{file, cesta: ['Složka', 'Podsložka']}] do právě otevřené složky
     // 5.13: nahrání do pevné složky od kořene (Předání díla → ČSN), nezávisle na tom, co je v Dokumentaci otevřené
-    nahrajDo(koren, soubory) { const s0 = S.slozka; S.slozka = ''; try { return prijmi((soubory || []).map(x => ({file: x.file, cesta: [...(koren || []), ...(x.cesta || [])]}))); } finally { S.slozka = s0; } },
+    nahrajDo(koren, soubory, tiche) { const s0 = S.slozka; S.slozka = ''; try { return prijmi((soubory || []).map(x => ({file: x.file, cesta: [...(koren || []), ...(x.cesta || [])]})), tiche); } finally { S.slozka = s0; } },
+    // 5.59: normy ČSN – stažení souboru (z prohlížeče nebo z Disku Google) a PDF.js pro čtečku norem
+    soubor(id) { const r = najdi(id); return r ? nactiSoubor(r) : Promise.reject(new Error('Soubor nenalezen.')); },
+    pdfjs() { return pdfjs(); },
     obnov() { if (EL && EL.isConnected && !document.querySelector('.dkv-out')) { const q = EL.querySelector('.dk-q'), f = q && document.activeElement === q; if (!f) vykresli(); } prekresliFrontu(); },
     otevri(id) { const r = najdi(id); if (r) otevri(r); },
     zavri,

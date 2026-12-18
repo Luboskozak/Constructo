@@ -2,7 +2,7 @@
 <html lang="cs">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-hashes' 'sha256-9f8ZK5epjuMsYtXFjPqrgJI0L4QOAUYmJdHtT+RSH/c=' 'sha256-JJLKsMgBwKOK0NkeL2peZrQtNkc3RrsNxQJvZ9lDIew=' 'sha256-MguIPR6qNR8D3B+eAlK+bIRTZe8t3wkOY4B/56Me9FU=' 'sha256-MwGYjWzacjktbHnMlk4U1Qs778Ic+k42mJ73AoEZTx4=' 'sha256-rL0wmTiVOalf80jjHKJRkCqodIQ+tJkD/9DCrHxb5Ak=' 'sha256-RBNvo1WzZ4oRRq0W9+hknpT7T8If536DEMBg9hyq/4o=' 'sha256-yNz6wjsWn9w8ZacIAfIZQb1y4lH6CgXBR4r3CX3Hd1Y=' 'sha256-Jw5QU60J4WaHTVQJfCsFpSKDKI9T8enyNCwSeAdCDis=' 'sha256-2bwHlA4kdsycra4mxYjirJY36vJ0m0qUwY9RWKfLKLU=' 'sha256-aTJaXcwe+Q0nFRfGBabfnPwNF3x/DMV52gT2LQ7DCMk=' 'sha256-0u1rX6VL0YT4iylSPwxHdYxxKF/ozxV2LMFGREYNzSw='; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-hashes' 'sha256-9f8ZK5epjuMsYtXFjPqrgJI0L4QOAUYmJdHtT+RSH/c=' 'sha256-JJLKsMgBwKOK0NkeL2peZrQtNkc3RrsNxQJvZ9lDIew=' 'sha256-MguIPR6qNR8D3B+eAlK+bIRTZe8t3wkOY4B/56Me9FU=' 'sha256-MwGYjWzacjktbHnMlk4U1Qs778Ic+k42mJ73AoEZTx4=' 'sha256-rL0wmTiVOalf80jjHKJRkCqodIQ+tJkD/9DCrHxb5Ak=' 'sha256-RBNvo1WzZ4oRRq0W9+hknpT7T8If536DEMBg9hyq/4o=' 'sha256-yNz6wjsWn9w8ZacIAfIZQb1y4lH6CgXBR4r3CX3Hd1Y=' 'sha256-Jw5QU60J4WaHTVQJfCsFpSKDKI9T8enyNCwSeAdCDis=' 'sha256-2bwHlA4kdsycra4mxYjirJY36vJ0m0qUwY9RWKfLKLU=' 'sha256-aTJaXcwe+Q0nFRfGBabfnPwNF3x/DMV52gT2LQ7DCMk=' 'sha256-7mta7AnGEHOTaO+I/8aQ5m4NhRmBsWXAF3+QocJHsiw='; object-src 'none'; base-uri 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Constructo · Hybernská</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http%3A//www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23131518%22/%3E%3Csvg x=%226%22 y=%2214%22 width=%2252%22 height=%2236%22 viewBox=%22190 130 516 310%22%3E%3Cpath fill=%22%23FAD805%22 d=%22M498.35 265.33A154.8 154.8 0 1 0 498.35 304.67L430.02 304.67A87.46 87.46 0 1 1 430.02 265.33ZM445.2 172.19A151.02 151.02 0 0 1 484.72 228.17A87.46 87.46 0 1 1 484.72 341.83A151.02 151.02 0 0 1 445.2 397.81A154.8 154.8 0 1 0 445.2 172.19Z%22/%3E%3C/svg%3E%3C/svg%3E">
@@ -12,6 +12,7 @@
 <script src="qr.js"></script>
 <script src="zprava.js"></script>
 <script src="dokumentace.js"></script>
+<script src="normy.js"></script>
 <script src="rozpocet.js"></script>
 <script src="dochazka.js"></script>
 <script src="stavby.js"></script>
@@ -1522,7 +1523,7 @@ body.ig-on .scrim{z-index:70}body.ig-on .modal{z-index:71}.qp.hq.dock{z-index:60
 <script>
 (() => {
   const SOURCE = '<!doctype html>\n' + document.documentElement.outerHTML;
-  const APP_VERSION = '5.58';
+  const APP_VERSION = '5.59';
   const WEB_SCRIPT = "https://script.google.com/macros/s/AKfycbwJCT7cNtZyKrk21RItnIu4qu2SsSPhNyYdsbIJ5d8Q91esVBEVe82724ufLctboJb4/exec";  // adresa skriptu Google, vyplní se jen ve webové verzi (Netlify /pc)
   const WEB_HOME = 'https://lovely-gumption-be0f29.netlify.app';
   const KEY_BASE = 'hybernska-rizeni-data-v1';
@@ -2695,7 +2696,49 @@ body.ig-on .scrim{z-index:70}body.ig-on .modal{z-index:71}.qp.hq.dock{z-index:60
     const kor = csnSlozka(); if (!kor) return [];
     const dk = (D.dokumenty || []).filter(r => !/^s[tp]~/.test(String(r.id))), pod = new Set([kor]); let zm = true;
     while (zm) { zm = false; dk.forEach(r => { if (r.typ === 'slozka' && pod.has(r.rodic) && !pod.has(r.id)) { pod.add(r.id); zm = true; } }); }
-    return dk.filter(r => r.typ === 'soubor' && pod.has(r.rodic));
+    const skr = new Set(dk.filter(r => r.skryty && pod.has(r.id)).map(r => r.id));
+    return dk.filter(r => r.typ === 'soubor' && pod.has(r.rodic) && !skr.has(r.rodic));
+  }
+  /* ---------- 5.59: normy ČSN jako text – čtečka, hledání v textu všech norem, odkazy mezi normami (kód v normy.js) ---------- */
+  const CSN_TEXT = 'Text norem (hledání)';
+  let csnMod = 'vse', csnHost = null, csnHot = -1;
+  const csnTextJm = r => `${r.id}-v${r.verze || 1}-${r.vel || 0}.json`;
+  function csnTextSlozka(zaloz) {
+    const kor = csnSlozka(); if (!kor) return null;
+    let s = (D.dokumenty || []).find(r => r.typ === 'slozka' && r.rodic === kor && r.nazev === CSN_TEXT);
+    if (!s && zaloz) { s = {id: 'dk' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8), typ: 'slozka', nazev: CSN_TEXT, rodic: kor, skryty: 1, kdo: me(), kdy: new Date().toISOString()}; D.dokumenty = (D.dokumenty || []).concat([s]); commit(); }
+    else if (s && !s.skryty) { s.skryty = 1; commit(); }
+    return s;
+  }
+  function csnPripoj() {
+    dokPripoj(); if (csnHost || !window.CXNormy || !window.CXDok) return !!csnHost;
+    csnHost = {
+      normy: () => csnSoubory().map(r => { const x = csnRozbor(r.nazev); return {rec: r, cislo: x.cislo, tema: x.tema, nazev: String(r.nazev || '').replace(/\.[a-z0-9]{1,5}$/i, '')}; }),
+      soubor: r => CXDok.soubor(r.id),
+      pdfjs: () => CXDok.pdfjs(),
+      textSoubor: r => { const s = csnTextSlozka(false); return s && (D.dokumenty || []).find(x => x.typ === 'soubor' && x.rodic === s.id && x.nazev === csnTextJm(r)) || null; },
+      ulozText: async (r, obj) => { if (!csnTextSlozka(true)) return; await CXDok.nahrajDo([...CSN_CESTA, CSN_TEXT], [{file: new File([JSON.stringify(obj)], csnTextJm(r), {type: 'application/json'}), cesta: []}], true); },
+      ro: () => RO(),
+      toast: m => toast(m),
+      nahrat: () => { if (CXNormy.otevreno) CXNormy.zavri(); const f = $('#csn-file'); if (f) f.click(); else { ppCo = 'csn'; setView('pred'); setTimeout(() => { const g = $('#csn-file'); g && g.click(); }, 50); } },
+      otevriJinak: r => CXDok.otevri(r.id),
+      hledatVsude: (q, m) => { csnQ = q || ''; csnMod = m || 'vse'; ppCo = 'csn'; store.set('hyb-ppco', 'csn'); if (S.view !== 'pred') setView('pred'); else renderPred(); setTimeout(() => { const i = $('#csn-q'); i && i.focus(); }, 30); },
+      obnov: () => {
+        if (S.view !== 'pred' || ppCo !== 'csn' || CXNormy.otevreno) return;
+        const st = CXNormy.stav(), el = $('#csn-text');
+        if (st.hotovo !== csnHot || !el) { csnHot = st.hotovo; const f = document.activeElement && document.activeElement.id === 'csn-q'; const y = scrollY; renderPred(); scrollTo(0, y); if (f) { const i = $('#csn-q'); i.focus(); try { i.setSelectionRange(i.value.length, i.value.length); } catch (e) {} } }
+        else el.outerHTML = csnStavHtml(st);
+      },
+    };
+    CXNormy.pripoj(csnHost);
+    return true;
+  }
+  function csnStavHtml(st) {
+    if (!st.celkem) return '<div id="csn-text" hidden></div>';
+    if (st.hotovo >= st.celkem) return `<div class="csn-text" id="csn-text">✓ Text všech ${st.celkem} norem je připravený – hledá se ve všech.</div>`;
+    const pct = st.stran ? Math.round(st.strana / st.stran * 100) : 0;
+    return `<div class="csn-text" id="csn-text"><b>Připravuji text norem pro hledání: ${st.hotovo} z ${st.celkem} hotovo.</b> ${st.prave ? `Právě čtu ${esc(st.prave)} – strana ${st.strana} z ${st.stran || '?'}.` : ''}
+      <br><small>Normy jsou naskenované obrázky – text se z nich přečte jen jednou a uloží se pro všechny. Nechte Constructo otevřené, můžete mezitím pracovat.${st.chyba ? ' Problém: ' + esc(st.chyba) : ''}</small>${st.prave ? `<div class="nr-bar"><i style="width:${pct}%"></i></div>` : ''}</div>`;
   }
   // malý čtečka ZIP (bez knihovny): centrální adresář + DecompressionStream('deflate-raw'); české názvy z Windows (CP852)
   const CP852 = "\u00c7\u00fc\u00e9\u00e2\u00e4\u016f\u0107\u00e7\u0142\u00eb\u0150\u0151\u00ee\u0179\u00c4\u0106\u00c9\u0139\u013a\u00f4\u00f6\u013d\u013e\u015a\u015b\u00d6\u00dc\u0164\u0165\u0141\u00d7\u010d\u00e1\u00ed\u00f3\u00fa\u0104\u0105\u017d\u017e\u0118\u0119\u00ac\u017a\u010c\u015f\u00ab\u00bb\u2591\u2592\u2593\u2502\u2524\u00c1\u00c2\u011a\u015e\u2563\u2551\u2557\u255d\u017b\u017c\u2510\u2514\u2534\u252c\u251c\u2500\u253c\u0102\u0103\u255a\u2554\u2569\u2566\u2560\u2550\u256c\u00a4\u0111\u0110\u010e\u00cb\u010f\u0147\u00cd\u00ce\u011b\u2518\u250c\u2588\u2584\u0162\u016e\u2580\u00d3\u00df\u00d4\u0143\u0144\u0148\u0160\u0161\u0154\u00da\u0155\u0170\u00fd\u00dd\u0163\u00b4\u00ad\u02dd\u02db\u02c7\u02d8\u00a7\u00f7\u00b8\u00b0\u00a8\u02d9\u0171\u0158\u0159\u25a0\u00a0";
@@ -2775,29 +2818,56 @@ body.ig-on .scrim{z-index:70}body.ig-on .modal{z-index:71}.qp.hq.dock{z-index:60
   }
   function renderCsn(v, co) {
     const all = csnSoubory(), kor = csnSlozka(), dk = D.dokumenty || [];
+    const nr = csnPripoj() && window.CXNormy;
+    if (nr) CXNormy.spust();
     const cestaOf = r => { const o = []; let x = dk.find(y => y.id === r.rodic); while (x && x.id !== kor) { o.unshift(x.nazev); x = dk.find(y => y.id === x.rodic); } return o.join(' / '); };
     const f = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
     const klic = r => { const x = csnRozbor(r.nazev); return x.tema || x.cislo || r.nazev; };
-    const list = all.filter(r => !csnQ || f(r.nazev + ' ' + cestaOf(r)).includes(f(csnQ))).sort((a, b) => String(klic(a)).localeCompare(String(klic(b)), 'cs', {numeric: true}));
+    const q = csnQ.trim();
+    const vys = nr && q ? CXNormy.hledej(q, csnMod) : [];
+    const poNorme = new Map(); vys.forEach(h => { const id = h.n.rec.id; if (!poNorme.has(id)) poNorme.set(id, []); poNorme.get(id).push(h); });
+    const pre = nr ? CXNormy.prehled() : {radky: new Map(), chybi: []};
+    const jmenem = r => !q || f(r.nazev + ' ' + cestaOf(r)).includes(f(q));
+    const list = all.filter(r => jmenem(r) || poNorme.has(r.id)).sort((a, b) => (poNorme.has(b.id) ? 1 : 0) - (poNorme.has(a.id) ? 1 : 0) || String(klic(a)).localeCompare(String(klic(b)), 'cs', {numeric: true}));
     const vel = b => !b ? '' : b < 1048576 ? Math.round(b / 1024) + ' kB' : (b / 1048576).toFixed(1).replace('.', ',') + ' MB';
+    const odkHtml = r => { const p = pre.radky.get(r.id); if (!p) return nr && !CXNormy.jeText(r.id) && /\.pdf$/i.test(r.nazev) ? '<div class="csn-odk"><span>text se připravuje</span></div>' : ''; return `<div class="csn-odk">${p.ven ? `<span class="${p.chybi ? 'chybi' : 'ok'}">odkazuje na ${p.ven} ${p.ven === 1 ? 'normu' : p.ven < 5 ? 'normy' : 'norem'}${p.chybi ? ` · ⚠ ${p.chybi} chybí` : ''}</span>` : '<span>bez odkazů</span>'}${p.dovnitr ? `<span>odkazuje sem ${p.dovnitr}×</span>` : ''}${poNorme.has(r.id) ? `<span class="ok">nalezeno ${poNorme.get(r.id).reduce((a, h) => a + h.z.length, 0)}×</span>` : ''}</div>`; };
     const radek = r => { const x = csnRozbor(r.nazev); return `<div class="za-row csn-r" data-csn="${esc(r.id)}" role="button" tabindex="0" title="Otevřít normu"><span class="pp-th c">ČSN<br>${esc(x.ext.toUpperCase())}</span>
-      <div class="za-m"><div class="za-1"><b>${esc(x.tema || (x.cislo ? '' : String(r.nazev).replace(/\.[a-z0-9]{1,5}$/i, '')) || '')}</b>${!x.tema && x.cislo ? '<span class="hcap">téma doplním po nastudování</span>' : ''}</div><div class="za-2">${esc(cestaOf(r) || 'ČSN')} · nahrál ${esc(r.kdo || '–')}</div></div>
+      <div class="za-m"><div class="za-1"><b>${esc(x.tema || (x.cislo ? '' : String(r.nazev).replace(/\.[a-z0-9]{1,5}$/i, '')) || '')}</b>${!x.tema && x.cislo ? '<span class="hcap">téma doplním po nastudování</span>' : ''}</div><div class="za-2">${esc(cestaOf(r) || 'ČSN')} · nahrál ${esc(r.kdo || '–')}</div>${odkHtml(r)}</div>
       <div class="za-k"><small>Číslo normy</small><b class="csn-c">${esc(x.cislo || '–')}</b></div>
       <div class="za-d"><b>${r.kdy ? esc(new Date(r.kdy).toLocaleDateString('cs-CZ')) : ''}</b><small>${esc(vel(r.vel))}</small>${RO() ? '' : `<button type="button" class="btn mini no-print" data-csned="${esc(r.id)}" title="Opravit název a číslo normy">✎</button>`}</div></div>`; };
     const prazdno = `<div class="day"><div class="empty"><strong>Zatím žádné ČSN.</strong>Nahrajte normy tlačítkem Nahrát soubory – jakékoli soubory (PDF, Word, Excel…) nebo ZIP, který se sám rozbalí.</div></div>`;
-    v.innerHTML = `<div class="sl">${co}<div class="sl-top zv-top"><span>Normy ČSN pro předání díla · ukládají se i do Dokumentace → Předání díla → ČSN</span><span class="sp"></span>
-      <input id="csn-q" type="search" placeholder="Hledat normu" value="${esc(csnQ)}" aria-label="Hledat normu"><span>${list.length === all.length ? all.length : list.length + ' z ' + all.length}</span>
+    const MODY = nr ? CXNormy.MODY : [];
+    const rady = {vse: 'Najde stránky, kde jsou všechna slova (i v jiném tvaru: omítka = omítky, omítkou).', fraze: 'Najde přesně toto znění, slova za sebou (bez ohledu na háčky a velká písmena).', kterekoli: 'Najde stránky, kde je aspoň jedno ze slov.', clanek: 'Napište číslo článku, např. 5.3.2 – najde, kde článek začíná.', norma: 'Napište číslo normy, např. ČSN 73 0810 nebo EN 1610 – najde všechna místa, kde se na ni normy odkazují.'};
+    const st = nr ? CXNormy.stav() : null;
+    const vysHtml = !q ? '' : !nr ? '' : `<div class="csn-vys"><h4>${vys.length ? `Nalezeno v textu: ${vys.reduce((a, h) => a + h.z.length, 0)}× na ${vys.length} ${vys.length === 1 ? 'straně' : 'stranách'} v ${poNorme.size} ${poNorme.size === 1 ? 'normě' : 'normách'}` : 'V textu norem nic nenalezeno'}${st && st.hotovo < st.celkem ? ` <small style="font-weight:600;color:#777">(prohledáno ${st.hotovo} z ${st.celkem} norem, ostatní se připravují)</small>` : ''}</h4>
+      ${[...poNorme.values()].map(hs => { const n = hs[0].n; return `<div class="csn-vn">${esc(n.tema || n.nazev)} <small>${esc(n.cislo || '')} · ${hs.length} ${hs.length === 1 ? 'strana' : hs.length < 5 ? 'strany' : 'stran'}</small></div>${hs.slice(0, 6).map(h => `<button type="button" class="nr-vys" data-nv="${esc(n.rec.id)}" data-ns="${h.strana}"><small>str. ${h.strana}</small> ${h.html}</button>`).join('')}${hs.length > 6 ? `<button type="button" class="nr-vys" data-nv="${esc(n.rec.id)}" data-ns="${hs[6].strana}"><b>… a dalších ${hs.length - 6} stran – otevřít normu</b></button>` : ''}`; }).join('')}</div>`;
+    const chybi = pre.chybi;
+    const chHtml = chybi.length ? `<details class="csn-ch"${store.get('hyb-csnch') === '1' ? ' open' : ''}><summary>⚠ ${chybi.length} ${chybi.length === 1 ? 'norma, na kterou se nahrané normy odkazují, není nahraná' : chybi.length < 5 ? 'normy, na které se nahrané normy odkazují, nejsou nahrané' : 'norem, na které se nahrané normy odkazují, není nahraných'}</summary>
+      ${chybi.map(c => `<div class="csn-chr"><b>${esc(c.text)}</b><span>odkazuje: ${c.kdo.map(k => `${esc(k.n.cislo || k.n.tema)} (str. ${k.strany.join(', ')})`).join('; ')}</span><button type="button" class="btn mini" data-chq="${esc(c.text)}">Kde všude</button></div>`).join('')}
+      ${RO() ? '' : '<div class="csn-chr"><span>Chybějící normu stačí nahrát – odkazy se samy propojí.</span><button type="button" class="btn mini primary" id="csn-ch-nahraj">⬆ Nahrát normy</button></div>'}</details>` : '';
+    v.innerHTML = `<div class="sl">${co}<div class="sl-top zv-top"><span>Normy ČSN pro předání díla · ukládají se i do Dokumentace → Předání díla → ČSN</span><span class="sp"></span><span>${all.length} ${all.length === 1 ? 'norma' : all.length < 5 ? 'normy' : 'norem'}</span>
       ${RO() ? '' : '<button type="button" class="btn primary no-print" id="csn-nahraj">⬆ Nahrát soubory</button><input type="file" id="csn-file" multiple hidden>'}</div>
+      ${all.length ? `<div class="csn-hl no-print"><div class="r1"><input id="csn-q" type="search" placeholder="Hledat v normách – slovo, větu, číslo článku nebo normy" value="${esc(csnQ)}" aria-label="Hledat v normách"></div>
+        <div class="nr-mody" role="group" aria-label="Druh hledání">${MODY.map(([k, l]) => `<button type="button" data-cmod="${k}" aria-pressed="${csnMod === k}">${l}</button>`).join('')}</div><div class="pozn">${esc(rady[csnMod] || '')} Hledá se v názvech i v celém textu všech norem.</div></div>` : ''}
+      ${nr ? csnStavHtml(st) : ''}
       ${csnStav ? `<div class="csn-st">${esc(csnStav)}</div>` : ''}
+      ${vysHtml}${chHtml}
       ${RO() ? '' : '<div class="csn-drop no-print" id="csn-drop">Sem můžete soubory i přetáhnout myší – ZIP, PDF, Word, Excel, obrázky, cokoli. ZIP se sám rozbalí.</div>'}
-      <div class="za-feed"><div class="day">${list.length ? list.map(radek).join('') : all.length ? '<div class="empty"><strong>Nic nenalezeno.</strong>Zkuste jiné slovo.</div>' : prazdno}</div></div></div>`;
+      <div class="za-feed"><div class="day">${list.length ? list.map(radek).join('') : all.length ? '<div class="empty"><strong>Nic nenalezeno.</strong>Zkuste jiné slovo nebo jiný druh hledání.</div>' : prazdno}</div></div></div>`;
     v.querySelectorAll('[data-ppco]').forEach(b => b.onclick = () => { ppCo = b.dataset.ppco; store.set('hyb-ppco', ppCo); renderPred(); });
     v.querySelectorAll('[data-csned]').forEach(b => b.onclick = e => { e.stopPropagation(); csnUprav(b.dataset.csned); });
-    v.querySelectorAll('[data-csn]').forEach(r => { const o = () => { dokPripoj(); if (window.CXDok) CXDok.otevri(r.dataset.csn); }; r.onclick = o; r.onkeydown = e => { if (e.key === 'Enter') o(); }; });
-    const q = $('#csn-q'); q.oninput = e => { csnQ = e.target.value; const p = e.target.selectionStart; renderPred(); const i = $('#csn-q'); i.focus(); try { i.setSelectionRange(p, p); } catch (x) {} };
+    const otevriN = (id, strana) => { if (nr) CXNormy.otevri(id, {q: csnQ, mod: csnMod, strana}); else { dokPripoj(); if (window.CXDok) CXDok.otevri(id); } };
+    v.querySelectorAll('[data-csn]').forEach(r => { const o = () => otevriN(r.dataset.csn, poNorme.has(r.dataset.csn) ? poNorme.get(r.dataset.csn)[0].strana : 0); r.onclick = o; r.onkeydown = e => { if (e.key === 'Enter') o(); }; });
+    v.querySelectorAll('[data-nv]').forEach(b => b.onclick = () => otevriN(b.dataset.nv, +b.dataset.ns));
+    v.querySelectorAll('[data-cmod]').forEach(b => b.onclick = () => { csnMod = b.dataset.cmod; renderPred(); const i = $('#csn-q'); if (i) { i.focus(); try { i.setSelectionRange(i.value.length, i.value.length); } catch (x) {} } });
+    v.querySelectorAll('[data-chq]').forEach(b => b.onclick = () => { csnQ = b.dataset.chq; csnMod = 'norma'; renderPred(); });
+    const det = v.querySelector('.csn-ch'); if (det) det.ontoggle = () => store.set('hyb-csnch', det.open ? '1' : '0');
+    const qi = $('#csn-q'); let qt = 0; if (qi) qi.oninput = e => { clearTimeout(qt); const val = e.target.value; qt = setTimeout(() => { csnQ = val; const p = qi.selectionStart; renderPred(); const i = $('#csn-q'); i.focus(); try { i.setSelectionRange(p, p); } catch (x) {} }, 250); };
     const nb = $('#csn-nahraj'), fi = $('#csn-file'); if (nb) { nb.onclick = () => fi.click(); fi.onchange = () => { const x = [...fi.files]; fi.value = ''; if (x.length) csnPrijmi(x); }; }
+    const chn = $('#csn-ch-nahraj'); if (chn && fi) chn.onclick = () => fi.click();
     const dr = $('#csn-drop'); if (dr) { dr.ondragover = e => { e.preventDefault(); dr.classList.add('on'); }; dr.ondragleave = () => dr.classList.remove('on'); dr.ondrop = e => { e.preventDefault(); dr.classList.remove('on'); const x = [...e.dataTransfer.files]; if (x.length) csnPrijmi(x); }; }
   }
+
   function ppOkno(id) {
     const old = id && PRED().find(x => x.id === id), ro = RO();
     const r = old ? JSON.parse(JSON.stringify(old)) : {id: 'pp' + uid(), typ: ppCo, date: today, nazev: '', obj: '', predava: '', prebira: me() || '', stav: 'priprava', pozn: '', vady: []};

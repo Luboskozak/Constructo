@@ -1,0 +1,2 @@
+Tesseract.js 6.0.1 + tesseract.js-core 6.1.2 (licence Apache-2.0, viz LICENSE-*), český jazyk ces (4.0.0_best_int, @tesseract.js-data/ces).
+Beze změny z balíčků npm. Používá je pc/normy.js: čtení naskenovaných norem ČSN (PDF bez textu), aby v nich šlo hledat.
