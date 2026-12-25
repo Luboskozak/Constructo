@@ -2,6 +2,12 @@
   publish = "."
   command = ""
 
+# Společná instalace na plochu (vzor gondola-gastro/spolecne): jedna adresa pro telefon i počítač
+[[redirects]]
+  from = "/instalace"
+  to = "/instalace.html"
+  status = 200
+
 # Deník: soubory se jménem podle obsahu (main.abc123.js) se nikdy nemění – prohlížeč si je nechá a při přepnutí z Managementu je už nestahuje
 [[headers]]
   for = "/denik/static/*"

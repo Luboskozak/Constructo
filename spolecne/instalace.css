@@ -1,0 +1,39 @@
+/* Vzhled instalační stránky, stejný pro všechny aplikace. Barvy nastavuje instalace.html (:root). */
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 Figtree,system-ui,sans-serif}
+h1,h2,h3{font-family:Montserrat,system-ui,sans-serif;margin:0}
+.head{background:var(--dk);color:var(--cream);text-align:center;padding:calc(28px + env(safe-area-inset-top)) 20px 34px}
+.head img{width:112px;height:112px;border-radius:26px;box-shadow:0 8px 30px #0005}
+.head h1{font-weight:800;letter-spacing:.12em;font-size:24px;margin-top:16px}
+.head h1 b{display:block;color:var(--gold);font-weight:600;font-size:13px;letter-spacing:.55em;margin-top:6px}
+.head p{margin:14px auto 0;max-width:420px;color:#ead9de;font-size:17px}
+main{max-width:560px;margin:0 auto;padding:22px 16px calc(40px + env(safe-area-inset-bottom))}
+.card{background:#fff;border-radius:18px;padding:22px 20px;box-shadow:0 1px 3px #0001;margin-bottom:16px}
+.card h2{font-size:20px;margin-bottom:6px}
+.lead{color:var(--mute);margin:0 0 16px}
+.big{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;border:0;border-radius:16px;background:var(--pb);color:#fff;font:700 22px/1 Montserrat,sans-serif;padding:22px 16px;cursor:pointer;box-shadow:0 6px 18px #b8405e55;text-decoration:none}
+.big:active{transform:scale(.98)}
+.big.sec{background:#fff;color:var(--dk);border:2px solid var(--dk);box-shadow:none;font-size:18px;padding:16px}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start;padding:14px 0;border-top:1px solid var(--line)}
+ol.steps li:first-child{border-top:0}
+ol.steps li::before{content:counter(s);width:44px;height:44px;border-radius:50%;background:var(--dk);color:#fff;display:grid;place-items:center;font:800 20px Montserrat,sans-serif}
+.mock{display:flex;width:max-content;max-width:100%;align-items:center;gap:10px;margin-top:10px;background:#f1eff0;border:1px solid #dcd8d9;border-radius:12px;padding:10px 14px;font-size:16px;font-weight:600}
+.mock svg{width:28px;height:28px;flex:none}
+.arrow{display:block;text-align:center;font-size:30px;color:var(--pb);margin-top:10px;animation:b 1.2s infinite}
+@keyframes b{50%{transform:translateY(6px)}}
+.note{font-size:15px;color:var(--mute);margin-top:12px}
+.ok{text-align:center}
+.ok .tick{font-size:56px;line-height:1}
+.copy{display:flex;gap:8px;margin-top:10px}
+.copy input{flex:1;min-width:0;font:16px Figtree,sans-serif;padding:12px;border:1px solid var(--line);border-radius:10px}
+.copy button{border:0;border-radius:10px;background:var(--dk);color:#fff;font:600 16px Figtree,sans-serif;padding:0 16px;cursor:pointer}
+details{background:#fff;border-radius:14px;margin-bottom:10px;box-shadow:0 1px 3px #0001}
+details summary{cursor:pointer;padding:16px 18px;font-weight:600;list-style:none}
+details summary::after{content:"＋";float:right;color:var(--pb)}
+details[open] summary::after{content:"－"}
+details>div{padding:0 18px 12px}
+.other h3{font-size:16px;color:var(--mute);margin:26px 0 10px;text-align:center;font-weight:600}
+[hidden]{display:none!important}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#272627;color:#fff;padding:12px 18px;border-radius:12px;font-size:16px}
+.langs{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:16px}.langs a{color:#ead9de;text-decoration:none;font-size:15px;padding:6px 12px;border-radius:99px;border:1px solid #ffffff33}.langs a.on{background:#E0BD73;color:#4a1027;border-color:#E0BD73;font-weight:600}
