@@ -19,7 +19,7 @@ cs:{title:'Nainstalovat {n}',other:'Máte jiné zařízení? Vyberte ho:',
  manual:'Nainstalujte ručně',notMind:'Nevadí, jde to i ručně',openIn:'Otevřete stránku v ',safari:'Safari',chrome:'Chromu',inAppTxt:'Stránka je otevřená uvnitř jiné aplikace (třeba e-mailu) a odtud instalace nejde.',
  inAppIos:'Dole vpravo klepněte na ikonku <b>kompasu</b> nebo na <b>Otevřít v Safari</b>. Pokud ji nevidíte, klepněte na <b>Kopírovat</b> níže, otevřete Safari a odkaz vložte do adresy.',
  inAppAnd:'Vpravo nahoře klepněte na <b>⋮</b> a vyberte <b>Otevřít v Chromu</b>. Pokud to tam není, klepněte na <b>Kopírovat</b> níže, otevřete Chrome a odkaz vložte do adresy.',then:'Pak už jen podle návodu, který se ukáže.',
- tIos:'Přidejte si aplikaci na plochu',tFf:'Ve Firefoxu instalace nejde',ffTxt:'Otevřete tuto stránku v Chromu nebo Edge. Pak stačí jedno tlačítko.',tMac:'Přidejte si aplikaci do Docku',tGen:'Nainstalujte si aplikaci',wait:'Chvilku strpení…',copy:'Kopírovat',copied:'Odkaz zkopírován',link:'Odkaz na tuto stránku'},
+ tIos:'Přidejte si aplikaci na plochu',tFf:'Ve Firefoxu instalace nejde',ffTxt:'Otevřete tuto stránku v Chromu nebo Edge. Pak stačí jedno tlačítko.',tMac:'Přidejte si aplikaci do Docku',tGen:'Nainstalujte si aplikaci',wait:'Chvilku strpení…',copy:'Kopírovat',copied:'Odkaz zkopírován',link:'Odkaz na tuto stránku',uz:'Už ji máte?'},
 en:{title:'Install {n}',other:'Different device? Choose it:',
  s_iphone:'📱 iPhone or iPad',s_android:'📱 Android phone (Samsung, Xiaomi…)',s_pc:'💻 Windows computer (Chrome or Edge)',s_mac:'🖥️ Mac (iMac, MacBook)',
  more:'More',share:'Share',addHome:'Add to Home Screen',add:'Add',menu:'Menu',installApp:'Install app',install:'Install',addPageTo:'Add page to',homeScreen:'Home screen',btnInstall:'Install',addDock:'Add to Dock…',
@@ -36,11 +36,11 @@ en:{title:'Install {n}',other:'Different device? Choose it:',
  manual:'Install it manually',notMind:'No problem, you can do it manually',openIn:'Open this page in ',safari:'Safari',chrome:'Chrome',inAppTxt:'This page is open inside another app (such as email), which cannot install it.',
  inAppIos:'At the bottom right tap the <b>compass</b> icon or <b>Open in Safari</b>. If you cannot see it, tap <b>Copy</b> below, open Safari and paste the link into the address bar.',
  inAppAnd:'At the top right tap <b>⋮</b> and choose <b>Open in Chrome</b>. If it is not there, tap <b>Copy</b> below, open Chrome and paste the link into the address bar.',then:'Then just follow the steps shown.',
- tIos:'Add the app to your home screen',tFf:'Firefox cannot install apps',ffTxt:'Open this page in Chrome or Edge. Then it takes a single button.',tMac:'Add the app to your Dock',tGen:'Install the app',wait:'One moment…',copy:'Copy',copied:'Link copied',link:'Link to this page'},
+ tIos:'Add the app to your home screen',tFf:'Firefox cannot install apps',ffTxt:'Open this page in Chrome or Edge. Then it takes a single button.',tMac:'Add the app to your Dock',tGen:'Install the app',wait:'One moment…',copy:'Copy',copied:'Link copied',link:'Link to this page',uz:'Already have it?'},
 de:{title:'{n} installieren',other:'Anderes Gerät? Bitte wählen:',
  s_iphone:'📱 iPhone oder iPad',s_android:'📱 Android-Handy (Samsung, Xiaomi…)',s_pc:'💻 Windows-Computer (Chrome oder Edge)',s_mac:'🖥️ Mac (iMac, MacBook)',
  more:'Mehr',share:'Teilen',addHome:'Zum Home-Bildschirm',add:'Hinzufügen',menu:'Menü',installApp:'App installieren',install:'Installieren',addPageTo:'Seite hinzufügen zu',homeScreen:'Startbildschirm',btnInstall:'Installieren',addDock:'Zum Dock hinzufügen…',
- ios1:'Tippen Sie unten auf die drei Punkte <b>⋯</b>. Sehen Sie dort direkt ein Quadrat mit Pfeil, tippen Sie darauf und springen Sie zu Schritt 3.',ios2:'Tippen Sie auf <b>Teilen</b>.',ios3:'Wischen Sie das Menü nach oben und tippen Sie auf <b>Zum Home-Bildschirm</b>.',ios4:'Oben rechts auf <b>Hinzufügen</b> tippen. Fertig, das Gondola-Gastro-Symbol ist auf dem Home-Bildschirm.',
+ ios1:'Tippen Sie unten auf die drei Punkte <b>⋯</b>. Sehen Sie dort direkt ein Quadrat mit Pfeil, tippen Sie darauf und springen Sie zu Schritt 3.',ios2:'Tippen Sie auf <b>Teilen</b>.',ios3:'Wischen Sie das Menü nach oben und tippen Sie auf <b>Zum Home-Bildschirm</b>.',ios4:'Oben rechts auf <b>Hinzufügen</b> tippen. Fertig, das Symbol {n} ist auf dem Home-Bildschirm.',
  iosNote:'Das funktioniert nur in Safari (blauer Kompass). Wenn Sie die Seite aus einer E-Mail geöffnet haben und weder Punkte noch Teilen sehen, kopieren Sie den Link und fügen Sie ihn in Safari ein:',
  sam1:'Unten rechts auf die drei Striche <b>≡</b> tippen.',sam2:'Auf <b>Seite hinzufügen zu</b> tippen.',sam3:'<b>Startbildschirm</b> wählen und mit <b>Hinzufügen</b> bestätigen.',
  and1:'Oben rechts auf die drei Punkte <b>⋮</b> tippen.',and2:'Auf <b>App installieren</b> (oder <b>Zum Startbildschirm hinzufügen</b>) tippen.',and3:'Mit <b>Installieren</b> bestätigen. Das Symbol erscheint auf dem Startbildschirm.',
@@ -53,7 +53,7 @@ de:{title:'{n} installieren',other:'Anderes Gerät? Bitte wählen:',
  manual:'Manuell installieren',notMind:'Kein Problem, es geht auch manuell',openIn:'Seite öffnen in ',safari:'Safari',chrome:'Chrome',inAppTxt:'Die Seite ist in einer anderen App (z. B. E-Mail) geöffnet, dort ist keine Installation möglich.',
  inAppIos:'Unten rechts auf das <b>Kompass</b>-Symbol oder <b>In Safari öffnen</b> tippen. Wenn Sie es nicht sehen, unten auf <b>Kopieren</b> tippen, Safari öffnen und den Link in die Adresse einfügen.',
  inAppAnd:'Oben rechts auf <b>⋮</b> tippen und <b>In Chrome öffnen</b> wählen. Wenn es fehlt, unten auf <b>Kopieren</b> tippen, Chrome öffnen und den Link einfügen.',then:'Dann einfach der angezeigten Anleitung folgen.',
- tIos:'App zum Home-Bildschirm hinzufügen',tFf:'In Firefox geht die Installation nicht',ffTxt:'Öffnen Sie diese Seite in Chrome oder Edge. Dann genügt eine Taste.',tMac:'App zum Dock hinzufügen',tGen:'App installieren',wait:'Einen Moment…',copy:'Kopieren',copied:'Link kopiert',link:'Link zu dieser Seite'},
+ tIos:'App zum Home-Bildschirm hinzufügen',tFf:'In Firefox geht die Installation nicht',ffTxt:'Öffnen Sie diese Seite in Chrome oder Edge. Dann genügt eine Taste.',tMac:'App zum Dock hinzufügen',tGen:'App installieren',wait:'Einen Moment…',copy:'Kopieren',copied:'Link kopiert',link:'Link zu dieser Seite',uz:'Schon installiert?'},
 it:{title:'Installa {n}',other:'Un altro dispositivo? Sceglilo:',
  s_iphone:'📱 iPhone o iPad',s_android:'📱 Telefono Android (Samsung, Xiaomi…)',s_pc:'💻 Computer Windows (Chrome o Edge)',s_mac:'🖥️ Mac (iMac, MacBook)',
  more:'Altro',share:'Condividi',addHome:'Aggiungi alla schermata Home',add:'Aggiungi',menu:'Menu',installApp:'Installa app',install:'Installa',addPageTo:'Aggiungi pagina a',homeScreen:'Schermata Home',btnInstall:'Installa',addDock:'Aggiungi al Dock…',
@@ -70,7 +70,7 @@ it:{title:'Installa {n}',other:'Un altro dispositivo? Sceglilo:',
  manual:'Installa manualmente',notMind:'Nessun problema, si può fare a mano',openIn:'Apri la pagina in ',safari:'Safari',chrome:'Chrome',inAppTxt:'La pagina è aperta dentro un’altra app (per esempio l’e-mail), da lì non si può installare.',
  inAppIos:'In basso a destra tocca l’icona della <b>bussola</b> o <b>Apri in Safari</b>. Se non la vedi, tocca <b>Copia</b> qui sotto, apri Safari e incolla il link nell’indirizzo.',
  inAppAnd:'In alto a destra tocca <b>⋮</b> e scegli <b>Apri in Chrome</b>. Se non c’è, tocca <b>Copia</b> qui sotto, apri Chrome e incolla il link.',then:'Poi segui le istruzioni che appaiono.',
- tIos:'Aggiungi l’app alla schermata Home',tFf:'In Firefox l’installazione non è possibile',ffTxt:'Apri questa pagina in Chrome o Edge. Poi basta un pulsante.',tMac:'Aggiungi l’app al Dock',tGen:'Installa l’app',wait:'Un momento…',copy:'Copia',copied:'Link copiato',link:'Link a questa pagina'}
+ tIos:'Aggiungi l’app alla schermata Home',tFf:'In Firefox l’installazione non è possibile',ffTxt:'Apri questa pagina in Chrome o Edge. Poi basta un pulsante.',tMac:'Aggiungi l’app al Dock',tGen:'Installa l’app',wait:'Un momento…',copy:'Copia',copied:'Link copiato',link:'Link a questa pagina',uz:'Ce l’hai già?'}
 };
 const qs=new URLSearchParams(location.search).get('lang');
 const nav=(navigator.language||'cs').slice(0,2);
@@ -126,6 +126,8 @@ const G={
 };
 document.querySelectorAll('details[data-g]').forEach(d=>{d.querySelector('div').innerHTML=G[d.dataset.g]()});
 
+// Když je aplikace už nainstalovaná, prohlížeč nabídku neposílá. Proto pod návodem i odkaz do ní.
+const uzMam=()=>here.querySelector('.card').insertAdjacentHTML('beforeend',`<p class="note" id="uz">${T.uz} <a href="${APP}">${T.open}</a></p>`);
 const here=document.getElementById('here');
 const kind=isIOS?'iphone':isAndroid?'android':isMac?'mac':'pc';
 let prompt=null,waiting=false;
@@ -162,7 +164,7 @@ else{
   waiting=true;
   if(prompt)button();else{
     here.innerHTML=`<div class="card"><p class="lead">${T.wait}</p></div>`;
-    setTimeout(()=>{if(prompt)return;if(typeof navigator.install==='function')button();else manual(T.tGen)},2500);
+    setTimeout(()=>{if(prompt)return;if(typeof navigator.install==='function')button();else manual(T.tGen);uzMam()},2500);
   }
 }
 addEventListener('appinstalled',done);
